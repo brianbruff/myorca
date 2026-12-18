@@ -775,26 +775,29 @@ jobs:
     name: cross-version wire compatibility
     needs: [code_paths]
     if: needs.code_paths.outputs.cross-version-wire == 'true'
-    # Why ARM: source-only: tagged checkout plus in-process vitest, no docker or browser.
+    # Why ARM: source-only: pinned release checkout plus in-process vitest, no docker or browser.
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 180
+    env:
+      # Upstream v1.4.304; fetch only this snapshot into the runner, not the fork's history.
+      ORCA_CROSS_VERSION_BASELINE_REF: '4bc25c26e6925c18d440acee96522eb1917e4468'
 
     steps:
-      # Fetch tags/full history for newest-release skew; shallow unit shards cannot supply it.
       - name: Checkout
         uses: actions/checkout@v6
         with:
-          # Requested historical snapshots acquire their blobs before timed extraction.
-          fetch-depth: 0
-          filter: blob:none
+          fetch-depth: 2
           persist-credentials: false
+
+      - name: Fetch pinned upstream compatibility snapshot
+        run: git fetch --no-tags --depth=1 https://github.com/stablyai/orca.git "$ORCA_CROSS_VERSION_BASELINE_REF"
 
       - uses: ./.github/actions/install-node-dependencies
         with:
           native-runtime: node
 
       # R1: an upgrade from the newest release must adopt its live terminal daemon.
-      - name: Daemon protocol crossing against newest release
+      - name: Daemon protocol crossing against pinned release
         run: pnpm run check:daemon-protocol-crossing
 
       # R3: a runtime launcher swap must not also bump the daemon protocol (D7.1).
@@ -813,7 +816,7 @@ jobs:
 
       # The last shipped release must read today's recorded layout frames and layout.apply requests.
       - name: Release reads today's layout wire samples
-        run: node config/scripts/ci/layout-owner/check-wire-samples-with-release.mjs "v$ORCA_COMPAT_OLD_RELEASE"
+        run: node config/scripts/ci/layout-owner/check-wire-samples-with-release.mjs "$ORCA_CROSS_VERSION_BASELINE_REF"
 
   managed_hook_node18:
     name: managed hooks on Node 18

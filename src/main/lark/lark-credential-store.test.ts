@@ -224,7 +224,7 @@ describe('LarkCredentialStore', () => {
   it('keeps standard-profile Lark credential path under ~/.myorca/lark and state under <userData>', () => {
     const fakeAppData = join(tmpdir(), 'orca-app-data-standard-lark')
     setAppEnvironment({
-      getPath: (name) => (name === 'appData' ? fakeAppData : join(fakeAppData, 'Orca')),
+      getPath: (name) => (name === 'appData' ? fakeAppData : join(fakeAppData, 'myorca')),
       getAppPath: () => fakeAppData,
       getVersion: () => '0.0.0-test',
       isPackaged: () => false,
@@ -234,8 +234,8 @@ describe('LarkCredentialStore', () => {
     })
 
     for (const userDataPath of [
-      join(fakeAppData, 'Orca'),
-      join(fakeAppData, 'orca-dev'),
+      join(fakeAppData, 'myorca'),
+      join(fakeAppData, 'myorca-dev'),
       join(homedir(), '.myorca')
     ]) {
       expect(defaultLarkCredentialStorePath(userDataPath)).toBe(

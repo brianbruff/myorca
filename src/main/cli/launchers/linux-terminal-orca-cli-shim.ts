@@ -172,7 +172,7 @@ function ensureShimForLauncher(userDataPath: string, launcherPath: string): stri
 }
 
 // Delegating keeps the alias current even after a downgrade to a build that only rewrites `orca`.
-const ALIAS_SCRIPT = '#!/usr/bin/env bash\nexec "${0%/*}/myorca" "$@"\n'
+const ALIAS_SCRIPT = '#!/usr/bin/env bash\nexec "${0%/*}/orca" "$@"\n'
 // Per-process memo keeps steady-state spawns at one read and one chmod.
 let verifiedAliasPath: string | null = null
 

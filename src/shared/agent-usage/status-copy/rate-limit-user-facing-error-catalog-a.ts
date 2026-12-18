@@ -95,7 +95,7 @@ export const KNOWN_RATE_LIMIT_ERRORS_A: RateLimitKnownError[] = [
     vars: (m) => ({ distro: m[1] ?? '' })
   },
   {
-    test: 'Kimi session expired — run kimi on the computer running myorca, then retry usage.',
+    test: /^Kimi session expired — run kimi on the computer running (?:Orca|myorca), then retry usage\.$/i,
     key: 'auto.lib.rateLimits.errors.kimiSessionExpiredLocal',
     fallback: 'Kimi session expired — run kimi on the computer running myorca, then retry usage.'
   },

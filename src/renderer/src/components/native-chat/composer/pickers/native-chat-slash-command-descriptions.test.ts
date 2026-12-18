@@ -137,16 +137,16 @@ describe('localizeBuiltinSkillDescription and safety guards', () => {
     const desc = 'Operate Orca worktrees and terminals'
 
     expect(localizeBuiltinSkillDescription('skill:orca-cli', desc, mockT, builtinTables)).toBe(
-      '[zh] Localized Orca CLI'
+      '[zh] Localized myorca CLI'
     )
     expect(localizeBuiltinSkillDescription('orca-cli', desc, mockT, builtinTables)).toBe(
-      '[zh] Localized Orca CLI'
+      '[zh] Localized myorca CLI'
     )
     expect(localizeSlashCommandDescription('orca-cli', desc, mockT, builtinTables)).toBe(
-      '[zh] Localized Orca CLI'
+      '[zh] Localized myorca CLI'
     )
     expect(localizeSlashCommandDescription('skill:orca-cli', desc, mockT, builtinTables)).toBe(
-      '[zh] Localized Orca CLI'
+      '[zh] Localized myorca CLI'
     )
     expect(
       localizeSlashCommandDescription('clear', 'Clear the conversation', mockT, builtinTables)

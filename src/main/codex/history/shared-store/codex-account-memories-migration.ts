@@ -121,7 +121,7 @@ async function resolveReadyStage(
 /**
  * Migrates stale memories links created by older builds back into real per-home folders by
  * copying from the store (never modifying or deleting the store's files) and recovers unique
- * notes from legacy `memories*.myorca-profile-merge` folders. Returns false when retryable work stays.
+ * notes from legacy `memories*.orca-profile-merge` folders. Returns false when retryable work stays.
  */
 export async function migrateStaleMemoriesLinks(args: {
   accountHome: string

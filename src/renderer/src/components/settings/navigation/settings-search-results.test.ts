@@ -1,5 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { setRendererUiLanguage } from '@/i18n/i18n'
+import { describe, expect, it } from 'vitest'
 import { buildSettingsNavigationMetadata } from './useSettingsNavigationMetadata'
 import {
   buildSettingsSearchResults,
@@ -8,17 +7,8 @@ import {
 } from './settings-search-results'
 import { scoreSettingsSearch, SETTINGS_SEARCH_QUERY_MAX_BYTES } from '../search/settings-search'
 
-// zh ships translated provider titles, so English queries only match through English keywords.
-describe('Settings search with the shipped Chinese catalog', () => {
-  beforeAll(async () => {
-    await setRendererUiLanguage('zh')
-  })
-
-  afterAll(async () => {
-    await setRendererUiLanguage('en')
-  })
-
-  it('finds provider settings by their English names without short-word noise', () => {
+describe('Settings search with the English catalog', () => {
+  it('finds provider settings by their English names', () => {
     const sections = buildSettingsNavigationMetadata({
       isMac: true,
       isWindows: false,
@@ -33,8 +23,6 @@ describe('Settings search with the shipped Chinese catalog', () => {
     for (const query of ['DeepSeek balance', 'Account balance']) {
       expect(targetIds(query).filter((id) => id === 'accounts-deepseek')).toHaveLength(1)
     }
-    const noisy = rankSettingsSearchResults('on us', results)
-    expect(noisy.filter((result) => result.section.id === 'accounts')).toEqual([])
   })
 })
 

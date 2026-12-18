@@ -91,6 +91,15 @@ describe('Kimi expired-session shared usage copy', () => {
     const unknown = 'Kimi session expired — run kimi somewhere else, then retry usage.'
     const delegated = { failureKind: 'delegated-refresh-required' }
     expect(
+      formatKimiSessionExpired(
+        {
+          provider: 'kimi',
+          error: 'Kimi session expired — run kimi on the computer running Orca, then retry usage.'
+        },
+        t
+      )
+    ).toBe('Kimi session expired — run kimi on the computer running myorca, then retry usage.')
+    expect(
       getProviderUsageErrorMessage(
         { provider: 'kimi', error: unknown, usageMetadata: delegated },
         t

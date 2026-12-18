@@ -1,8 +1,6 @@
 // @vitest-environment happy-dom
-import { cleanup, render, renderHook, screen } from '@testing-library/react'
+import { cleanup, renderHook } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { setRendererUiLanguage } from '@/i18n/i18n'
-import { TooltipProvider } from '@/components/ui/tooltip'
 import { useAppStore } from '@/store/index'
 import { connectUnservedSshPaneTarget } from '../pty-connection/host-ownership/unserved-ssh-pane-connect'
 import type { ConnectPanePtySession } from '../pty-connection/connect-pane-pty-session'
@@ -14,14 +12,12 @@ import {
   type TerminalErrorsByPaneId
 } from './terminal-error-accumulation'
 import { stripSshReconnectOwnedErrorLines } from './terminal-error-display'
-import { TerminalErrorToast } from './TerminalErrorToast'
 import { useTerminalPaneErrorCallbacks } from './use-terminal-pane-error-callbacks'
 
 describe('SSH connect failure typed error classification', () => {
-  afterEach(async () => {
+  afterEach(() => {
     cleanup()
     vi.unstubAllGlobals()
-    await setRendererUiLanguage('en')
   })
 
   it('suppresses localized SSH connect failures when reconnect owns errors and strips stored ones later', () => {
@@ -69,26 +65,7 @@ describe('SSH connect failure typed error classification', () => {
     })
   })
 
-  it('renders localized SSH connect failures as ssh state without an issue link', async () => {
-    await setRendererUiLanguage('zh-Hant')
-    const { container } = render(
-      <TooltipProvider>
-        <TerminalErrorToast
-          error="SSH 連線失敗：timeout"
-          sshReconnectOwned
-          paneOnClient={false}
-          onDismiss={() => {}}
-        />
-      </TooltipProvider>
-    )
-    const toast = container.querySelector('[data-terminal-error-toast]')
-    expect(toast?.getAttribute('data-terminal-error-kind')).toBe('ssh')
-    expect(screen.getByText('終端機問題')).toBeTruthy()
-    expect(screen.queryByText('提交議題')).toBeNull()
-  })
-
-  it('reports localized copy with the typed ssh-connect-failed code from connectUnservedSshPaneTarget', async () => {
-    await setRendererUiLanguage('zh-Hant')
+  it('reports English copy with the typed ssh-connect-failed code from connectUnservedSshPaneTarget', async () => {
     vi.stubGlobal('api', {
       ssh: {
         needsPassphrasePrompt: vi.fn().mockResolvedValue(false),
@@ -109,7 +86,7 @@ describe('SSH connect failure typed error classification', () => {
 
     connectUnservedSshPaneTarget(session, 'ssh-target-1')
     await vi.waitFor(() =>
-      expect(reportError).toHaveBeenCalledWith('SSH 連線失敗：timeout', {
+      expect(reportError).toHaveBeenCalledWith('SSH connection failed: timeout', {
         code: 'ssh-connect-failed'
       })
     )

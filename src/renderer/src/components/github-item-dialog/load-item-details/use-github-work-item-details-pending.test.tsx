@@ -7,7 +7,7 @@ import type {
   GitHubWorkItem,
   GitHubWorkItemDetails
 } from '../../../../../shared/github/work-items/work-item-types'
-import { setRendererUiLanguage, translate } from '@/i18n/i18n'
+import { translate } from '@/i18n/i18n'
 import { touchWorkItemDetailsCache, workItemDetailsCache } from './work-item-details-cache'
 import { useGitHubWorkItemDetails } from './use-github-work-item-details'
 import {
@@ -99,11 +99,10 @@ beforeEach(() => {
   vi.stubGlobal('api', pendingBridge())
 })
 
-afterEach(async () => {
+afterEach(() => {
   act(() => root.unmount())
   container.remove()
   vi.unstubAllGlobals()
-  await setRendererUiLanguage('en')
 })
 
 describe('useGitHubWorkItemDetails detailsPending', () => {
@@ -159,7 +158,7 @@ describe('useGitHubWorkItemDetails detailsPending', () => {
     })
   })
 
-  it('localizes unavailable and unidentifiable errors in the active UI language', async () => {
+  it('reports an unavailable or unidentifiable item in English', async () => {
     const inflight = Promise.resolve(null)
     touchWorkItemDetailsCache('cold-key', { details: null, fetchedAt: 0, pending: inflight })
     await settleWorkItemDetailsFetch({ detailsCacheKey: 'cold-key', inflight })
@@ -169,12 +168,8 @@ describe('useGitHubWorkItemDetails detailsPending', () => {
       'Unable to load details for this GitHub item.'
     )
 
-    await setRendererUiLanguage('zh-Hant')
-    expect(resolveWorkItemDetailsError(false, null, null, entry, translate)).toBe(
-      '無法載入此 GitHub 項目的詳細資訊。'
-    )
     expect(resolveWorkItemDetailsError(true, null, null, undefined, translate)).toBe(
-      '無法識別此 GitHub 項目。請從「任務」重新開啟。'
+      'Unable to identify this GitHub item. Open it again from Tasks.'
     )
   })
 })

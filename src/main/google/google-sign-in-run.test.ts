@@ -219,7 +219,7 @@ const tokens = (overrides: Record<string, unknown> = {}) =>
   )
 
 describe('a Google sign-in that fails after Google returned', () => {
-  it('says Orca couldn’t reach Google, in the tab and the app log too, when the exchange can’t connect', async () => {
+  it('says myorca couldn’t reach Google, in the tab and the app log too, when the exchange can’t connect', async () => {
     const traced: unknown[] = []
     setActiveSink({ push: (record) => traced.push(record), flush: () => {}, close: () => {} })
     const { error, code, page, logged } = await failedSignIn(() =>
@@ -236,7 +236,7 @@ describe('a Google sign-in that fails after Google returned', () => {
     expect(error).toBe(
       'myorca couldn’t reach Google from this computer. Check your VPN, proxy or HTTPS inspection, then try again.'
     )
-    expect(page).toContain('Orca couldn’t reach Google from this computer.')
+    expect(page).toContain('myorca couldn’t reach Google from this computer.')
     expect(logged).toEqual(['[google] sign-in failed at token exchange: network'])
   })
 
@@ -319,7 +319,7 @@ describe('a Google sign-in that fails after Google returned', () => {
       return tokens()
     })
     expect(page).toContain('The device that started this sign-in stopped answering.')
-    expect(page).not.toContain('Orca couldn’t save the Google account')
+    expect(page).not.toContain('myorca couldn’t save the Google account')
   })
 
   it('says the account couldn’t be saved when writing it fails', async () => {

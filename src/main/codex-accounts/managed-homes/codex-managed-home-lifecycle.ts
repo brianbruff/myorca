@@ -45,7 +45,7 @@ const KEEP_ON_REMOVAL_SCRIPT = [
   'home=$1',
   'kept() {',
   '  case "${1##*/}" in',
-  '    *.myorca-profile-merge) return 0 ;;',
+  '    *.orca-profile-merge) return 0 ;;',
   `    ${KEPT_HISTORY.join(' | ')}) return 0 ;;`,
   `    *.sqlite | *.sqlite-wal | *.sqlite-shm) [ -f "$home/${HISTORY_CLEANUP_MANIFEST}" ] ;;`,
   '    *) return 1 ;;',
