@@ -12,9 +12,6 @@ on:
     types:
       - created
       - edited
-  schedule:
-    # Sweep catches anything posted while a triggered run was skipped or failed.
-    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
