@@ -123,6 +123,7 @@ packageExtensions:
         optional: true
 
 overrides:
+  'vitest>@opentelemetry/api': '-'
   dompurify@<3.5.1: 3.5.1
   # Upstream markdown/math packages still require the vulnerable 0.16 line.
   katex@>=0.11.0 <0.18.2: 0.18.10

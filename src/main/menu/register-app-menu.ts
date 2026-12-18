@@ -113,7 +113,7 @@ function buildAndApplyMenu(options: RegisterAppMenuOptions): void {
   }
 
   const crashReportItem: Electron.MenuItemConstructorOptions = {
-    label: translateMain('menu.reportCrash', 'Report Crash...'),
+    label: translateMain('menu.reportCrash', 'Crash Diagnostics...'),
     click: (_menuItem, window) => onOpenCrashReport(window)
   }
 

@@ -170,7 +170,7 @@ export async function registerCoreHandlers(
         onPluginsInitialized: lifecycleOptions.onPluginsInitialized
       })
     }
-    registerTelemetryHandlers(store)
+    registerTelemetryHandlers()
     const orcaAccount = lifecycleOptions.orcaAccount
     if (!orcaAccount) {
       throw new Error('Orca account service must be initialized before core handlers')

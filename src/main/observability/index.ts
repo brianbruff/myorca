@@ -1,7 +1,3 @@
-// Keep diagnostics isolated from product telemetry, including duplicated CI detection.
-// DNT/ORCA_TELEMETRY_DISABLED disable uploads but retain local logs;
-// ORCA_DIAGNOSTICS_DISABLED and CI disable both.
-
 import {
   createLocalFileSink,
   DEFAULT_MAX_FILES,
@@ -15,13 +11,6 @@ import {
   type CollectBundleOptions,
   type CollectedBundle
 } from './bundle'
-import {
-  deleteBundle as _deleteBundle,
-  uploadBundle as _uploadBundle,
-  type DeleteBundleOptions,
-  type UploadBundleOptions,
-  type UploadBundleResult
-} from './diagnostic-bundle-upload'
 import { setActiveSink, startSpan } from './tracer'
 import { setSecurePathHardeningReporter } from '../../shared/secure-storage/secure-path-hardening-report'
 import { withTimeout } from '../../shared/concurrency/promise-timeout-fallback'
@@ -40,11 +29,7 @@ const CI_ENV_VARS = [
 export type ObservabilityConsent = {
   readonly localFileEnabled: boolean
   readonly bundleEnabled: boolean
-  readonly disabledReason?:
-    | 'do_not_track'
-    | 'orca_telemetry_disabled'
-    | 'orca_diagnostics_disabled'
-    | 'ci'
+  readonly disabledReason?: 'orca_diagnostics_disabled' | 'ci'
 }
 
 function envOn(name: string): boolean {
@@ -61,8 +46,6 @@ function inCI(): boolean {
 }
 
 export function resolveObservabilityConsent(): ObservabilityConsent {
-  const dnt = envOn('DO_NOT_TRACK')
-  const orcaDisabled = envOn('ORCA_TELEMETRY_DISABLED')
   const diagnosticsDisabled = envOn('ORCA_DIAGNOSTICS_DISABLED')
   const ci = inCI()
 
@@ -80,15 +63,6 @@ export function resolveObservabilityConsent(): ObservabilityConsent {
       disabledReason: 'orca_diagnostics_disabled'
     }
   }
-  if (dnt || orcaDisabled) {
-    // DNT gates network traffic; local files remain on this machine.
-    return {
-      localFileEnabled: true,
-      bundleEnabled: false,
-      disabledReason: dnt ? 'do_not_track' : 'orca_telemetry_disabled'
-    }
-  }
-
   return {
     localFileEnabled: true,
     bundleEnabled: true
@@ -216,14 +190,4 @@ export async function collectDiagnosticBundle(
     ...bundleMeta,
     nativeHangRecord
   })
-}
-
-export async function uploadDiagnosticBundle(
-  opts: UploadBundleOptions
-): Promise<UploadBundleResult> {
-  return _uploadBundle(opts)
-}
-
-export async function deleteDiagnosticBundle(opts: DeleteBundleOptions): Promise<void> {
-  return _deleteBundle(opts)
 }

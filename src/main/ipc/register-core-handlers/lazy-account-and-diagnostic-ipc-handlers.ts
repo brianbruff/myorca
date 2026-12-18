@@ -4,10 +4,8 @@ import type { RateLimitService } from '../../rate-limits/service/rate-limit-serv
 const DIAGNOSTICS_CHANNELS = [
   'diagnostics:getStatus',
   'diagnostics:collectBundle',
-  'diagnostics:uploadBundle',
   'diagnostics:openBundlePreview',
-  'diagnostics:discardBundlePreview',
-  'diagnostics:deleteBundle'
+  'diagnostics:discardBundlePreview'
 ] as const
 
 const DEVELOPER_PERMISSION_CHANNELS = [
