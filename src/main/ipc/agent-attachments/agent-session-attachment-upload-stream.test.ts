@@ -140,7 +140,7 @@ it('discards a buffer upload when all bytes arrive but the final event is lost',
   expect(await readdir(root)).toEqual([])
 })
 
-it('localizes streamed attachment upload and over-limit errors via main UI language', async () => {
+it('keeps stream failures and upload limits readable for an old non-English preference', async () => {
   const { path, target } = await connectStore()
   const localizedTarget = { ...target, translate: translateMain }
   const runStreamFailure = async (
@@ -164,9 +164,9 @@ it('localizes streamed attachment upload and over-limit errors via main UI langu
     await runStreamFailure(localizedTarget, () =>
       advanceRuntimeEnvironmentTransportGeneration(target.environmentId)
     )
-  ).toBe('添付ファイルのアップロード中にホストへの接続が変更されました。')
+  ).toBe('The connection to the host changed during the attachment upload.')
   expect(await runStreamFailure(localizedTarget, (cb) => cb.onClose())).toBe(
-    '添付ファイルのアップロード中にホストへの接続が閉じられました。'
+    'The connection to the host closed during the attachment upload.'
   )
   expect(
     await runStreamFailure(localizedTarget, (cb) =>
@@ -175,7 +175,7 @@ it('localizes streamed attachment upload and over-limit errors via main UI langu
         response: { ok: true, result: { type: 'start' }, _meta: { runtimeId: 'restarted' } }
       })
     )
-  ).toBe('添付ファイルのアップロード中にホストが再起動しました。')
+  ).toBe('The host restarted during the attachment upload.')
   expect(
     await runStreamFailure(localizedTarget, (cb) =>
       cb.onEvent({
@@ -183,7 +183,7 @@ it('localizes streamed attachment upload and over-limit errors via main UI langu
         response: { ok: true, result: { type: 'bogus' }, _meta: { runtimeId: 'host-process' } }
       })
     )
-  ).toBe('ホストから添付ファイルのアップロードに対する予期しない応答が返されました。')
+  ).toBe('The host sent an unexpected attachment upload reply.')
 
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
   const subscribed = Promise.withResolvers<void>()
@@ -201,7 +201,7 @@ it('localizes streamed attachment upload and over-limit errors via main UI langu
     Buffer.from('ok')
   )
   const stalledMessage = expect(stalled).rejects.toThrow(
-    'ホストが添付ファイルの受信を停止しました。'
+    'The host stopped receiving the attachment.'
   )
   await subscribed.promise
   await vi.advanceTimersByTimeAsync(60_000)
@@ -211,11 +211,9 @@ it('localizes streamed attachment upload and over-limit errors via main UI langu
   const oversized = join(path, 'large.bin')
   await writeFile(oversized, '')
   await truncate(oversized, AGENT_SESSION_ATTACHMENT_MAX_BYTES + 1)
-  const overLimitJa = await uploadExternalPathsToAgentSessionAttachments(localizedTarget, [
-    oversized
-  ])
-  expect(overLimitJa.failed[0]?.reason).toBe(
-    '「large.bin」は 50.1 MB で、チャット添付の上限（50 MB）を超えています'
+  const overLimit = await uploadExternalPathsToAgentSessionAttachments(localizedTarget, [oversized])
+  expect(overLimit.failed[0]?.reason).toBe(
+    "'large.bin' is 50.1 MB, over the 50 MB chat attachment limit"
   )
 
   // Callers without an injected translator (headless runtime) fall back to English.

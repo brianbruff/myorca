@@ -73,11 +73,13 @@ export async function packageLinuxFormats({
   mkdirSync(outputDirectory, { recursive: true })
   const staging = mkdtempSync(join(outputDirectory, '.linux-package-formats-'))
   try {
-    const results = await Promise.allSettled(
-      formats.map(async (format) => {
+    const completed = []
+    // Builders and fpm each stage a copy of the app; concurrent formats exhaust hosted runner disk space.
+    for (const format of formats) {
+      const appDirectory = join(staging, format, 'app')
+      const formatOutput = join(staging, format, 'artifacts')
+      try {
         const startedFormatAt = performance.now()
-        const appDirectory = join(staging, format, 'app')
-        const formatOutput = join(staging, format, 'artifacts')
         mkdirSync(join(staging, format))
         // Preserve packaged modes; only the format metadata may be rewritten by electron-builder.
         copyPrivateTree(preparedDirectory, appDirectory, { unprotect: () => {} })
@@ -101,20 +103,13 @@ export async function packageLinuxFormats({
         console.log(
           `[linux-package] ${format} finished in ${Math.round(performance.now() - startedFormatAt)}ms`
         )
-        return { format, formatOutput, artifact: artifacts[0] }
-      })
-    )
-    const failures = results.flatMap((result, index) =>
-      result.status === 'rejected'
-        ? [new Error(`${formats[index]} packaging failed`, { cause: result.reason })]
-        : []
-    )
-    if (failures.length > 0) {
-      throw new AggregateError(failures, 'Linux package formats failed')
+        completed.push({ format, formatOutput, artifact: artifacts[0] })
+      } catch (error) {
+        throw new Error(`${format} packaging failed`, { cause: error })
+      } finally {
+        rmSync(appDirectory, { recursive: true, force: true })
+      }
     }
-    const completed = results.flatMap((result) =>
-      result.status === 'fulfilled' ? [result.value] : []
-    )
     const metadataDirectory = join(outputDirectory, 'linux-package-formats')
     for (const destination of [
       metadataDirectory,

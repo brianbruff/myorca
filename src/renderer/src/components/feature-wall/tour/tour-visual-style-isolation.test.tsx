@@ -4,7 +4,7 @@ import {
   pluginLanguageResourceId,
   type PluginLanguagePackRegistration
 } from '../../../../../shared/plugins/artifacts/plugin-language-pack-artifact'
-import { setRendererPluginLanguagePacks, setRendererUiLanguage } from '@/i18n/i18n'
+import { i18n, setRendererPluginLanguagePacks, setRendererUiLanguage } from '@/i18n/i18n'
 import { BrowserAnimatedVisual } from '../browser-storyboard/BrowserAnimatedVisual'
 import { EditorAnimatedVisual } from '../editor-storyboard/EditorAnimatedVisual'
 
@@ -63,7 +63,7 @@ describe('tour visual inline styles ignore language pack overrides', () => {
   it('keeps EditorAnimatedVisual and BrowserAnimatedVisual <style> text static when a plugin language pack is active', async () => {
     const pack = createMockLanguagePack()
     setRendererPluginLanguagePacks([pack])
-    await setRendererUiLanguage(pack.id)
+    await i18n.changeLanguage(pack.resourceLanguage)
 
     const editorMarkup = renderToStaticMarkup(<EditorAnimatedVisual reducedMotion />)
     expect(editorMarkup).toContain(EDITOR_COPY_SENTINEL)
