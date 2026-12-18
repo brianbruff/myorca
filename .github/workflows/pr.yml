@@ -790,7 +790,12 @@ jobs:
           persist-credentials: false
 
       - name: Fetch pinned upstream compatibility snapshot
-        run: git fetch --no-tags --depth=1 https://github.com/stablyai/orca.git "$ORCA_CROSS_VERSION_BASELINE_REF"
+        # The journey tests resolve these release tags by name.
+        run: >-
+          git fetch --no-tags --depth=1 https://github.com/stablyai/orca.git
+          "$ORCA_CROSS_VERSION_BASELINE_REF"
+          refs/tags/v1.4.304:refs/tags/v1.4.304
+          refs/tags/v1.4.199:refs/tags/v1.4.199
 
       - uses: ./.github/actions/install-node-dependencies
         with:
