@@ -35041,7 +35041,6 @@
       "description": "Review or copy the saved freeze report. It stays on this device.",
       "notSent": "Freeze report wasn't sent",
       "notes": "Optional: what were you doing before Myorca froze?",
-      "sent": "Freeze report sent.",
       "sentWithoutAttachments": "Details sent without the saved freeze report or diagnostic logs",
       "summary": "Myorca stopped responding",
       "title": "Freeze diagnostics",
