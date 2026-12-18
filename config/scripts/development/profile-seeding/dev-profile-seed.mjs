@@ -53,13 +53,13 @@ export function profileHasState(userDataPath) {
   )
 }
 
-/** Prefer orca-dev: dev builds share its safeStorage key, so its account session stays decryptable. */
+/** Prefer myorca-dev so the dev safeStorage key can decrypt the account session. */
 export function getDefaultSeedSource(env = process.env, platform = process.platform) {
   const devProfile = getSharedDevUserDataPath(env, platform)
   if (profileHasState(devProfile)) {
     return devProfile
   }
-  return path.join(getAppDataDir(env, platform), 'orca')
+  return path.join(getAppDataDir(env, platform), 'myorca')
 }
 
 async function readProfileStateDatabaseDomains(databasePath) {

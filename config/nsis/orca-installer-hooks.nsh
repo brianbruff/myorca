@@ -54,7 +54,7 @@
 !macroend
 
 ; keepShortcuts leaves the first install's .lnk untouched on update. If the shell resolved it while the
-; old uninstaller had moved Orca.exe to $PLUGINSDIR\old-install, link tracking retargeted it there.
+; old uninstaller had moved myorca.exe to $PLUGINSDIR\old-install, link tracking retargeted it there.
 ; Rewrite only a shortcut whose stored target is that moved copy, with the same args and AUMI as
 ; electron-builder's addStartMenuLink/addDesktopLink, so pins, taskbar grouping and any user
 ; customization (args, icon, hotkey, working dir) on a healthy shortcut are kept.
@@ -221,7 +221,7 @@
       nsExec::Exec '"$INSTDIR\${APP_EXECUTABLE_FILENAME}" --orca-uninstall-release-wsl-holders'
       Pop $0
     ${endIf}
-    ; Agent hook entries call the ~/.orca\agent-hooks scripts by bare path. Those scripts outlive the
+    ; Agent hook entries call the ~/.myorca\agent-hooks scripts by bare path. Those scripts outlive the
     ; app, but once that folder is removed every agent fails a hook per event, so the last Orca for
     ; this user takes the entries out. Another install, or an unreadable registry, keeps them.
     ; Best effort: the exit code never blocks uninstall.
@@ -242,8 +242,8 @@
       ${if} $installMode == "all"
         SetShellVarContext current
       ${endIf}
-      RMDir /r "$LOCALAPPDATA\Orca\daemon-host"
-      RMDir /r "$LOCALAPPDATA\Orca\daemon-host-profiles"
+      RMDir /r "$LOCALAPPDATA\myorca\daemon-host"
+      RMDir /r "$LOCALAPPDATA\myorca\daemon-host-profiles"
       ${if} $installMode == "all"
         SetShellVarContext all
       ${endIf}

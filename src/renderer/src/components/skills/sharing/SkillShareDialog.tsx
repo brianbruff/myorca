@@ -34,7 +34,7 @@ function operationError(status: string): string {
   return status === 'reconnect-required'
     ? translate(
         'auto.components.skills.SkillShareDialog.reconnect',
-        'Reconnect your Orca account before sharing.'
+        'Reconnect your myorca account before sharing.'
       )
     : translate(
         'auto.components.skills.SkillShareDialog.unconfigured',
@@ -250,7 +250,7 @@ export function SkillShareDialog({
       setError(
         t(
           'auto.components.skills.SkillShareDialog.cancelRequestFailed',
-          'Orca could not send the cancellation request. The upload may still finish.'
+          'myorca could not send the cancellation request. The upload may still finish.'
         )
       )
     }

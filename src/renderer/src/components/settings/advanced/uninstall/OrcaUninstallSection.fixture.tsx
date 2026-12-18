@@ -11,7 +11,7 @@ import { OrcaUninstallPanel } from './OrcaUninstallSection'
 import type { OrcaUninstallModel, OrcaUninstallPhase } from './use-orca-uninstall'
 
 const CODEX_ACCOUNT_HOOKS: OrcaUninstallPath = {
-  path: '~/Library/Application Support/orca/codex-accounts/3f2a9c1e-5b7d-4e8a-9c61-2d4f8b0e7a15/home/hooks.json',
+  path: '~/Library/Application Support/myorca/codex-accounts/3f2a9c1e-5b7d-4e8a-9c61-2d4f8b0e7a15/home/hooks.json',
   orcaData: { kind: 'codex-account', relative: 'hooks.json' }
 }
 
@@ -77,18 +77,18 @@ function makePlan(
       detail: null
     },
     hookScripts: {
-      location: '~/.orca/agent-hooks',
+      location: '~/.myorca/agent-hooks',
       state: state('scripts'),
       detail: state('scripts') === 'kept-shared' ? 'Still used by codex.' : null
     },
     hosts: hosts.map((kind) => makeHost(kind, state(`host:${kind}`))),
     terminalDaemon: {
-      location: '~/Library/Application Support/orca/daemon',
+      location: '~/Library/Application Support/myorca/daemon',
       state: state('daemon'),
       detail: state('daemon') === 'error' ? 'Timed out waiting for daemon self-shutdown' : null
     },
     otherOrcaBuildName,
-    appPath: '/Applications/Orca.app',
+    appPath: '/Applications/myorca.app',
     removeAppCommand: installKind === 'mac-homebrew' ? 'brew uninstall --cask orca' : null
   }
 }

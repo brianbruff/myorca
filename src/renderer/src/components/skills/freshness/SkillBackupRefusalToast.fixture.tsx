@@ -12,7 +12,7 @@ import { reportPreservedEdits, reportUncertainOutcome } from './skill-update-bac
 import { skillHostLabel } from './skill-backup-location'
 
 const SKILLS = '/Users/sam/.agents/skills'
-const BACKUPS = '/Users/sam/.agents/.orca-skill-backups'
+const BACKUPS = '/Users/sam/.agents/.myorca-skill-backups'
 const ASIDE = `${SKILLS}/.electron.orca-old-7b1d44e0`
 
 function result(ops: Record<string, BundledSkillOpOutcome>): BundledSkillInstallResult {

@@ -41,7 +41,7 @@ export const PROJECT_COMMAND_SPECS: CommandSpec[] = [
       "--project takes a project id or an existing project's name. A remote-backed Git folder's project id usually comes from its remote: github:owner/repo, github:<host>/owner/repo for GitHub Enterprise, or git:<host>/<path> for other remotes."
     ],
     examples: [
-      'orca project setup-existing-folder --project github:stablyai/orca --host local --path ~/orca',
+      'orca project setup-existing-folder --project github:stablyai/orca --host local --path ~/myorca',
       'orca project setup-existing-folder --project github:stablyai/orca --host runtime:03ef704c-b180-4b10-998d-e28fbd5de9a3 --path /home/me/orca --kind git --json'
     ]
   },

@@ -31,7 +31,11 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="${REPO:-stablyai/orca}"
 BUCKET="${BUCKET:-orca-downloads}"
 PUBLIC_BASE="${PUBLIC_BASE:-https://downloads.orca.dev}"
-WEBSITE_ASSETS=(orca-macos-arm64.dmg orca-macos-x64.dmg orca-windows-setup.exe orca-windows-setup-arm64.exe orca-linux.AppImage)
+MAC_DMG_PREFIX=myorca-macos
+if [[ "$REPO" == stablyai/orca ]]; then
+  MAC_DMG_PREFIX=orca-macos
+fi
+WEBSITE_ASSETS=("$MAC_DMG_PREFIX-arm64.dmg" "$MAC_DMG_PREFIX-x64.dmg" orca-windows-setup.exe orca-windows-setup-arm64.exe orca-linux.AppImage)
 CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-57e6ddd3bb755dbf8e8dc7ff557e9014}"
 R2_ENDPOINT="https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com"
 # wrangler r2 object put caps single uploads at 300 MiB; the S3 path has no such cap.

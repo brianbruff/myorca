@@ -56,7 +56,7 @@ export class CliInstaller extends CliPathRegistration {
         : this.isLinuxAppImage() && this.appImagePath
           ? `The AppImage file at ${this.appImagePath} is missing. Move it back or re-run CLI registration from the current AppImage location.`
           : this.isPackaged
-            ? 'The bundled CLI launcher is missing from this Orca build.'
+            ? 'The bundled CLI launcher is missing from this myorca build.'
             : 'Development mode uses a generated launcher for validation only.'
       return {
         platform: this.platform,

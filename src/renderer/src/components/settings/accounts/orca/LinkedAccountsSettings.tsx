@@ -35,10 +35,14 @@ function linksErrorMessage(code: string, hostName: string | null): string {
   switch (code) {
     case 'signed_out':
       return hostName
-        ? translate('settings.linkedAccounts.signedOutOnHost', 'Sign {{host}} in to Orca again.', {
-            host: hostName
-          })
-        : translate('settings.linkedAccounts.signedOut', 'Sign in to Orca again.')
+        ? translate(
+            'settings.linkedAccounts.signedOutOnHost',
+            'Sign {{host}} in to myorca again.',
+            {
+              host: hostName
+            }
+          )
+        : translate('settings.linkedAccounts.signedOut', 'Sign in to myorca again.')
     case 'cloud_unreachable':
       return translate(
         'settings.linkedAccounts.unreachable',

@@ -31,7 +31,7 @@ export async function exchangeCliPairingCode(
   if (offer.scope === 'mobile') {
     throw new RuntimeClientError(
       'invalid_argument',
-      'This link grants mobile-only access. Generate a link for another Orca client.'
+      'This link grants mobile-only access. Generate a link for another myorca client.'
     )
   }
   let status: RuntimeRpcResponse<RuntimeStatus>

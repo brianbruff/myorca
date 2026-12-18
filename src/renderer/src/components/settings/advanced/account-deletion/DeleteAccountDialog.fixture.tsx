@@ -64,12 +64,12 @@ const UNINSTALL_PREVIEW_MODEL: OrcaUninstallModel = {
     hookScripts: null,
     hosts: [],
     terminalDaemon: {
-      location: '~/Library/Application Support/orca/daemon',
+      location: '~/Library/Application Support/myorca/daemon',
       state: 'present',
       detail: null
     },
     otherOrcaBuildName: null,
-    appPath: '/Applications/Orca.app',
+    appPath: '/Applications/myorca.app',
     removeAppCommand: null
   },
   loadFailed: false,

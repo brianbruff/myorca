@@ -18,7 +18,7 @@ describe('hostCopyMessageText', () => {
   it('translates a known host sentence and passes any other text through', () => {
     expect(
       hostCopyMessageText(
-        'Orca removed this server. Your next message restarts the chat without it.',
+        'myorca removed this server. Your next message restarts the chat without it.',
         t
       )
     ).toBe('Orca 已移除此伺服器。')

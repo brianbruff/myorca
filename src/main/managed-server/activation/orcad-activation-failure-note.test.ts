@@ -61,7 +61,7 @@ async function busyReason(slot: ReturnType<typeof slotFor>): Promise<string> {
   const result = await recoverInterruptedOrcadActivation({
     ...slot,
     nodePath: '/usr/bin/node',
-    userDataDir: '/home/u/.orca',
+    userDataDir: '/home/u/.myorca',
     bindHost: '127.0.0.1',
     port: 7777
   })

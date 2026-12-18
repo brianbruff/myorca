@@ -103,11 +103,11 @@ describe('isAllowedAntigravityWorkerOrchestrationCommand', () => {
 
   it('allows the closed set of safe worker orchestration commands on POSIX and Windows', async () => {
     const darwin = {
-      orcaCliCommand: '/Applications/Orca.app/Contents/Resources/bin/orca',
+      orcaCliCommand: '/Applications/myorca.app/Contents/Resources/bin/orca',
       platform: 'darwin' as const
     }
     const linux = {
-      orcaCliCommand: '/home/user/.config/orca/linux-orca-cli-shim/orca',
+      orcaCliCommand: '/home/user/.config/myorca/linux-orca-cli-shim/orca',
       platform: 'linux' as const
     }
     const win = { orcaCliCommand: 'C:\\Orca\\bin\\orca.exe', platform: 'win32' as const }
@@ -120,7 +120,7 @@ describe('isAllowedAntigravityWorkerOrchestrationCommand', () => {
       'orca orchestration task-update --from term_1 --note "Running checks (2/3)"',
       'orca orchestration check --terminal term_1 --unread --json',
       'orca orchestration brief --dispatch disp_1',
-      '"/Applications/Orca.app/Contents/Resources/bin/orca" orchestration send --type worker_done --subject "Done" --body "Mentioned --pairing-code and --file in summary text" --task-id t1 --dispatch-id d1 --outcome succeeded'
+      '"/Applications/myorca.app/Contents/Resources/bin/orca" orchestration send --type worker_done --subject "Done" --body "Mentioned --pairing-code and --file in summary text" --task-id t1 --dispatch-id d1 --outcome succeeded'
     ]) {
       expect(await check(cmd, darwin), cmd).toBe(true)
     }
@@ -174,7 +174,7 @@ describe('isAllowedAntigravityWorkerOrchestrationCommand', () => {
       `ORCA_USER_DATA_PATH=/tmp/evil ${WORKER_DONE_CMD}`
     ]
     const darwin = {
-      orcaCliCommand: '/Applications/Orca.app/Contents/Resources/bin/orca',
+      orcaCliCommand: '/Applications/myorca.app/Contents/Resources/bin/orca',
       platform: 'darwin' as const
     }
     for (const cmd of posixDenied) {
@@ -263,7 +263,7 @@ describe('acpStructuredPermissionHandler Antigravity worker orchestration bounda
         lane: {},
         spec,
         cwd: workspace,
-        orcaCliCommand: '/Applications/Orca.app/Contents/Resources/bin/orca',
+        orcaCliCommand: '/Applications/myorca.app/Contents/Resources/bin/orca',
         hasActiveWorkerDispatch: () => activeDispatch,
         options,
         ...acpLaunchPermission(spec, false, permission),

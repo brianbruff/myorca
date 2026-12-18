@@ -16,12 +16,12 @@ export function botDiscordErrorMessage(code: string, hostName: string | null): s
     case 'discord_not_allowed':
       return translate(
         'bots.discord.errors.notAllowed',
-        'Discord isn’t enabled for this Orca account yet.'
+        'Discord isn’t enabled for this myorca account yet.'
       )
     case 'discord_capacity_reached':
       return translate(
         'bots.discord.errors.capacityReached',
-        "Orca can't be added to more Discord servers right now. Try again later."
+        "myorca can't be added to more Discord servers right now. Try again later."
       )
     case 'not_linked':
       return translate(
@@ -31,7 +31,7 @@ export function botDiscordErrorMessage(code: string, hostName: string | null): s
     case 'not_installed':
       return translate(
         'bots.discord.errors.notInstalled',
-        'Orca isn’t installed in that Discord server.'
+        'myorca isn’t installed in that Discord server.'
       )
     case 'not_connected':
       return translate(
@@ -51,7 +51,7 @@ export function botDiscordErrorMessage(code: string, hostName: string | null): s
     case 'wrong_account':
       return translate(
         'bots.discord.errors.wrongAccount',
-        'This sign-in was started from another Orca account. Link Discord again from this one.'
+        'This sign-in was started from another myorca account. Link Discord again from this one.'
       )
     case 'rate_limited':
       return translate(

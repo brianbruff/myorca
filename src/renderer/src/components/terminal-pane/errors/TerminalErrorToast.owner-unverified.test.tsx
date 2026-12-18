@@ -34,7 +34,7 @@ it('says it is still held, not to try again shortly, after a failed Retry', asyn
     </TooltipProvider>
   )
   await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Retry' })))
-  expect(screen.getByText('Still held. Quit and reopen Orca.')).toBeTruthy()
+  expect(screen.getByText('Still held. Quit and reopen myorca.')).toBeTruthy()
   expect(screen.queryByText(/Try again shortly/)).toBeNull()
 })
 

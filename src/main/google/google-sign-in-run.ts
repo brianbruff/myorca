@@ -204,7 +204,7 @@ export async function runGoogleSignIn(
               kind: 'stray',
               message: translate(
                 'bots.google.callback.notForThisOrca',
-                'This sign-in isn’t for this Orca. Return to Orca and try again.'
+                'This sign-in isn’t for this myorca. Return to myorca and try again.'
               )
             }
           }

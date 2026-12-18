@@ -124,7 +124,7 @@ describe('localizeBuiltinSkillDescription and safety guards', () => {
     {
       'orca-cli': {
         'Operate Orca worktrees and terminals': (t) =>
-          t('test.builtinSkill.orcaCli', 'Localized Orca CLI')
+          t('test.builtinSkill.orcaCli', 'Localized myorca CLI')
       },
       clear: {
         'Clear the conversation': () => 'Built-in skill clear should not shadow command'

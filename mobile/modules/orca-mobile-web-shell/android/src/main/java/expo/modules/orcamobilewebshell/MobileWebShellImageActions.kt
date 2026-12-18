@@ -34,7 +34,7 @@ internal fun saveImageToGallery(context: Context, uri: Uri, mime: String) {
   val pending = ContentValues().apply {
     put(MediaStore.MediaColumns.DISPLAY_NAME, name)
     put(MediaStore.MediaColumns.MIME_TYPE, mime)
-    put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/Orca")
+    put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/myorca")
     put(MediaStore.MediaColumns.IS_PENDING, 1)
   }
   val target = resolver.insert(

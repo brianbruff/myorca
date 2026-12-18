@@ -51,11 +51,15 @@ const options: OrcadSlotOptions = {
   host: getRemoteHostPlatform('linux-x64'),
   remoteHome: '/home/u',
   nodePath: 'node',
-  userDataDir: '/home/u/.orca',
+  userDataDir: '/home/u/.myorca',
   bindHost: '127.0.0.1',
   port: 6768
 }
-const identity = { version: '0.1.0+a67f', remoteDir: '/home/u/.orca-remote/orcad', buildHash: 'h' }
+const identity = {
+  version: '0.1.0+a67f',
+  remoteDir: '/home/u/.myorca-remote/orcad',
+  buildHash: 'h'
+}
 
 let dataRoot = ''
 

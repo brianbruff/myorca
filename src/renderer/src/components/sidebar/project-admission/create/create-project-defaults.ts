@@ -95,7 +95,7 @@ export function formatCreateProjectParentSummary({
     !isRemoteHost &&
     isHomeProjectsFallback(trimmedParent)
   ) {
-    return '~/orca/projects'
+    return '~/myorca/projects'
   }
   return trimmedParent
 }

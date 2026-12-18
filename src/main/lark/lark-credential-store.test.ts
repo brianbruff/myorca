@@ -221,7 +221,7 @@ describe('LarkCredentialStore', () => {
     await expect(store.listApps()).rejects.toBeInstanceOf(CredentialDecryptionError)
   })
 
-  it('keeps standard-profile Lark credential path under ~/.orca/lark and state under <userData>', () => {
+  it('keeps standard-profile Lark credential path under ~/.myorca/lark and state under <userData>', () => {
     const fakeAppData = join(tmpdir(), 'orca-app-data-standard-lark')
     setAppEnvironment({
       getPath: (name) => (name === 'appData' ? fakeAppData : join(fakeAppData, 'Orca')),
@@ -236,10 +236,10 @@ describe('LarkCredentialStore', () => {
     for (const userDataPath of [
       join(fakeAppData, 'Orca'),
       join(fakeAppData, 'orca-dev'),
-      join(homedir(), '.orca')
+      join(homedir(), '.myorca')
     ]) {
       expect(defaultLarkCredentialStorePath(userDataPath)).toBe(
-        join(homedir(), '.orca', 'lark', 'apps.enc')
+        join(homedir(), '.myorca', 'lark', 'apps.enc')
       )
       const service = new LarkHostService({
         userDataPath,
@@ -248,7 +248,7 @@ describe('LarkCredentialStore', () => {
         host: () => ({}),
         isEnabled: () => false
       })
-      expect(service.credentialStore.path).toBe(join(homedir(), '.orca', 'lark', 'apps.enc'))
+      expect(service.credentialStore.path).toBe(join(homedir(), '.myorca', 'lark', 'apps.enc'))
       expect(service.stateStore.path).toBe(join(userDataPath, 'lark-state.json'))
       service.stop()
     }

@@ -76,7 +76,7 @@ function ambiguousHostFailure(
       reasonCode: 'host-owner-unclear',
       message: translate(
         'auto.store.slices.workspace.cleanup.hostUnresolved',
-        'Orca cannot tell which host owns this workspace. Refresh projects and review it again.'
+        'myorca cannot tell which host owns this workspace. Refresh projects and review it again.'
       )
     }
   }

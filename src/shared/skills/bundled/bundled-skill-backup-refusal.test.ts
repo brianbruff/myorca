@@ -9,7 +9,7 @@ import type { BundledSkillOpOutcome } from './bundled-skill-plan'
 
 const SKILLS = '/home/u/.agents/skills'
 const op = (fields: Partial<BundledSkillOpOutcome>): BundledSkillOpOutcome => ({
-  path: `${SKILLS}/orca`,
+  path: `${SKILLS}/myorca`,
   kind: 'update',
   status: 'failed',
   error: 'EXDEV',

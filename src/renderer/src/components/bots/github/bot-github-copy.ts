@@ -25,12 +25,12 @@ export function botGitHubErrorMessage(code: string, hostName: string | null): st
     case 'already_linked':
       return translate(
         'bots.github.errors.alreadyLinked',
-        'This Orca account is linked to another GitHub user. Unlink it in Settings › Bots › GitHub first.'
+        'This myorca account is linked to another GitHub user. Unlink it in Settings › Bots › GitHub first.'
       )
     case 'wrong_account':
       return translate(
         'bots.github.errors.wrongAccount',
-        'This sign-in was started from another Orca account. Sign in with GitHub again from this one.'
+        'This sign-in was started from another myorca account. Sign in with GitHub again from this one.'
       )
     case 'rate_limited':
       return translate(
@@ -103,11 +103,11 @@ export function gitHubInstallMessage(step: {
   return step.requested
     ? translate(
         'bots.github.connect.requested',
-        'An owner of the organization has been asked to approve the Orca app.'
+        'An owner of the organization has been asked to approve the myorca app.'
       )
     : translate(
         'bots.github.connect.notInstalled',
-        'The Orca app is not on any of your repositories yet.'
+        'The myorca app is not on any of your repositories yet.'
       )
 }
 
@@ -115,7 +115,7 @@ export function gitHubInstallMessage(step: {
 export function gitHubIpAllowListMessage(): string {
   return translate(
     'bots.github.connect.ipAllowList',
-    'Your organization\'s IP allow list blocks Orca. In your GitHub organization settings, under IP allow list, turn on "Enable IP allow list configuration for installed GitHub Apps".'
+    'Your organization\'s IP allow list blocks myorca. In your GitHub organization settings, under IP allow list, turn on "Enable IP allow list configuration for installed GitHub Apps".'
   )
 }
 

@@ -8,7 +8,7 @@ const t: Translate = (_key, fallback) => fallback
 
 it('names an undrawable image by its alt text or file, never by the host path', () => {
   for (const path of [
-    '/Users/owner/Library/Application Support/orca/agent-session-attachments/a9e4bdb3-b5af-4d0c-86d7-01c934d80ffe/e2e-attachment.png',
+    '/Users/owner/Library/Application Support/myorca/agent-session-attachments/a9e4bdb3-b5af-4d0c-86d7-01c934d80ffe/e2e-attachment.png',
     'C:\\Users\\owner\\AppData\\Roaming\\orca\\agent-session-attachments\\a9e4bdb3-b5af-4d0c-86d7-01c934d80ffe\\e2e-attachment.png'
   ]) {
     const label = mobileNativeChatImageLabel({ type: 'image-ref', path }, t)

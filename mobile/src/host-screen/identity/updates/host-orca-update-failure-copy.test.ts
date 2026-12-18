@@ -41,7 +41,7 @@ describe('host Orca update failure copy', () => {
   })
 
   it('reads an older host and malformed codes as the host English', async () => {
-    const message = 'Could not start the update installer. Orca remains open.'
+    const message = 'Could not start the update installer. myorca remains open.'
     for (const status of [
       { state: 'error', message },
       { state: 'error', message, messageCode: 7, messageParams: { reason: { nested: true } } }

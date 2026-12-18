@@ -108,7 +108,7 @@ describe('generate-node-compile-cache', () => {
 
   it('removes a stale cache when the target cannot be run on the build host', async () => {
     const root = makeTempDir('orca-cache-darwin-')
-    const resourcesDir = join(root, 'Orca.app', 'Contents', 'Resources')
+    const resourcesDir = join(root, 'myorca.app', 'Contents', 'Resources')
     const staleTag = join(resourcesDir, 'node-compile-cache', 'v24.23.0-arm64-540de6a9')
     mkdirSync(staleTag, { recursive: true })
     writeFileSync(join(staleTag, 'deadbeef'), 'stale')

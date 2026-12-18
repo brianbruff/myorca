@@ -29,7 +29,7 @@ export function captureGitHubImageUpload(
       : null
   if (isWebClientLocation() && address.runtime.kind === 'local' && !webEnvironment) {
     throw new Error(
-      translate('web.runtime.pairServerFirst', 'Pair this web client with an Orca server first.')
+      translate('web.runtime.pairServerFirst', 'Pair this web client with an myorca server first.')
     )
   }
   const runtime = webEnvironment

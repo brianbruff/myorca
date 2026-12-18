@@ -23,15 +23,15 @@ export const GITHUB_MARK_PR_READY_UPDATE_REQUIRED_MESSAGE =
 export const GITLAB_READY_FOR_REVIEW_RUNTIME_CAPABILITY =
   'gitlab.updateMR.readyForReview.v1' as const
 export const GITLAB_READY_FOR_REVIEW_UPDATE_REQUIRED_MESSAGE =
-  'Marking a merge request ready requires a newer Orca server. Update the server and try again.'
+  'Marking a merge request ready requires a newer myorca server. Update the server and try again.'
 // Older servers drop `involvement` from gitlab.listMRs and would list everyone's MRs.
 export const GITLAB_MR_INVOLVEMENT_RUNTIME_CAPABILITY = 'gitlab.listMRs.involvement.v1' as const
 export const GITLAB_MR_INVOLVEMENT_UPDATE_REQUIRED_MESSAGE =
-  'Filtering merge requests by you requires a newer Orca server. Update the server and try again.'
+  'Filtering merge requests by you requires a newer myorca server. Update the server and try again.'
 // Older servers drop `query` from gitlab.listIssues and would list issues the search does not match.
 export const GITLAB_ISSUE_SEARCH_RUNTIME_CAPABILITY = 'gitlab.listIssues.query.v1' as const
 export const GITLAB_ISSUE_SEARCH_UPDATE_REQUIRED_MESSAGE =
-  'Searching issues requires a newer Orca server. Update the server and try again.'
+  'Searching issues requires a newer myorca server. Update the server and try again.'
 // Commit-message generation: the host plans Antigravity with the model the user configured.
 // Kept for pre-#50123 clients; v1.4.286 also advertised it while retiring agy -p, so do not gate on it.
 export const ANTIGRAVITY_CONFIGURED_MODEL_RUNTIME_CAPABILITY =

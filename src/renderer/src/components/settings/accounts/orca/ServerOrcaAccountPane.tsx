@@ -51,19 +51,19 @@ export function ServerOrcaAccountPane({
         })
       : t(
           'components.settings.orcaAccount.server.wslNotConnected',
-          'Connect {{host}} in Settings → Remote Orca servers to view or sign in its Orca account.',
+          'Connect {{host}} in Settings → Remote myorca servers to view or sign in its myorca account.',
           { host }
         )
     : !account
       ? settled
         ? t(
             'components.settings.orcaAccount.server.unread',
-            'Can’t read {{host}}’s Orca account. Update or reconnect {{host}}.',
+            'Can’t read {{host}}’s myorca account. Update or reconnect {{host}}.',
             { host }
           )
         : accountStatusCopy(undefined, undefined, t)
       : cantSave !== null
-        ? t('bots.host.notice.cantSave', '{{host}} can’t save an Orca sign-in: {{reason}}', {
+        ? t('bots.host.notice.cantSave', '{{host}} can’t save an myorca sign-in: {{reason}}', {
             host,
             reason: cantSave
           })

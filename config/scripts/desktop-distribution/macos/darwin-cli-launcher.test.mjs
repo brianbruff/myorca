@@ -11,11 +11,11 @@ const DENY_WRITES_PROFILE =
 function runLauncherWithoutWrites(minimumSystemVersion) {
   const home = realpathSync(mkdtempSync(join(tmpdir(), 'orca-darwin-cli-')))
   onTestFinished(() => rmSync(home, { recursive: true, force: true }))
-  const contents = join(home, 'Orca.app', 'Contents')
+  const contents = join(home, 'myorca.app', 'Contents')
   const launcher = join(contents, 'Resources', 'bin', 'orca')
   const electron = join(contents, 'MacOS', 'Orca')
-  const agentsContents = join(contents, 'Helpers', 'Orca Agents.app', 'Contents')
-  const agents = join(agentsContents, 'MacOS', 'Orca Agents')
+  const agentsContents = join(contents, 'Helpers', 'myorca Agents.app', 'Contents')
+  const agents = join(agentsContents, 'MacOS', 'myorca Agents')
   for (const file of [launcher, electron, agents]) {
     mkdirSync(dirname(file), { recursive: true })
   }

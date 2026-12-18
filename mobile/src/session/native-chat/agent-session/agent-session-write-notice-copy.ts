@@ -14,7 +14,7 @@ const HOST_UPDATE_SENTENCES: Partial<
   Record<AgentSessionWriteNoticeSentence, (t: Translate, update: string) => string>
 > = {
   capacity: (t, update) =>
-    joinSentences([t('session.writeNotice.requestLimit', 'Orca hit a request limit.'), update]),
+    joinSentences([t('session.writeNotice.requestLimit', 'myorca hit a request limit.'), update]),
   unsupported: (_t, update) => update,
   updateOrcaToKeepUsing: (_t, update) => update,
   updateOrcaToOpenChat: (_t, update) => update
@@ -84,17 +84,17 @@ function baseWriteNoticeSentences(
     capacity: () =>
       t(
         'session.writeNotice.capacity',
-        'Orca on the computer running this chat has hit a request limit. Update Orca there, then try again.'
+        'myorca on the computer running this chat has hit a request limit. Update myorca there, then try again.'
       ),
     outcomeUnknown: () =>
       t(
         'session.writeNotice.outcomeUnknown',
-        "Orca couldn't confirm what happened. Check the chat."
+        "myorca couldn't confirm what happened. Check the chat."
       ),
     sendOutcomeLost: () =>
       t(
         'session.writeNotice.sendOutcomeLost',
-        "Orca couldn't confirm your message reached the agent. Check the chat, then send it again if needed."
+        "myorca couldn't confirm your message reached the agent. Check the chat, then send it again if needed."
       ),
     continuationSuperseded: () =>
       t(
@@ -109,12 +109,12 @@ function baseWriteNoticeSentences(
     cancelNotSaved: () =>
       t('session.writeNotice.cancelNotSaved', "Couldn't cancel this question or approval."),
     historyUnreadable: () =>
-      t('session.writeNotice.historyUnreadable', "Orca couldn't read this chat's saved history."),
+      t('session.writeNotice.historyUnreadable', "myorca couldn't read this chat's saved history."),
     historyUnusable: () => t('session.writeNotice.historyUnusable', 'Unable to load this chat.'),
     historyUnavailable: () =>
       t(
         'session.writeNotice.historyUnavailable',
-        "Orca couldn't open this chat's history right now."
+        "myorca couldn't open this chat's history right now."
       ),
     diskFull: () =>
       t('session.writeNotice.diskFull', 'The disk on the computer running this chat is full.'),
@@ -123,24 +123,24 @@ function baseWriteNoticeSentences(
     savedInOtherFolder: () =>
       t('session.writeNotice.savedInOtherFolder', 'This conversation was saved in another folder.'),
     savedByNewerOrca: () =>
-      t('session.writeNotice.savedByNewerOrca', 'Chats were saved by a newer Orca.'),
+      t('session.writeNotice.savedByNewerOrca', 'Chats were saved by a newer myorca.'),
     updateOrcaToKeepUsing: () =>
-      t('session.writeNotice.updateOrcaToKeepUsing', 'Update Orca to keep using them.'),
+      t('session.writeNotice.updateOrcaToKeepUsing', 'Update myorca to keep using them.'),
     chatSavedByNewerOrca: () =>
-      t('session.writeNotice.chatSavedByNewerOrca', 'This chat was saved by a newer Orca.'),
+      t('session.writeNotice.chatSavedByNewerOrca', 'This chat was saved by a newer myorca.'),
     updateOrcaToOpenChat: () =>
-      t('session.writeNotice.updateOrcaToOpenChat', 'Update Orca to open it.'),
+      t('session.writeNotice.updateOrcaToOpenChat', 'Update myorca to open it.'),
     unsupported: () =>
       t(
         'session.writeNotice.unsupported',
-        'This needs a newer Orca on the computer running this chat. Update Orca there, then try again.'
+        'This needs a newer myorca on the computer running this chat. Update myorca there, then try again.'
       ),
     notAvailable: () => t('session.writeNotice.notAvailable', "This isn't available in this chat."),
     cannotRunHere: () =>
-      t('session.writeNotice.cannotRunHere', "Orca can't run this agent in a chat here."),
-    unreachable: () => t('session.writeNotice.unreachable', "Orca couldn't reach the agent."),
+      t('session.writeNotice.cannotRunHere', "myorca can't run this agent in a chat here."),
+    unreachable: () => t('session.writeNotice.unreachable', "myorca couldn't reach the agent."),
     recordFailed: () =>
-      t('session.writeNotice.recordFailed', "Orca couldn't save this to the chat's history."),
+      t('session.writeNotice.recordFailed', "myorca couldn't save this to the chat's history."),
     attachmentExpired: () => t('session.writeNotice.attachmentExpired', 'This attachment expired.'),
     reattachFile: () => t('session.writeNotice.reattachFile', 'Remove it and attach it again.'),
     reattachFiles: () =>
@@ -267,17 +267,17 @@ function baseWriteNoticeSentences(
     hostReconciling: () =>
       t(
         'session.writeNotice.hostReconciling',
-        'Orca is still checking on this chat after restarting.'
+        'myorca is still checking on this chat after restarting.'
       ),
     waitMoment: () => t('session.writeNotice.waitMoment', 'Wait a moment.'),
     recordUnreadable: () =>
-      t('session.writeNotice.recordUnreadable', "Orca couldn't read this chat's saved state."),
+      t('session.writeNotice.recordUnreadable', "myorca couldn't read this chat's saved state."),
     mailOwnerUnconfirmed: () =>
       t(
         'session.writeNotice.mailOwnerUnconfirmed',
-        "Orca couldn't confirm this message is still meant for this chat."
+        "myorca couldn't confirm this message is still meant for this chat."
       ),
-    chatNotFound: () => t('session.writeNotice.chatNotFound', "Orca can't find this chat."),
+    chatNotFound: () => t('session.writeNotice.chatNotFound', "myorca can't find this chat."),
     startNewChat: () => t('session.writeNotice.startNewChat', 'Start a new chat to continue.'),
     tryAgain: () => t('session.writeNotice.tryAgain', 'Try again.')
   }

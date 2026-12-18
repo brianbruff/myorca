@@ -69,7 +69,7 @@ vi.mock('./macos-update-running-instances', () => ({
 const requireHere = createRequire(import.meta.url)
 const electronId = createRequire(requireHere.resolve('electron-updater')).resolve('electron')
 const SHIPIT_RUNNING =
-  '/Applications/Orca.app/Contents/Frameworks/Squirrel.framework/Resources/ShipIt com.stablyai.orca.ShipIt /state'
+  '/Applications/myorca.app/Contents/Frameworks/Squirrel.framework/Resources/ShipIt com.stablyai.orca.ShipIt /state'
 
 /** Squirrel.Mac as MacUpdater sees it. Electron announces the quit inside quitAndInstall, before closing windows. */
 class FakeSquirrel extends EventEmitter {
@@ -120,11 +120,11 @@ const { platform, execPath } = process
 beforeEach(async () => {
   home = mkdtempSync(join(tmpdir(), 'orca-mac-restart-'))
   cache = join(home, 'Library', 'Caches', 'com.stablyai.orca.ShipIt')
-  coordination = join(home, 'Library', 'Application Support', 'orca', 'bundle-coordination')
+  coordination = join(home, 'Library', 'Application Support', 'myorca', 'bundle-coordination')
   vi.stubEnv('HOME', home)
   vi.stubEnv('USERPROFILE', home)
   Object.defineProperty(process, 'platform', { value: 'darwin' })
-  process.execPath = '/Applications/Orca.app/Contents/MacOS/Orca'
+  process.execPath = '/Applications/myorca.app/Contents/MacOS/myorca'
   vi.useFakeTimers({ now: 0, toFake: ['setTimeout', 'clearTimeout', 'Date'] })
   vi.clearAllMocks()
   policy = undefined

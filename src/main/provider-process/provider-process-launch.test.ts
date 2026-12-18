@@ -12,8 +12,8 @@ describe('resolveProviderChildEnv', () => {
     const env = resolveProviderChildEnv(
       {
         env: {
-          PATH: '/home/u/.config/orca/linux-orca-cli-shim:/tmp/.mount_orcaX/usr/bin:/usr/bin',
-          ORCA_CLI_COMMAND: '/home/u/.config/orca/linux-orca-cli-shim/orca'
+          PATH: '/home/u/.config/myorca/linux-orca-cli-shim:/tmp/.mount_orcaX/usr/bin:/usr/bin',
+          ORCA_CLI_COMMAND: '/home/u/.config/myorca/linux-orca-cli-shim/orca'
         }
       },
       {
@@ -28,8 +28,8 @@ describe('resolveProviderChildEnv', () => {
     )
 
     expect(env).toEqual({
-      PATH: '/home/u/.config/orca/linux-orca-cli-shim:/usr/bin',
-      ORCA_CLI_COMMAND: '/home/u/.config/orca/linux-orca-cli-shim/orca',
+      PATH: '/home/u/.config/myorca/linux-orca-cli-shim:/usr/bin',
+      ORCA_CLI_COMMAND: '/home/u/.config/myorca/linux-orca-cli-shim/orca',
       HOME: '/home/u'
     })
   })

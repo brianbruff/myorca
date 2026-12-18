@@ -39,7 +39,7 @@ const WSL_INTEROP_RECOVERY = wslInteropRecoveryScript()
 
 export function buildWslLauncher(
   windowsLauncherPath: string,
-  bridgePath = '${XDG_DATA_HOME:-$HOME/.local/share}/orca/orca-wsl-bridge.ps1'
+  bridgePath = '${XDG_DATA_HOME:-$HOME/.local/share}/myorca/orca-wsl-bridge.ps1'
 ): string {
   return buildLauncher(
     windowsLauncherPath,
@@ -225,7 +225,7 @@ function bridgeLines(lines: readonly string[]): string {
 
 export function getBridgePathFromCommandPath(commandPath: string): string {
   // Current and legacy command names share one bridge under ~/.local/share/orca.
-  return `${commandPath.replace(/\/\.local\/bin\/(?:orca|orca-ide)$/, '/.local/share/orca')}/orca-wsl-bridge.ps1`
+  return `${commandPath.replace(/\/\.local\/bin\/(?:orca|orca-ide)$/, '/.local/share/myorca')}/orca-wsl-bridge.ps1`
 }
 
 export function buildSafeReplaceGuard(path: string, managedMarker: string): string {

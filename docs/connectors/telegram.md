@@ -7,7 +7,7 @@ Connect any Orca bot to its own Telegram bot using one-tap setup (Telegram Manag
 1. Open your bot in Orca and go to **Connectors → Add → Telegram**.
 2. Scan the QR code with your phone or click **Open in Telegram**.
 3. Telegram opens a pre-filled **Create New Bot** sheet with your bot's name and suggested `@username`. Tap **Create Bot**.
-4. Orca receives the bot token once from the pairing handoff (deleted from the cloud on first read), encrypts it locally in `~/.orca/telegram/bots.enc` (with polling offsets and thread state stored in `~/.orca/telegram/state.json`), and starts listening immediately.
+4. Orca receives the bot token once from the pairing handoff (deleted from the cloud on first read), encrypts it locally in `~/.myorca/telegram/bots.enc` (with polling offsets and thread state stored in `~/.myorca/telegram/state.json`), and starts listening immediately.
 5. Verify the **Signed in as** line matches your Telegram account (click **Not you?** to disconnect and restart with another account).
 
 ## Using Your Bot in Telegram

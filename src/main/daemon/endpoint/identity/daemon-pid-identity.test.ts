@@ -40,7 +40,7 @@ describe('commandLineMatchesDaemon', () => {
   it('accepts daemon-entry and daemon-relay-entry with Windows pipe paths', () => {
     expect(
       commandLineMatchesDaemon(
-        `"C:\\Program Files\\Orca\\Orca.exe" "C:\\Program Files\\Orca\\resources\\app.asar.unpacked\\out\\main\\daemon-entry.js" --socket ${winPipe} --token ${winToken}`,
+        `"C:\\Program Files\\Orca\\myorca.exe" "C:\\Program Files\\Orca\\resources\\app.asar.unpacked\\out\\main\\daemon-entry.js" --socket ${winPipe} --token ${winToken}`,
         winPipe,
         winToken
       )
@@ -64,13 +64,13 @@ describe('commandLineMatchesDaemon', () => {
     ).toBe(true)
     expect(
       commandLineMatchesDaemon(
-        `/Applications/Orca Agents.app/Contents/Resources/bin/orca-terminal-host --socket /tmp/daemon-v65.sock --token /tmp/daemon-v65.token`,
+        `/Applications/myorca Agents.app/Contents/Resources/bin/orca-terminal-host --socket /tmp/daemon-v65.sock --token /tmp/daemon-v65.token`,
         '/tmp/daemon-v65.sock',
         '/tmp/daemon-v65.token'
       )
     ).toBe(true)
     // Packaged macOS staged the binary under userData, whose path has a space and no `.app/`.
-    const macUserData = '/Users/alice/Library/Application Support/Orca'
+    const macUserData = '/Users/alice/Library/Application Support/myorca'
     const macStagedBin = `${macUserData}/rust-daemon-host/0123456789abcdef/orca-terminal-host`
     const macSocket = `${macUserData}/daemon/daemon-v65.sock`
     const macToken = `${macUserData}/daemon/daemon-v65.token`

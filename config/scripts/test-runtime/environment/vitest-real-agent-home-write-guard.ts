@@ -13,6 +13,7 @@ const AGENT_HOME_ENTRIES = [
   '.codex',
   '.claude',
   '.orca',
+  '.myorca',
   '.cursor',
   '.copilot',
   '.gemini',
@@ -66,13 +67,16 @@ function realHomes(): string[] {
   return homes.filter((home): home is string => Boolean(home))
 }
 
-/** Folder roots end in a separator so `~/.orca` never covers `~/.orca-relay`; file prefixes do not. */
+/** Folder roots end in a separator; file prefixes do not. */
 function protectedRoots(): string[] {
   const folders = realHomes().flatMap((home) => [
     ...AGENT_HOME_ENTRIES.map((entry) => join(home, entry)),
     join(home, 'Library', 'Application Support', 'orca'),
     join(home, '.config', 'orca'),
-    join(home, 'AppData', 'Roaming', 'orca')
+    join(home, 'AppData', 'Roaming', 'orca'),
+    join(home, 'Library', 'Application Support', 'myorca'),
+    join(home, '.config', 'myorca'),
+    join(home, 'AppData', 'Roaming', 'myorca')
   ])
   for (const name of INHERITED_STATE_ENV) {
     const value = process.env[name]

@@ -179,7 +179,10 @@ export const shortPaneLongAnswer = defineFixture({
           { length: 6 },
           (_, index) => `Part ${index + 1}: a full sentence of answer.`
         ).join('\n\n'),
-        images: ['a', 'b', 'c'].map((id) => ({ id, path: `/home/me/.orca/attachments/${id}.png` }))
+        images: ['a', 'b', 'c'].map((id) => ({
+          id,
+          path: `/home/me/.myorca/attachments/${id}.png`
+        }))
       },
       'immediate'
     ),

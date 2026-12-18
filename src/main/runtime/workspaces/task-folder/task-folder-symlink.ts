@@ -312,7 +312,7 @@ export async function finalizeTaskFolderRootRemoval(
   if (!identity || !(await verifyTaskFolderRootIdentity(identity))) {
     return
   }
-  const orcaDir = path.join(taskFolderRoot, '.orca')
+  const orcaDir = path.join(taskFolderRoot, '.myorca')
   const orcaDirStat = await fs.lstat(orcaDir).catch(() => null)
   if (orcaDirStat && !orcaDirStat.isSymbolicLink() && orcaDirStat.isDirectory()) {
     await fs.rmdir(orcaDir).catch(() => undefined)

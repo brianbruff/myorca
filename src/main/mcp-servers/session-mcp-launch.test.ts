@@ -589,7 +589,7 @@ describe('the MCP servers a chat launches with', () => {
     )
   })
 
-  it('marks hostMcpConfigAbsent only when the non-bot host config file and .orca folder are absent', async () => {
+  it('marks hostMcpConfigAbsent only when the non-bot host config file and .myorca folder are absent', async () => {
     const neverConfigured = tempDir('mcp-host-absent-')
     const workspace = tempDir('mcp-workspace-')
     const absent = await sessionMcpLaunchTools(
@@ -622,9 +622,9 @@ describe('the MCP servers a chat launches with', () => {
     )
     expect(afterClear.tools.hostMcpConfigAbsent).toBe(false)
 
-    // Even if bot-tools.json was manually deleted, the .orca folder remains -> fail closed.
+    // Even if bot-tools.json was manually deleted, the .myorca folder remains -> fail closed.
     const deletedFile = tempDir('mcp-host-deleted-file-')
-    mkdirSync(join(deletedFile, '.orca'), { recursive: true })
+    mkdirSync(join(deletedFile, '.myorca'), { recursive: true })
     const afterDelete = await sessionMcpLaunchTools(
       null,
       session('antigravity', `repo-1::${workspace}`),
@@ -660,11 +660,11 @@ describe('the MCP servers a chat launches with', () => {
     )
     expect(orphanedBot.tools.hostMcpConfigAbsent).toBe(false)
 
-    // A symlinked (including dangling) workspace `.orca` component fails closed.
+    // A symlinked (including dangling) workspace `.myorca` component fails closed.
     const symlinkedWorkspace = tempDir('mcp-symlinked-orca-')
     symlinkSync(
       join(symlinkedWorkspace, 'missing-target'),
-      join(symlinkedWorkspace, '.orca'),
+      join(symlinkedWorkspace, '.myorca'),
       'junction'
     )
     const symlinked = await sessionMcpLaunchTools(
@@ -677,8 +677,8 @@ describe('the MCP servers a chat launches with', () => {
 
     // An unreadable or corrupt host list also fails closed.
     const corrupt = tempDir('mcp-host-corrupt-')
-    mkdirSync(join(corrupt, '.orca'), { recursive: true })
-    writeFileSync(join(corrupt, '.orca', 'bot-tools.json'), '{not-json')
+    mkdirSync(join(corrupt, '.myorca'), { recursive: true })
+    writeFileSync(join(corrupt, '.myorca', 'bot-tools.json'), '{not-json')
     const failed = await sessionMcpLaunchTools(
       null,
       session('antigravity', `repo-1::${workspace}`),

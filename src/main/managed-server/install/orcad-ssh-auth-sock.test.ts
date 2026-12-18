@@ -258,7 +258,7 @@ describe('orcad-ssh-auth-sock (#47388)', () => {
   })
 
   it('refreshes the shared symlink only on persistent forwarding transports and heals dead sockets', async () => {
-    expect(orcadRefreshSshAuthSockCommand(WIN_HOST, 'C:\\Users\\test\\.orca')).toBeNull()
+    expect(orcadRefreshSshAuthSockCommand(WIN_HOST, 'C:\\Users\\test\\.myorca')).toBeNull()
     if (process.platform === 'win32') {
       return
     }

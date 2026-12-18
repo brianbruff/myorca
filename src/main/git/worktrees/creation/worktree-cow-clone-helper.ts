@@ -217,7 +217,7 @@ export async function cloneTreeWithCowHelper(
   if (!helper) {
     return 'unsupported'
   }
-  // On Linux, pass a caller-owned stage path (preferring .orca-preparing) so crashes never pollute the worktree.
+  // On Linux, pass a caller-owned stage path (preferring .myorca-preparing) so crashes never pollute the worktree.
   const stageDir =
     process.platform === 'linux' ? await buildCowStagePath(dstPath, stageParentDir) : null
   const argv = stageDir
@@ -266,7 +266,7 @@ export async function cloneWorktreeWithCowHelper(args: {
     return 'unsupported'
   }
   const releaseSlot = await acquireCowWorktreeCloneSlot(args.signal)
-  // Pass a caller-owned stage path (preferring .orca-preparing) so abort/crash cleanup reaps partials.
+  // Pass a caller-owned stage path (preferring .myorca-preparing) so abort/crash cleanup reaps partials.
   const stageDir = await buildCowStagePath(args.dstDir, args.stageParentDir)
   const argv = [
     'clone-worktree',

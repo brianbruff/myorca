@@ -90,7 +90,7 @@ describe('bot failure codes', () => {
       errorParams: { bot: 'Ada' }
     })
     expect(automationRunFailure('botsOff').error).toBe(
-      'Bots are turned off in Settings, so Orca skipped this run.'
+      'Bots are turned off in Settings, so myorca skipped this run.'
     )
   })
 

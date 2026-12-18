@@ -18,7 +18,7 @@ export function discoverInstallRegistryState({ failClosed = false } = {}) {
     `$uninstallName = $null; $displayName = $null; $displayVersion = $null; $uninstallString = $null`,
     `foreach ($k in @(Get-ChildItem $un -ErrorAction SilentlyContinue)) {`,
     `  $dn = $k.GetValue('DisplayName'); $il = $k.GetValue('InstallLocation')`,
-    `  if ($dn -eq 'Orca' -or ($il -and $il -match '\\\\Programs\\\\orca')) {`,
+    `  if ($dn -eq 'Orca' -or ($il -and $il -match '\\\\Programs\\\\myorca')) {`,
     `    $uninstallName = $k.PSChildName; $displayName = $dn; $displayVersion = $k.GetValue('DisplayVersion')`,
     `    $us = $k.GetValue('UninstallString'); if ($us) { $uninstallString = $us }`,
     `  }`,

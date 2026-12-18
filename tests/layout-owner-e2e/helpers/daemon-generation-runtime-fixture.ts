@@ -56,7 +56,7 @@ function knownOrcaUserDataDirs(): string[] {
     return [
       path.join(appSupport, 'orca'),
       path.join(appSupport, 'orca-dev'),
-      path.join(appSupport, 'orca-dev-wt')
+      path.join(appSupport, 'myorca-dev-wt')
     ]
   }
   if (process.platform === 'win32') {
@@ -64,14 +64,14 @@ function knownOrcaUserDataDirs(): string[] {
     return [
       path.join(roaming, 'orca'),
       path.join(roaming, 'orca-dev'),
-      path.join(roaming, 'orca-dev-wt')
+      path.join(roaming, 'myorca-dev-wt')
     ]
   }
   const config = process.env.XDG_CONFIG_HOME ?? path.join(homedir(), '.config')
   return [
     path.join(config, 'orca'),
     path.join(config, 'orca-dev'),
-    path.join(config, 'orca-dev-wt')
+    path.join(config, 'myorca-dev-wt')
   ]
 }
 

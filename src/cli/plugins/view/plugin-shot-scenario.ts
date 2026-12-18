@@ -217,7 +217,7 @@ export async function takePluginScenarioShot(
     request.out ??
     join(
       dir,
-      '.orca',
+      '.myorca',
       'shots',
       `${pluginKey}-${panel.id}.${pluginScenarioFileStem(request.scenario)}.png`
     )

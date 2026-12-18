@@ -138,7 +138,7 @@ describe('the Google app a sign-in goes through', () => {
   })
 
   it('is this computer’s app when the saved account can’t be read', async () => {
-    const accounts = join(home.dir, '.orca', 'google', 'accounts')
+    const accounts = join(home.dir, '.myorca', 'google', 'accounts')
     mkdirSync(accounts, { recursive: true })
     writeFileSync(join(accounts, `${Buffer.from('me@gmail.com').toString('base64url')}.enc`), 'x')
     const { used } = await signIn('me@gmail.com', 'me@gmail.com')
@@ -234,7 +234,7 @@ describe('a Google sign-in that fails after Google returned', () => {
       })
     ])
     expect(error).toBe(
-      'Orca couldn’t reach Google from this computer. Check your VPN, proxy or HTTPS inspection, then try again.'
+      'myorca couldn’t reach Google from this computer. Check your VPN, proxy or HTTPS inspection, then try again.'
     )
     expect(page).toContain('Orca couldn’t reach Google from this computer.')
     expect(logged).toEqual(['[google] sign-in failed at token exchange: network'])
@@ -246,7 +246,7 @@ describe('a Google sign-in that fails after Google returned', () => {
     )
     expect(code).toBe('googleSignInInvalidClient')
     expect(error).toBe(
-      'Google rejected this app’s client secret. Download the client file again and import it in Orca.'
+      'Google rejected this app’s client secret. Download the client file again and import it in myorca.'
     )
     expect(logged).toEqual(['[google] sign-in failed at token exchange: invalid_client'])
   })
@@ -256,7 +256,7 @@ describe('a Google sign-in that fails after Google returned', () => {
       Promise.resolve(Response.json({ error: 'invalid_grant' }, { status: 400 }))
     )
     expect(error).toBe(
-      'Google says this sign-in was already used or has expired. Start again in Orca.'
+      'Google says this sign-in was already used or has expired. Start again in myorca.'
     )
     expect(logged).toEqual(['[google] sign-in failed at token exchange: invalid_grant'])
   })
@@ -277,7 +277,7 @@ describe('a Google sign-in that fails after Google returned', () => {
     const { error, logged } = await failedSignIn(() =>
       Promise.resolve(Response.json({ error: 'unauthorized_client' }, { status: 400 }))
     )
-    expect(error).toBe('Google didn’t finish the sign-in. Start again in Orca.')
+    expect(error).toBe('Google didn’t finish the sign-in. Start again in myorca.')
     expect(logged).toEqual(['[google] sign-in failed at token exchange: refused'])
   })
 
@@ -307,7 +307,7 @@ describe('a Google sign-in that fails after Google returned', () => {
   it('says the device stopped answering when it went quiet before a save that failed', async () => {
     const file = join(
       home.dir,
-      '.orca',
+      '.myorca',
       'google',
       'accounts',
       `${Buffer.from('me@gmail.com').toString('base64url')}.enc`
@@ -326,7 +326,7 @@ describe('a Google sign-in that fails after Google returned', () => {
     // A folder where the account's file goes: reading it finds nothing, writing it fails.
     const file = join(
       home.dir,
-      '.orca',
+      '.myorca',
       'google',
       'accounts',
       `${Buffer.from('me@gmail.com').toString('base64url')}.enc`
@@ -334,7 +334,7 @@ describe('a Google sign-in that fails after Google returned', () => {
     mkdirSync(file, { recursive: true })
     writeFileSync(join(file, 'keep'), 'x')
     const { error, logged } = await failedSignIn(() => tokens())
-    expect(error).toBe('Orca couldn’t save the Google account on this computer. Try again.')
+    expect(error).toBe('myorca couldn’t save the Google account on this computer. Try again.')
     expect(logged).toEqual(['[google] sign-in failed at save: save_failed'])
   })
 })

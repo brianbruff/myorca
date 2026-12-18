@@ -44,8 +44,8 @@ describe('agentCliUpdaterEnvironment', () => {
       platform: 'linux',
       env: { HOME: '/home/dev' },
       realPath:
-        '/home/dev/.config/orca/codex-runtime-home/home/packages/standalone/releases/0.177.4-x86_64-unknown-linux-musl/bin/codex',
-      home: '/home/dev/.config/orca/codex-runtime-home/home'
+        '/home/dev/.config/myorca/codex-runtime-home/home/packages/standalone/releases/0.177.4-x86_64-unknown-linux-musl/bin/codex',
+      home: '/home/dev/.config/myorca/codex-runtime-home/home'
     },
     {
       name: "another home set, installed into the user's own (pre-package layout)",

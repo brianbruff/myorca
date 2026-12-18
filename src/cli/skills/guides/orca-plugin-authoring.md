@@ -19,8 +19,8 @@ Pass `--json` to every `ORCA plugin` command and branch on `error.code`, not on 
 - **Your files:** a new folder, ideally its own Git repository, with `orca-plugin.json` at its
   root, made by `ORCA plugin create` (never overwrites). Paths are on the machine that runs Orca;
   with `--environment` pass an absolute path on that server.
-- **Types:** `ORCA plugin types <dir>` (also run by `dev watch`) writes `.orca/types/` for every
-  surface; the plugin's `tsconfig.json` extends `./.orca/types/tsconfig.json`. Never edit `.orca/`.
+- **Types:** `ORCA plugin types <dir>` (also run by `dev watch`) writes `.myorca/types/` for every
+  surface; the plugin's `tsconfig.json` extends `./.myorca/types/tsconfig.json`. Never edit `.myorca/`.
 - **Ground truth:** the references below match this Orca. Read them instead of guessing.
 
 ## Pick the shape
@@ -66,7 +66,7 @@ with `terminal:send` can.
 
 1. `ORCA plugin create ./my-plugin --template components --json`. Leave out `--publisher`.
 2. In a background terminal, run `ORCA plugin dev watch ./my-plugin --check --shot
-   ./my-plugin/.orca/shots --json` and keep reading it (events in `references/workflow.md`).
+   ./my-plugin/.myorca/shots --json` and keep reading it (events in `references/workflow.md`).
    Consent exits `3`: see [Approval](#approval).
 3. Edit and save. Each save prints `reloaded`, a `check` of what each panel drew or threw, and a
    `shot` whose `path` is a PNG of the panel exactly as Orca draws it: read the image and fix

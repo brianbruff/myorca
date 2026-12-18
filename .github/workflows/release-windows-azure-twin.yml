@@ -518,8 +518,8 @@ jobs:
               $list.Add($relative)
             }
 
-          if (-not ($list -contains 'Orca.exe')) {
-            throw 'Orca.exe was not staged for signing; unpacked layout changed?'
+          if (-not ($list -contains 'myorca.exe')) {
+            throw 'myorca.exe was not staged for signing; unpacked layout changed?'
           }
           if (-not ($list | Where-Object { $_ -like '*conpty_console_list.node' })) {
             throw 'node-pty conpty_console_list.node was not staged.'
@@ -1035,8 +1035,8 @@ jobs:
           $unpacked = 'dist/win-unpacked'
           $installerName = 'orca-windows-setup.exe'
 
-          if (-not (Test-Path -LiteralPath "$unpacked/Orca.exe" -PathType Leaf)) {
-            throw "Missing unpacked Orca.exe at $unpacked/Orca.exe"
+          if (-not (Test-Path -LiteralPath "$unpacked/myorca.exe" -PathType Leaf)) {
+            throw "Missing unpacked myorca.exe at $unpacked/myorca.exe"
           }
 
           $root = Resolve-Path $unpacked
@@ -1253,7 +1253,7 @@ jobs:
           } else {
             $listFile = Join-Path $env:BATCH_DIR 'lists\inner-signing-list-x64.txt'
             $targets = @(Get-Content -LiteralPath $listFile | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
-            foreach ($req in @('Orca.exe', 'resources\bin\orca.exe', 'resources\bin\orca-agent-hook.exe', 'resources\elevate.exe')) {
+            foreach ($req in @('myorca.exe', 'resources\bin\orca.exe', 'resources\bin\orca-agent-hook.exe', 'resources\elevate.exe')) {
               if ($targets -notcontains $req) { $targets += $req }
             }
             foreach ($rel in $targets) {

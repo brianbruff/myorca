@@ -180,7 +180,7 @@ describe('resolveRemoteMarkdownFileLink', () => {
 
     statRuntimePathMock.mockResolvedValueOnce({ size: 42, isDirectory: false, mtime: 1 })
     const scratchPath =
-      '/home/user/.config/orca/chat-scratch/0123456789abcdef0123456789abcdef/notes.md'
+      '/home/user/.config/myorca/chat-scratch/0123456789abcdef0123456789abcdef/notes.md'
     const scratchResult = await resolveRemoteMarkdownFileLink({
       sourceOwner: { kind: 'runtime', runtimeEnvironmentId: 'env-a' },
       sourceWorktreeId: 'wt-docs',

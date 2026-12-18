@@ -148,7 +148,7 @@ describe('agent hook token auth and argv isolation', () => {
     })
 
     it('keeps hook and launch tokens off curl argv across all POSIX scripts and fallbacks', async () => {
-      const endpointDir = join(workDir, 'Application Support', 'orca', 'agent-hooks')
+      const endpointDir = join(workDir, 'Application Support', 'myorca', 'agent-hooks')
       const endpointFile = join(endpointDir, 'endpoint.env')
       expect(
         writeEndpointFile(endpointDir, endpointFile, {

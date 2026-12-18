@@ -26,12 +26,12 @@ export function botLinearErrorMessage(code: string, hostName: string | null): st
     case 'wrong_account':
       return translate(
         'bots.linear.errors.wrongAccount',
-        'This sign-in was started from another Orca account. Connect Linear again from this one.'
+        'This sign-in was started from another myorca account. Connect Linear again from this one.'
       )
     case 'already_linked':
       return translate(
         'bots.linear.errors.alreadyLinked',
-        'This Orca account is linked to another Linear user in that workspace. Unlink it in Settings › Bots › Linear first.'
+        'This myorca account is linked to another Linear user in that workspace. Unlink it in Settings › Bots › Linear first.'
       )
     case 'not_a_member':
       return translate(
@@ -79,10 +79,10 @@ export function linearWorkspaceLabel(name: string, urlKey: string | undefined): 
 /** Who Orca acts as in Linear, and from where. */
 export function linearActsAs(hostName: string | null): string {
   return hostName
-    ? translate('bots.linear.setup.actsOnHost', 'Orca acts as that Linear user from {{host}}.', {
+    ? translate('bots.linear.setup.actsOnHost', 'myorca acts as that Linear user from {{host}}.', {
         host: hostName
       })
-    : translate('bots.linear.setup.actsAsYou', 'Orca acts as you in Linear from this computer.')
+    : translate('bots.linear.setup.actsAsYou', 'myorca acts as you in Linear from this computer.')
 }
 
 /** What to type on a Linear issue to ask the bot. */

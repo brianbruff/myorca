@@ -26,26 +26,34 @@ export function connectorAccountErrorMessage(
         { host: hostName, service }
       )
     case 'account_changed':
-      return t('bots.host.errors.accountChanged', '{{host}}’s Orca sign-in changed. Start again.', {
-        host: hostName
-      })
+      return t(
+        'bots.host.errors.accountChanged',
+        '{{host}}’s myorca sign-in changed. Start again.',
+        {
+          host: hostName
+        }
+      )
     case CONNECT_NOT_ROUTED:
       return t(
         'bots.host.errors.notRouted',
-        '{{service}}’s page has to open in Orca’s browser for {{host}}. Reconnect {{host}}, then start again.',
+        '{{service}}’s page has to open in myorca’s browser for {{host}}. Reconnect {{host}}, then start again.',
         { service, host: hostName }
       )
     case CONNECT_UPDATE_MOBILE:
       return t(
         'bots.host.errors.updateMobile',
-        'Update Orca Mobile to connect {{service}} from this phone.',
+        'Update myorca Mobile to connect {{service}} from this phone.',
         { service }
       )
     case CONNECT_ON_HOST:
-      return t('bots.connect.finishOnHost', 'Finish connecting {{service}} in Orca on {{host}}.', {
-        service,
-        host: hostName
-      })
+      return t(
+        'bots.connect.finishOnHost',
+        'Finish connecting {{service}} in myorca on {{host}}.',
+        {
+          service,
+          host: hostName
+        }
+      )
     case BOT_LINEAR_OFF:
       return t('bots.linear.errors.off', 'Linear is coming soon.')
     case BOT_GITHUB_OFF:
@@ -64,21 +72,21 @@ export function connectorAccountErrorMessage(
       return source === 'linear'
         ? t(
             'bots.linear.errors.wrongAccount',
-            'This sign-in was started from another Orca account. Connect Linear again from this one.'
+            'This sign-in was started from another myorca account. Connect Linear again from this one.'
           )
         : t(
             'bots.github.errors.wrongAccount',
-            'This sign-in was started from another Orca account. Sign in with GitHub again from this one.'
+            'This sign-in was started from another myorca account. Sign in with GitHub again from this one.'
           )
     case 'already_linked':
       return source === 'linear'
         ? t(
             'bots.linear.errors.alreadyLinked',
-            'This Orca account is linked to another Linear user in that workspace. Unlink it from ⋯ on the Linear page first.'
+            'This myorca account is linked to another Linear user in that workspace. Unlink it from ⋯ on the Linear page first.'
           )
         : t(
             'bots.github.errors.alreadyLinked',
-            'This Orca account is linked to another GitHub user. Unlink it from ⋯ on the GitHub page first.'
+            'This myorca account is linked to another GitHub user. Unlink it from ⋯ on the GitHub page first.'
           )
     case 'not_a_member':
       return t(

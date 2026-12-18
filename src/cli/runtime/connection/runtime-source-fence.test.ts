@@ -24,7 +24,7 @@ function paneEnv(): Record<string, string | undefined> {
 }
 
 it('does not fence a guest CLI to the Windows runtime that stamped its pane (#49580)', async () => {
-  const linuxProfile = '/home/u/.config/orca'
+  const linuxProfile = '/home/u/.config/myorca'
   const expected = resolveFencedRuntimeSource(windowsStamp, linuxProfile, linuxProfile, 'linux')
   const probe = vi.fn()
   const fence = new RuntimeSourceFence(expected, probe)
@@ -42,7 +42,7 @@ it('does not fence a guest CLI to the Windows runtime that stamped its pane (#49
 
 it('drops a Windows pane handle in a guest CLI so callers infer from cwd', () => {
   const env = paneEnv()
-  dropForeignTerminalHandle(env, () => '/home/u/.config/orca', 'linux')
+  dropForeignTerminalHandle(env, () => '/home/u/.config/myorca', 'linux')
 
   expect(env.ORCA_TERMINAL_HANDLE).toBeUndefined()
   // A Codex caller must not be told its env policy removed the handle.

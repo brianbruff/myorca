@@ -9,7 +9,7 @@ describe('botShareErrorMessage', () => {
       "Couldn't reach Orca Cloud. Check your connection and try again."
     )
     expect(botShareErrorMessage(new Error(BOT_PACKAGE_NEWER_ERROR))).toBe(
-      'Update Orca to open this shared bot.'
+      'Update myorca to open this shared bot.'
     )
     expect(botShareErrorMessage(new Error(BOT_SHARE_ERRORS.packageInvalid))).toBe(
       "This shared bot couldn't be opened. Ask the person who shared it for a new link."

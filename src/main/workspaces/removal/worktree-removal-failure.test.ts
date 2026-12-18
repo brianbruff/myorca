@@ -96,7 +96,7 @@ describe('failureLeftByGit', () => {
       expect(await failureLeftByGit(leftoverRecord, refusal)).toBeUndefined()
       const trashRecord = {
         ...leftoverRecord,
-        trashPath: join(scratch, '.orca-trash-11111111-2222-4333-8444-555555555555')
+        trashPath: join(scratch, '.myorca-trash-11111111-2222-4333-8444-555555555555')
       }
       expect((await failureLeftByGit(trashRecord, refusal))?.message).toContain(
         'A different checkout is now at'

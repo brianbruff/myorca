@@ -91,7 +91,7 @@ describe('shareCodexAccountHistory fast-path', () => {
     const f = makeFixture()
     expect(await f.share()).toBe('shared')
 
-    // Case 1: pending .orca-profile-merge folder appears -> heals and moves rollout to store.
+    // Case 1: pending .myorca-profile-merge folder appears -> heals and moves rollout to store.
     const mergeDay = join(f.account, 'sessions.orca-profile-merge', DAY)
     mkdirSync(mergeDay, { recursive: true })
     writeFileSync(join(mergeDay, ROLLOUT), 'pending rollout\n')

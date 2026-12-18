@@ -598,7 +598,7 @@ describe('Discord setup auto-attach paths', () => {
     // Open in regular browser -> enters waiting screen.
     fireEvent.click(screen.getByRole('button', { name: 'Add to Discord' }))
     await flush()
-    expect(screen.getByText('Finish adding Orca to your server in Discord…')).toBeTruthy()
+    expect(screen.getByText('Finish adding myorca to your server in Discord…')).toBeTruthy()
 
     // Approval arrives, but bots.update fails once.
     runtime.setGuilds([makeGuild(GUILD_HARBOR, 'Harbor Ops', 200)])
@@ -609,7 +609,7 @@ describe('Discord setup auto-attach paths', () => {
     await flush()
 
     // Must leave waiting mode and show the newly installed server's Add button for recovery.
-    expect(screen.queryByText('Finish adding Orca to your server in Discord…')).toBeNull()
+    expect(screen.queryByText('Finish adding myorca to your server in Discord…')).toBeNull()
     expect(screen.getByText('Harbor Ops')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Add' }))
     await flush()

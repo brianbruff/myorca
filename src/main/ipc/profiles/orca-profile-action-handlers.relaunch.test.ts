@@ -104,7 +104,7 @@ it('tells the user to reopen Orca before quitting a switch whose relaunch fails'
   expect(event.sender.send).toHaveBeenCalledExactlyOnceWith('app:restart-committed')
   expect(showMessageBox).toHaveBeenCalledExactlyOnceWith(
     visibleWindow,
-    expect.objectContaining({ message: 'Profile switched', detail: 'Reopen Orca to finish.' })
+    expect.objectContaining({ message: 'Profile switched', detail: 'Reopen myorca to finish.' })
   )
   await vi.advanceTimersByTimeAsync(1000)
   expect(quitProcess).not.toHaveBeenCalled()

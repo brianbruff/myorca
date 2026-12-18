@@ -1,6 +1,8 @@
 <h1 align="center">
-  <a href="https://orca.dev"><img src="resources/build/icon.png" alt="Orca" width="64" valign="middle" /></a> Orca
+  <a href="https://github.com/brianbruff/myorca"><img src="resources/build/icon.png" alt="myorca" width="64" valign="middle" /></a> myorca
 </h1>
+
+myorca is an English-only fork of [Orca](https://github.com/stablyai/orca). It starts with its own desktop profiles and uses `~/.myorca` for shared app data. New projects and worktrees default to `~/myorca/projects` and `~/myorca/workspaces`. Existing Orca profiles are not moved.
 
 <p align="center">
   <a href="https://github.com/stablyai/orca"><img src="https://img.shields.io/github/stars/stablyai/orca?style=flat&amp;label=%E2%98%85&amp;color=08C" alt="GitHub stars" /></a>

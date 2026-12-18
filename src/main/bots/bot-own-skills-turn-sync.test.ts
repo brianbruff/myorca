@@ -270,7 +270,7 @@ describe('mid-chat own-skill copy sync on Windows Antigravity', () => {
       await ctx.handOverTurn('m1', 'hi')
       ctx.reply('t1')
       expect((await ctx.statPath('.agents/skills'))?.isSymbolicLink()).toBe(true)
-      expect(await ctx.statPath('.orca/bot-skill-copies.json')).toBeNull()
+      expect(await ctx.statPath('.myorca/bot-skill-copies.json')).toBeNull()
     }
   })
 
@@ -306,7 +306,7 @@ describe('mid-chat own-skill copy sync on Windows Antigravity', () => {
     await waitForCommittedCopy('# after-watch-error')
 
     // A transient manifest failure keeps the bot dirty and retries on the next reply once repaired.
-    const manifestPath = join(s.home, '.orca', 'bot-skill-copies.json')
+    const manifestPath = join(s.home, '.myorca', 'bot-skill-copies.json')
     const savedManifest = await readFile(manifestPath, 'utf8')
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
     try {

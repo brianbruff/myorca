@@ -235,7 +235,10 @@ describe('adoptSessionToolCaller', () => {
     try {
       await mkdir(join(appDataDir, 'orca-sessions'))
       for (const [id, publishedCommand] of [
-        ['conv-path', 'C:\\Users\\alice\\AppData\\Local\\Programs\\orca\\resources\\bin\\orca.exe'],
+        [
+          'conv-path',
+          'C:\\Users\\alice\\AppData\\Local\\Programs\\myorca\\resources\\bin\\orca.exe'
+        ],
         ['conv-null', null]
       ] as const) {
         await writeFile(

@@ -517,7 +517,7 @@ describe('legacy host Antigravity preflight probes (STA-21575)', () => {
         timeoutMs: 15_000
       })
       const hungRejection = expect(hung).rejects.toThrow(
-        'Timed out confirming the executing Orca server.'
+        'Timed out confirming the executing myorca server.'
       )
       await vi.advanceTimersByTimeAsync(4_000)
       releaseStatus.shift()!()

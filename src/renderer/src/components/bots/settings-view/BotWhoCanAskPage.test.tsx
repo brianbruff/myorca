@@ -224,7 +224,7 @@ describe('BotWhoCanAskPage with Feishu/Lark and Telegram', () => {
     expect(within(telegramCard).getByText('Jordan Lee')).toBeTruthy()
 
     // Signed-out Orca Cloud must not show a false sign-in banner on local connectors.
-    expect(screen.queryByText('Access requests need Orca sign-in.')).toBeNull()
+    expect(screen.queryByText('Access requests need myorca sign-in.')).toBeNull()
   })
 
   it('disables Add and renders notYet when Lark or Telegram is not ready', async () => {
