@@ -1,11 +1,7 @@
-import { mkdtempSync, rmSync } from 'node:fs'
 import { access, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import {
-  announceAgentCliUpdatesFinished,
-  onAgentCliUpdateFinished
-} from './agent-cli-update-events'
+import { onAgentCliUpdateFinished } from './agent-cli-update-events'
 import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 
 const {
@@ -56,8 +52,6 @@ vi.mock('./agent-cli-model-requirements', () => ({
 import { checkAgentCliUpdates, runAgentCliUpdate } from './agent-cli-update-service'
 import type { AgentCliReleaseSource } from './agent-cli-latest-release'
 import { AGENT_CLI_UPDATE_FINISH_EVENT_CLIENT_CAPABILITY } from '../../shared/agent-launch/installation/agent-cli-update'
-import { closeTestStores, createStore, testState } from '../persistence/persistence-test-harness'
-import { OrcaRuntimeService } from '../runtime/orca-runtime'
 import { RuntimeClientCapabilities } from '../runtime/rpc/callers/runtime-client-capabilities'
 import type { RpcContext } from '../runtime/rpc/core'
 import { AGENT_CLI_UPDATE_METHODS } from '../runtime/rpc/methods/host-management/agent-cli-update'
@@ -195,13 +189,9 @@ describe('runAgentCliUpdate', () => {
     if (!checkMethod || checkMethod.name !== 'agentCliUpdate.check') {
       throw new Error('agentCliUpdate.check method missing')
     }
-    testState.dir = mkdtempSync(join(tmpdir(), 'cli-update-compat-'))
-    const runtime = new OrcaRuntimeService(createStore())
-    onTestFinished(async () => {
-      announceAgentCliUpdatesFinished(() => {})
-      await closeTestStores()
-      rmSync(testState.dir, { recursive: true, force: true })
-    })
+    const settingsReader = { requireStore: () => ({ getSettings: () => ({}) }) }
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- SAFETY: this RPC only reads settings from the runtime.
+    const runtime = settingsReader as unknown as RpcContext['runtime']
     const callCheck = (ctx: Omit<RpcContext, 'runtime'>, agents: string[]) =>
       checkMethod.handler({ agents }, { runtime, ...ctx })
 
@@ -211,12 +201,10 @@ describe('runAgentCliUpdate', () => {
       ['/compat/goose', '1.0.0']
     ])
     const offered = (agent: string) => expect.objectContaining({ agent, installedVersion: '1.0.0' })
-    let finish = () => {}
+    const { promise: updateMayFinish, resolve: finish } = Promise.withResolvers<void>()
     onTestFinished(() => finish())
     runProcess.mockImplementation(async () => {
-      await new Promise<void>((resolve) => {
-        finish = resolve
-      })
+      await updateMayFinish
       onDisk.set('/compat/claude', '2.0.0')
       return { code: 0, stdout: '', stderr: '', timedOut: false }
     })
