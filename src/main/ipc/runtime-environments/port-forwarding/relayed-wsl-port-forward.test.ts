@@ -242,7 +242,7 @@ describe('a relayed WSL host’s port forwards', () => {
   it('refuse a host without connection windows, which would queue unbounded bytes on the shared socket', async () => {
     state.answers.push('legacy')
 
-    await expect(ensure(await freePort())).rejects.toThrow(/needs an myorca update to forward/)
+    await expect(ensure(await freePort())).rejects.toThrow(/needs a myorca update to forward/)
     expect(listPairedPortForwards(HOST)).toEqual([])
   })
 

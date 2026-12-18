@@ -177,11 +177,6 @@ if (!parityOnly) {
     save()
   }
 }
-// Why one checker: each tsgo checker holds its own types, so tsconfig.node peaks near 22 GB with
-// four and 16 GB with one, and the 16 GB Windows runner pages past the timeout. Diagnostics match.
-const NATIVE_PROBE_FLAGS = ['--checkers', '1']
-const probeFlags = (arm, config) =>
-  arm === 'native' && config === 'config/tsconfig.node.json' ? NATIVE_PROBE_FLAGS : []
 const probeRoots = new Map([
   ['config/tsconfig.node.json', 'src/main'],
   ['config/tsconfig.tc.web.json', 'src/renderer/src'],
@@ -197,6 +192,18 @@ for (const { config } of TYPECHECK_PROJECTS) {
   const directory = mkdtempSync(path.join(root, probeRoot, 'preflight-benchmark-probe-'))
   const probe = path.join(directory, 'preflight-typecheck-benchmark-probe.ts')
   try {
+    const probeConfig = path.join(directory, 'tsconfig.json')
+    // Keep the project's compiler options without loading the full type graph for four synthetic errors.
+    writeFileSync(
+      probeConfig,
+      JSON.stringify({
+        extends: path.relative(directory, path.join(root, config)).split(path.sep).join('/'),
+        files: [path.basename(probe)],
+        include: [],
+        exclude: []
+      }),
+      { flag: 'wx' }
+    )
     writeFileSync(
       probe,
       [
@@ -208,7 +215,7 @@ for (const { config } of TYPECHECK_PROJECTS) {
       { flag: 'wx' }
     )
     for (const arm of ['native', 'bun']) {
-      const [program, args] = invocation(config, arm, probeFlags(arm, config))
+      const [program, args] = invocation(path.relative(root, probeConfig), arm)
       const result = await command(program, args, `probe-${path.basename(config)}-${arm}`)
       report.parity.push({ config, arm, ...result })
       save()
@@ -216,7 +223,9 @@ for (const { config } of TYPECHECK_PROJECTS) {
         result.code !== 1 ||
         (`${result.stdout}${result.stderr}`.match(/: error TS2322:/g) ?? []).length !== 3
       ) {
-        throw new Error(`Missing expected diagnostic: ${arm} ${config}`)
+        throw new Error(
+          `Missing expected diagnostic: ${arm} ${config} (exit ${result.code}, timed out: ${result.timedOut})`
+        )
       }
     }
     const errors = report.parity
