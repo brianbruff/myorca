@@ -152,7 +152,8 @@ jobs:
           set -euo pipefail
           BASE="${{ github.event.pull_request.base.sha }}"
           DIFF_BASE="$(node config/scripts/git/pr-diff-base/git-pull-request-diff-base.mjs "$BASE")"
-          CHANGED="$(git diff --name-only --diff-filter=AMCR "$DIFF_BASE" HEAD)"
+          # Rename detection can fetch omitted blobs after checkout has dropped credentials.
+          CHANGED="$(git diff --name-only --no-renames --diff-filter=AM "$DIFF_BASE" HEAD)"
           E2E_SCOPE_ARGS=()
           if git diff --quiet --no-renames --diff-filter=ACDRTUXB "$DIFF_BASE" HEAD; then
             E2E_SCOPE_ARGS=(--daemon-init-test-support)
