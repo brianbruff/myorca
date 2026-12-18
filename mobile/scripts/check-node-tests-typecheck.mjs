@@ -26,8 +26,8 @@ const LEAKED_NATIVE_GLOBALS = [
   /\/expo\/types\/metro-require\.d\.ts$/
 ]
 const toPosix = (filePath) => filePath.replaceAll('\\', '/')
-// More checkers than cores buy no time, and each holds its own copy of the types it resolves.
-const CHECKERS = String(Math.min(8, os.availableParallelism()))
+// Each checker retains its own types; the full desktop declaration graph needs the CI memory budget.
+const CHECKERS = process.env.CI === 'true' ? '1' : String(Math.min(8, os.availableParallelism()))
 
 // The test bodies are the roots of the node test config, so no second list names them.
 export function readNodeTestRoots(root = repoRoot) {
@@ -73,6 +73,7 @@ export function checkNodeTestProgram(files, { realRoot, expected }) {
 }
 
 function compile(project, args, root, run) {
+  console.log(`Checking phone/host contract project: ${project}`)
   const { program } = resolveProjectCompilerInfo(project, root)
   const result = run({
     program: process.execPath,

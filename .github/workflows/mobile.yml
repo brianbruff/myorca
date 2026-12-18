@@ -334,17 +334,8 @@ jobs:
           bundle config set --local deployment true
           bundle install --jobs 4
 
-      # Start typechecks immediately so lint and format overlap them in the foreground.
-      # Call installed tools so pnpm's dependency refresh cannot race between checks.
       - name: Typecheck
-        id: production-types
-        background: true
         run: node ../config/scripts/typecheck/project-execution/run-typecheck-projects-in-parallel.mjs --compiler=bun --bun-threads=2 --project=mobile/tsconfig.json
-
-      - name: Typecheck phone/host contract tests
-        id: test-types
-        background: true
-        run: node scripts/check-node-tests-typecheck.mjs
 
       # Check mobile import cycles after Expo deps install; pre-install pr.yml cannot load its tsconfig.
       - name: Lint mobile imports with mobile dependencies installed
@@ -387,17 +378,17 @@ jobs:
           bun-version-file: config/.bun-version
           no-cache: true
 
-      # Contract declaration emission finishes before Vitest workers start.
-      - wait: [production-types, test-types]
+      # Declaration emission needs the runner to itself before Vitest starts.
+      - wait: ruby-tools
+
+      - name: Typecheck phone/host contract tests
+        run: node scripts/check-node-tests-typecheck.mjs
 
       - name: Test
         if: steps.test-scope.outputs.should_run != 'false'
         env:
           ORCA_BACKGROUND_LAUNCH: '1'
         run: node ../config/scripts/mobile-web/check-entry/run-mobile-ci-tests.mjs
-
-      # The Ruby checks below read the completed fastlane install.
-      - wait: ruby-tools
 
       # Decode hash-addressed golden behavior changes for review, including after failed tests; advisory only.
       - name: Summarize RPC recording changes
@@ -448,13 +439,9 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Typecheck
-        id: production-types
-        background: true
         run: node ../config/scripts/typecheck/project-execution/run-typecheck-projects-in-parallel.mjs --compiler=bun --bun-threads=2 --project=mobile/tsconfig.json
 
       - name: Typecheck phone/host contract tests
-        id: test-types
-        background: true
         run: node scripts/check-node-tests-typecheck.mjs
 
       # Run all golden consumers, including mutant/page-bridge suites; failures name the recording and rpc:record command.
@@ -474,8 +461,6 @@ jobs:
         with:
           bun-version-file: config/.bun-version
           no-cache: true
-
-      - wait: [production-types, test-types]
 
       - name: Test
         env:
