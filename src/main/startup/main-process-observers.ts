@@ -42,10 +42,7 @@ import { reportPreviousHangDetection } from '../hang-watchdog/previous-hang-dete
 import type { NativeHangTelemetry } from '../hang-watchdog/previous-native-hang-telemetry'
 import { getCanonicalUserDataPath } from '../persistence/loading-store/user-data-path'
 import { mainProcessState as state } from './main-process-state'
-import { runAfterFirstWindowShown } from './main-window/first-window-deferral'
 import { initializeSyntheticTitleRuntime } from './main-window/synthetic-title-runtime'
-
-const TELEMETRY_CLIENT_START_FALLBACK_MS = 15_000
 
 function feedWakeSignalClock(): () => void {
   const onResume = (): void => recordWakeSignal('resume')
@@ -141,11 +138,7 @@ export function initializeMainProcessObservers(store: Store): void {
     stopWslHostAgentAwake?.()
     stopWslHostAgentAwake = null
   }
-  // Initialize before IPC/renderers can track; the telemetry client gates dev/disabled cases itself.
-  // Load the SDK after first paint (#35752); headless serve and GPU failures never show a window.
-  initTelemetry(store, (start) =>
-    runAfterFirstWindowShown(start, TELEMETRY_CLIENT_START_FALLBACK_MS)
-  )
+  initTelemetry(store)
   setBunAotRuntimeHealthSink({
     isEnabled: isTelemetryEnabled,
     track: (payload) => track('bun_aot_runtime_health', payload)

@@ -1,5 +1,4 @@
-// Typed renderer-side wrapper around the preload bridge: gives call sites EventMap type safety, while main stays the single validator.
-// Security invariant: the renderer bundles no PostHog SDK — the sole client lives in main, off the renderer's attack surface.
+// Keep the typed event interface for callers without collecting or forwarding events.
 
 import type {
   EventName,
@@ -53,27 +52,13 @@ function isTelemetryConsentState(x: unknown): x is TelemetryConsentState {
   return false
 }
 
-export function track<N extends EventName>(name: N, props: EventProps<N>): void {
-  void trackWithResult(name, props)
-}
+export function track<N extends EventName>(_name: N, _props: EventProps<N>): void {}
 
-// Undefined supports older bridges; false lets visible-use observations retry a rejected attempt.
 export function trackWithResult<N extends EventName>(
-  name: N,
-  props: EventProps<N>
+  _name: N,
+  _props: EventProps<N>
 ): Promise<boolean | void> {
-  // Telemetry must never throw into renderer callers; log IPC failure for breadcrumbs instead of rethrowing or silently swallowing.
-  try {
-    return (
-      window.api?.telemetryTrack?.(name, { ...props })?.catch((err) => {
-        console.warn('[telemetry] IPC track failed', err)
-        return false
-      }) ?? Promise.resolve(false)
-    )
-  } catch (err) {
-    console.warn('[telemetry] IPC track threw synchronously', err)
-    return Promise.resolve(false)
-  }
+  return Promise.resolve(false)
 }
 
 /** Resolve without rejecting so callers can order settings writes after opt-in telemetry. */

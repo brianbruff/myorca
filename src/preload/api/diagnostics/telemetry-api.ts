@@ -15,25 +15,13 @@ export type DiagnosticsStatusPayload = {
   readonly bundleEnabled: boolean
   readonly traceFilePath: string
   readonly traceFamilySize: number
-  readonly disabledReason?:
-    | 'do_not_track'
-    | 'orca_telemetry_disabled'
-    | 'orca_diagnostics_disabled'
-    | 'ci'
+  readonly disabledReason?: 'orca_diagnostics_disabled' | 'ci'
 }
 export type DiagnosticsBundlePayload = {
   readonly bundleSubmissionId: string
   readonly bytes: number
   readonly spanCount: number
 }
-export type DiagnosticsUploadPayload =
-  | {
-      readonly ticketId: string
-    }
-  | {
-      readonly canceled: true
-    }
-
 export type MemoryApi = {
   getSnapshot: (admission?: ResourceViewAdmission) => Promise<MemorySnapshot | null>
   readPerfNoticeSignals: () => Promise<PerfNoticeSignals | null>
@@ -47,8 +35,6 @@ export type DiagnosticsApi = {
   collectBundle: (lookbackMinutes?: number) => Promise<DiagnosticsBundlePayload>
   openBundlePreview: (bundleSubmissionId: string) => Promise<void>
   discardBundlePreview: (bundleSubmissionId: string) => Promise<void>
-  uploadBundle: (bundleSubmissionId: string) => Promise<DiagnosticsUploadPayload>
-  deleteBundle: (ticketId: string) => Promise<void>
   readFrameWindowState: () => Promise<FrameMainWindowState>
 }
 
@@ -57,7 +43,6 @@ export type TelemetryApi = {
   telemetryTrack: (name: string, props: Record<string, unknown>) => Promise<boolean | void>
   /** Main permits at most five consent mutations per session. */
   telemetrySetOptIn: (optedIn: boolean) => Promise<void>
-  /** Main retains upload payloads so the renderer cannot read or substitute arbitrary bytes. */
   diagnostics: DiagnosticsApi
   telemetryGetConsentState: () => Promise<TelemetryConsentState>
   /** Asks main which browser extensions banner this install follows. */

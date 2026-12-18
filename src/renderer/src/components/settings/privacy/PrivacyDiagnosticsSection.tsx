@@ -19,14 +19,9 @@ export function PrivacyDiagnosticsSection(): React.JSX.Element {
   const t = useTranslate()
   const [status, setStatus] = useState<DiagnosticsStatusPayload | null>(null)
   const [bundle, setBundle] = useState<DiagnosticsBundlePayload | null>(null)
-  const [previewOpened, setPreviewOpened] = useState(false)
-  const [ticketId, setTicketId] = useState<string | null>(null)
   const [collecting, setCollecting] = useState(false)
   const [openingPreview, setOpeningPreview] = useState(false)
-  const [uploading, setUploading] = useState(false)
   const [discarding, setDiscarding] = useState(false)
-  const [copyingTicket, setCopyingTicket] = useState(false)
-  const [deletingTicket, setDeletingTicket] = useState(false)
   const mountedRef = useRef(true)
   const activeBundleSubmissionIdRef = useRef<string | null>(null)
 
@@ -66,8 +61,7 @@ export function PrivacyDiagnosticsSection(): React.JSX.Element {
       // Update retained preview IDs at mutation sites; unmount cleanup can precede passive ref mirrors.
       activeBundleSubmissionIdRef.current = nextBundle.bundleSubmissionId
       setBundle(nextBundle)
-      setPreviewOpened(false)
-      setTicketId(null)
+
       toast.success(
         translate(
           'auto.components.settings.PrivacyDiagnosticsSection.a2b3505c77',
@@ -100,7 +94,7 @@ export function PrivacyDiagnosticsSection(): React.JSX.Element {
       if (!mountedRef.current) {
         return
       }
-      setPreviewOpened(true)
+
       toast.success(
         translate(
           'auto.components.settings.PrivacyDiagnosticsSection.db3228e01a',
@@ -123,45 +117,6 @@ export function PrivacyDiagnosticsSection(): React.JSX.Element {
     }
   }, [bundle])
 
-  const handleUploadBundle = useCallback(async (): Promise<void> => {
-    if (!bundle) {
-      return
-    }
-    setUploading(true)
-    try {
-      const upload = await window.api.diagnostics.uploadBundle(bundle.bundleSubmissionId)
-      if (!mountedRef.current) {
-        return
-      }
-      if ('canceled' in upload) {
-        return
-      }
-      activeBundleSubmissionIdRef.current = null
-      setBundle(null)
-      setPreviewOpened(false)
-      setTicketId(upload.ticketId)
-      toast.success(
-        translate(
-          'auto.components.settings.PrivacyDiagnosticsSection.49fc6c80e8',
-          'Diagnostics sent'
-        )
-      )
-    } catch (error) {
-      if (mountedRef.current) {
-        toast.error(
-          diagnosticsErrorText(
-            error,
-            translate('settings.diagnostics.errors.sendFailed', 'Could not send diagnostics')
-          )
-        )
-      }
-    } finally {
-      if (mountedRef.current) {
-        setUploading(false)
-      }
-    }
-  }, [bundle])
-
   const handleDiscardBundle = useCallback(async (): Promise<void> => {
     if (!bundle) {
       return
@@ -174,7 +129,7 @@ export function PrivacyDiagnosticsSection(): React.JSX.Element {
       }
       activeBundleSubmissionIdRef.current = null
       setBundle(null)
-      setPreviewOpened(false)
+
       toast.success(
         translate(
           'auto.components.settings.PrivacyDiagnosticsSection.860bca9ec9',
@@ -197,74 +152,6 @@ export function PrivacyDiagnosticsSection(): React.JSX.Element {
     }
   }, [bundle])
 
-  const handleCopyTicket = useCallback(async (): Promise<void> => {
-    if (!ticketId) {
-      return
-    }
-    setCopyingTicket(true)
-    try {
-      await window.api.ui.writeClipboardText(ticketId)
-      if (!mountedRef.current) {
-        return
-      }
-      toast.success(
-        translate(
-          'auto.components.settings.PrivacyDiagnosticsSection.13eb2c65a1',
-          'Reference ID copied'
-        )
-      )
-    } catch {
-      if (mountedRef.current) {
-        toast.error(
-          translate(
-            'auto.components.settings.PrivacyDiagnosticsSection.7a4944595b',
-            'Could not copy reference ID'
-          )
-        )
-      }
-    } finally {
-      if (mountedRef.current) {
-        setCopyingTicket(false)
-      }
-    }
-  }, [ticketId])
-
-  const handleDeleteUploadedBundle = useCallback(async (): Promise<void> => {
-    if (!ticketId) {
-      return
-    }
-    setDeletingTicket(true)
-    try {
-      await window.api.diagnostics.deleteBundle(ticketId)
-      if (!mountedRef.current) {
-        return
-      }
-      setTicketId(null)
-      toast.success(
-        translate(
-          'auto.components.settings.PrivacyDiagnosticsSection.c18cbe45df',
-          'Sent diagnostics deleted'
-        )
-      )
-    } catch (error) {
-      if (mountedRef.current) {
-        toast.error(
-          diagnosticsErrorText(
-            error,
-            translate(
-              'settings.diagnostics.errors.deleteFailed',
-              'Could not delete sent diagnostics'
-            )
-          )
-        )
-      }
-    } finally {
-      if (mountedRef.current) {
-        setDeletingTicket(false)
-      }
-    }
-  }, [ticketId])
-
   return (
     <>
       {status?.disabledReason ? (
@@ -274,28 +161,19 @@ export function PrivacyDiagnosticsSection(): React.JSX.Element {
         icon={<FileText className="size-4" />}
         title={t(
           'auto.components.settings.PrivacyDiagnosticsSection.af2fc82cde',
-          'Send app diagnostics to support'
+          'Local app diagnostics'
         )}
-        description={getDiagnosticBundleDescription({ bundle, previewOpened, ticketId }, t)}
+        description={getDiagnosticBundleDescription(bundle, t)}
       >
         <PrivacyDiagnosticBundleControls
           status={status}
           bundle={bundle}
-          previewOpened={previewOpened}
-          ticketId={ticketId}
           collecting={collecting}
           openingPreview={openingPreview}
-          uploading={uploading}
           discarding={discarding}
-          copyingTicket={copyingTicket}
-          deletingTicket={deletingTicket}
           onCollect={handleCollectBundle}
           onOpenPreview={handleOpenPreview}
-          onUpload={handleUploadBundle}
           onDiscard={handleDiscardBundle}
-          onCopyTicket={handleCopyTicket}
-          onDeleteUploadedBundle={handleDeleteUploadedBundle}
-          onDismissTicket={() => setTicketId(null)}
         />
       </PrivacyDiagnosticsRow>
     </>
@@ -309,30 +187,15 @@ function DiagnosticsDisabledStateNote({
 }): React.JSX.Element {
   const t = useTranslate()
   const message =
-    reason === 'do_not_track'
+    reason === 'ci'
       ? t(
-          'auto.components.settings.PrivacyDiagnosticsRows.5a7cbe069a',
-          'DO_NOT_TRACK=1 is set — creating and sending diagnostic files is disabled.'
+          'auto.components.settings.PrivacyDiagnosticsRows.5ebb31e1fb',
+          'Running in CI — diagnostics are off.'
         )
-      : reason === 'orca_telemetry_disabled'
-        ? t(
-            'auto.components.settings.PrivacyDiagnosticsRows.63d03261d1',
-            'ORCA_TELEMETRY_DISABLED=1 is set — creating and sending diagnostic files is disabled.'
-          )
-        : reason === 'orca_diagnostics_disabled'
-          ? t(
-              'auto.components.settings.PrivacyDiagnosticsRows.d37e92a06b',
-              'ORCA_DIAGNOSTICS_DISABLED=1 is set — app diagnostics are off.'
-            )
-          : reason === 'ci'
-            ? t(
-                'auto.components.settings.PrivacyDiagnosticsRows.5ebb31e1fb',
-                'Running in CI — diagnostics are off.'
-              )
-            : t(
-                'auto.components.settings.PrivacyDiagnosticsRows.e27c8d45bf',
-                'Diagnostics are disabled by an environment variable.'
-              )
+      : t(
+          'auto.components.settings.PrivacyDiagnosticsRows.d37e92a06b',
+          'ORCA_DIAGNOSTICS_DISABLED=1 is set — app diagnostics are off.'
+        )
 
   return (
     <div className="rounded border border-dashed border-border/60 bg-card/30 px-3 py-2 text-xs text-muted-foreground">

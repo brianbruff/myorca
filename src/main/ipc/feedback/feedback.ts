@@ -13,8 +13,6 @@ import {
   messageFromError,
   postFeedback,
   responseFailure,
-  type FeedbackDiagnosticBundleAttachment,
-  type FeedbackSubmissionType,
   type FeedbackSubmitBody
 } from './feedback-request'
 
@@ -22,14 +20,8 @@ const FEEDBACK_ATTACHMENT_REQUEST_TIMEOUT_MS = 60_000
 // Content-shaped rejections may still accept small JSON after dropping attachments (corporate filters/body caps).
 const ATTACHMENT_JSON_RETRY_STATUSES = new Set([400, 403, 408, 413, 415, 422])
 
-type InternalFeedbackSubmitArgs = FeedbackSubmitArgs & {
-  submissionType?: FeedbackSubmissionType
-  diagnosticBundle?: FeedbackDiagnosticBundleAttachment
-  feedbackWithoutDiagnosticBundle?: string
-}
-
 // Enrich trusted build/OS identity in main rather than accepting renderer claims.
-function buildSubmitBody(args: InternalFeedbackSubmitArgs): FeedbackSubmitBody {
+function buildSubmitBody(args: FeedbackSubmitArgs): FeedbackSubmitBody {
   const identity = args.submitAnonymously
     ? { githubLogin: null, githubEmail: null }
     : { githubLogin: args.githubLogin, githubEmail: args.githubEmail }
@@ -37,17 +29,13 @@ function buildSubmitBody(args: InternalFeedbackSubmitArgs): FeedbackSubmitBody {
   // Allow-list anonymous payloads so stale or future identity fields cannot leak upstream.
   return {
     feedback: args.feedback,
-    submissionType: args.submissionType ?? 'feedback',
+    submissionType: 'feedback',
     ...identity,
     appVersion: app.getVersion(),
     platform: process.platform,
     osRelease: os.release(),
     arch: process.arch,
-    ...(args.submissionType === 'crash' && args.diagnosticBundle
-      ? { diagnosticBundle: args.diagnosticBundle }
-      : {}),
-    // Server accepts images only for feedback; crash reports carry diagnostic bundles.
-    ...(args.submissionType !== 'crash' && args.images?.length ? { images: args.images } : {})
+    ...(args.images?.length ? { images: args.images } : {})
   }
 }
 
@@ -83,10 +71,6 @@ async function retryFeedbackOnPrimary(
   }
 }
 
-function shouldRetryWithoutDiagnosticBundle(status: number): boolean {
-  return ATTACHMENT_JSON_RETRY_STATUSES.has(status) || status === 404 || status >= 500
-}
-
 /** Posts the attachment-free report; resolves to the failure, or null once it lands. */
 async function postFeedbackWithoutAttachment(
   body: FeedbackSubmitBody
@@ -97,16 +81,6 @@ async function postFeedbackWithoutAttachment(
   } catch (error) {
     return errorFailure(error)
   }
-}
-
-async function submitFeedbackWithoutDiagnosticBundle(
-  body: FeedbackSubmitBody,
-  diagnosticBundleFailure: FeedbackRequestFailure
-): Promise<FeedbackSubmitResult> {
-  const failure = await postFeedbackWithoutAttachment(body)
-  return failure
-    ? { ok: false, ...failure, diagnosticBundleFailure }
-    : { ok: true, diagnosticBundleFailure }
 }
 
 async function submitFeedbackWithImages(
@@ -144,38 +118,8 @@ async function submitFeedbackWithImages(
   }
 }
 
-async function submitFeedbackWithDiagnosticBundle(
-  body: FeedbackSubmitBody,
-  bodyWithoutDiagnosticBundle: FeedbackSubmitBody | null
-): Promise<FeedbackSubmitResult> {
-  try {
-    // Large diagnostic bundles need longer upload deadlines than small JSON reports.
-    const response = await postFeedback(
-      FEEDBACK_API_URL,
-      body,
-      FEEDBACK_ATTACHMENT_REQUEST_TIMEOUT_MS
-    )
-    if (response.ok) {
-      return { ok: true }
-    }
-    const failure = responseFailure(response)
-    if (bodyWithoutDiagnosticBundle && shouldRetryWithoutDiagnosticBundle(response.status)) {
-      return await submitFeedbackWithoutDiagnosticBundle(bodyWithoutDiagnosticBundle, failure)
-    }
-    return { ok: false, ...failure }
-  } catch (error) {
-    const failure = errorFailure(error)
-    return bodyWithoutDiagnosticBundle
-      ? submitFeedbackWithoutDiagnosticBundle(bodyWithoutDiagnosticBundle, failure)
-      : { ok: false, ...failure }
-  }
-}
-
-export async function submitFeedback(
-  args: InternalFeedbackSubmitArgs
-): Promise<FeedbackSubmitResult> {
-  // Ignore discarded crash-lane images instead of rejecting over unused attachments.
-  if (args.submissionType !== 'crash' && args.images !== undefined) {
+export async function submitFeedback(args: FeedbackSubmitArgs): Promise<FeedbackSubmitResult> {
+  if (args.images !== undefined) {
     const imageError = validateFeedbackImages(args.images)
     if (imageError) {
       return { ok: false, status: null, error: imageError }
@@ -184,17 +128,6 @@ export async function submitFeedback(
   const body = buildSubmitBody(args)
   if (body.images?.length) {
     return submitFeedbackWithImages(body, buildSubmitBody({ ...args, images: undefined }))
-  }
-  if (body.diagnosticBundle) {
-    const bodyWithoutDiagnosticBundle =
-      args.feedbackWithoutDiagnosticBundle !== undefined
-        ? buildSubmitBody({
-            ...args,
-            feedback: args.feedbackWithoutDiagnosticBundle,
-            diagnosticBundle: undefined
-          })
-        : null
-    return submitFeedbackWithDiagnosticBundle(body, bodyWithoutDiagnosticBundle)
   }
   try {
     const res = await postFeedback(FEEDBACK_API_URL, body)
@@ -215,18 +148,5 @@ export function registerFeedbackHandlers(ipc: IpcHandleRegistrar = ipcMain): voi
   if (ipc === ipcMain) {
     ipcMain.removeHandler('feedback:submit')
   }
-  ipc.handle('feedback:submit', (_event, args: FeedbackSubmitArgs) => {
-    // Validate before typed-array normalization can expand hostile renderer input.
-    if (args.images !== undefined) {
-      const imageError = validateFeedbackImages(args.images)
-      if (imageError) {
-        return { ok: false, status: null, error: imageError }
-      }
-    }
-    // Force the public feedback lane at IPC; crash submission is main-only.
-    return submitFeedback({
-      ...args,
-      submissionType: 'feedback'
-    })
-  })
+  ipc.handle('feedback:submit', (_event, args: FeedbackSubmitArgs) => submitFeedback(args))
 }

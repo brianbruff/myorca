@@ -6,7 +6,6 @@ import { createPreviousNativeHangReport } from '../../hang-watchdog/previous-nat
 import { unrecoveredStallImportSettled } from '../../hang-watchdog/previous-unrecovered-stall-import'
 import {
   type CrashReportCopyDiagnosticsArgs,
-  type CrashReportSubmitArgs,
   formatCrashReportText
 } from '../../../shared/crash-reporting/crash-reporting'
 import type { CrashReportStore } from '../../crash-reporting/reports/crash-report-store'
@@ -22,11 +21,9 @@ import { recordRendererBreadcrumbFromRenderer } from './crash-reporting-renderer
 import {
   getLatestPendingReport,
   getLatestSendableReport,
-  getRequestedCrashReport,
-  inFlightSubmissions,
-  submittedReportIds
+  getRequestedCrashReport
 } from './crash-reporting-sendable-reports'
-import { buildUncapturedCrashReportText, submitCrashReport } from './crash-reporting-submission'
+import { buildUncapturedCrashReportText } from './crash-reporting-submission'
 import { translateMain } from '../../i18n/main-i18n'
 
 export function registerCrashReportingHandlers(
@@ -79,13 +76,6 @@ export function registerCrashReportingHandlers(
   })
 
   ipc.handle('crashReports:dismiss', async (_event, args: { reportId: string }) => {
-    if (inFlightSubmissions.has(args.reportId)) {
-      return store.getById(args.reportId)
-    }
-    if (submittedReportIds.has(args.reportId)) {
-      const report = await store.getById(args.reportId)
-      return report ? { ...report, status: 'sent' as const } : null
-    }
     return store.dismiss(args.reportId)
   })
 
@@ -127,7 +117,10 @@ export function registerCrashReportingHandlers(
     }
   })
 
-  ipc.handle('crashReports:submit', async (_event, args: CrashReportSubmitArgs) =>
-    submitCrashReport(store, args)
-  )
+  ipc.handle('crashReports:submit', () => ({
+    ok: false,
+    status: null,
+    report: null,
+    error: 'Crash reports stay on this device.'
+  }))
 }

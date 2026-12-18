@@ -1110,6 +1110,9 @@
     "refreshingDetails": "Refreshing check details…"
   },
   "settings": {
+    "privacy": {
+      "localOnly": "myorca does not send product analytics or upload diagnostic reports."
+    },
     "chat": {
       "permissionsAgentsLink": "Settings → Agents",
       "permissionsTitle": "Permissions for new chats",
@@ -2061,9 +2064,7 @@
         "deleteNotConfigured": "diagnostic upload endpoint is not configured for this build",
         "createFailed": "Could not create review file",
         "openFailed": "Could not open review file",
-        "sendFailed": "Could not send diagnostics",
-        "discardFailed": "Could not discard review file",
-        "deleteFailed": "Could not delete sent diagnostics"
+        "discardFailed": "Could not discard review file"
       }
     },
     "repository": {
@@ -3431,7 +3432,7 @@
     "settings": "Settings",
     "exploreOrca": "Explore Myorca",
     "gettingStarted": "Getting Started with Myorca",
-    "reportCrash": "Report Crash...",
+    "reportCrash": "Crash Diagnostics...",
     "file": "File",
     "exit": "Exit",
     "quitApp": "Quit {{appName}}",
@@ -11528,34 +11529,15 @@
         "PrivacyDiagnosticBundleControls": {
           "dc8404a930": "Create diagnostic file",
           "a5acaffdb6": "Discard",
-          "aca2c8a367": "Send to support",
           "798b6f0be5": "Open review file",
-          "2ae9a6b63e": "Done",
-          "7f14a1733c": "Delete sent file",
-          "2801d4ce22": "Copy reference ID",
-          "d8be621237": "Open the review file first.",
-          "61676df223": "Diagnostics sent. Share this reference ID with support: {{value0}}.",
-          "fd7b3891af": "You opened the review file ({{value0}}). Send that file to support, or discard it.",
-          "62340d4439": "Your review file is ready ({{value0}}). Open it to see what would be sent, then choose whether to send it to support.",
-          "19ec5e29b3": "Review a redacted file of recent activity and errors. Nothing uploads until you choose to send it."
+          "62340d4439": "Your local diagnostic file is ready ({{value0}}).",
+          "19ec5e29b3": "Review a redacted file of recent activity and errors on this computer."
         },
         "PrivacyDiagnosticsSection": {
-          "af2fc82cde": "Send app diagnostics to support",
-          "c18cbe45df": "Sent diagnostics deleted",
-          "7a4944595b": "Could not copy reference ID",
-          "13eb2c65a1": "Reference ID copied",
+          "af2fc82cde": "Local app diagnostics",
           "860bca9ec9": "Review file discarded",
-          "49fc6c80e8": "Diagnostics sent",
           "db3228e01a": "Review file opened",
           "a2b3505c77": "Review file created"
-        },
-        "PrivacyPane": {
-          "36e0e2e63b": "environment variable. Unset it and restart to re-enable.",
-          "79a0f3c16c": "Telemetry is disabled by the",
-          "e3970bbbf5": "Telemetry is disabled because a CI environment variable is set. Unset it and restart.",
-          "fe904ac984": "Share anonymous usage data",
-          "77410e0566": "Privacy policy",
-          "8bfdd23a88": "Send anonymous feature usage and error counts to help improve Myorca."
         },
         "QuickCommandsList": {
           "noSearchMatches": "No commands match this search."
@@ -11928,7 +11910,7 @@
           "8b017f2506": "Experimental",
           "499c1cd7f9": "Low-level compatibility settings for troubleshooting.",
           "1c87f8d024": "Advanced",
-          "c1b43dc4e2": "Anonymous usage data and telemetry controls.",
+          "c1b43dc4e2": "Local diagnostics and privacy information.",
           "9b83cc62c2": "macOS privacy access for terminal-launched developer tools.",
           "65660d4548": "macOS Permissions",
           "c6c01ac209": "Control terminals and agents from your phone.",
@@ -13793,34 +13775,13 @@
         },
         "privacy": {
           "search": {
-            "3922051573": "data",
-            "e8bc614a18": "disable",
-            "d8191ae5ca": "environment variable",
-            "94e04427f6": "env",
-            "664f1a8984": "continuous integration",
-            "5854a5c752": "ci",
-            "69637f4dc4": "orca_telemetry_disabled",
-            "058550f6bc": "do_not_track",
-            "83a6cd79b3": "do not track",
-            "f7a2d9f137": "Environment variables that disable telemetry transmission.",
-            "e058a3c98d": "Telemetry environment variables",
-            "1686c07fee": "support",
-            "c0494ff48a": "diagnostics",
-            "8b08f32366": "App diagnostics and support sharing controls.",
+            "8b08f32366": "Create and review local diagnostic files.",
             "6d258d2ed6": "Diagnostics",
             "ead1deded2": "share",
-            "27a27b2f63": "opt out",
-            "4d4bb76bf4": "opt in",
-            "b021b9cb81": "anonymous",
-            "79c319948b": "usage",
             "77d3180def": "telemetry",
-            "b707cc3981": "Help improve Myorca by sending anonymous feature-usage events.",
-            "2b5a5c312f": "posthog",
             "4104f6f0f3": "analytics",
-            "10124159f1": "privacy",
-            "aa3b794c17": "Anonymous product usage data, diagnostics, and telemetry controls.",
-            "a966af0840": "Privacy & telemetry",
-            "6776226be7": "Share anonymous usage data"
+            "aa3b794c17": "Product analytics and diagnostic uploads are disabled.",
+            "a966af0840": "Privacy & telemetry"
           }
         },
         "quick": {
@@ -14674,11 +14635,8 @@
           "followsGlobalDefault": "This project follows the default in Settings > Project Runtime."
         },
         "PrivacyDiagnosticsRows": {
-          "5a7cbe069a": "DO_NOT_TRACK=1 is set — creating and sending diagnostic files is disabled.",
-          "63d03261d1": "ORCA_TELEMETRY_DISABLED=1 is set — creating and sending diagnostic files is disabled.",
           "d37e92a06b": "ORCA_DIAGNOSTICS_DISABLED=1 is set — app diagnostics are off.",
-          "5ebb31e1fb": "Running in CI — diagnostics are off.",
-          "e27c8d45bf": "Diagnostics are disabled by an environment variable."
+          "5ebb31e1fb": "Running in CI — diagnostics are off."
         },
         "ShortcutCommandBlock": {
           "retryAfterError": "Press another shortcut, or Esc to cancel.",
@@ -20665,10 +20623,9 @@
         "report": {
           "CrashReportDialog": {
             "835037edc9": "Myorca",
-            "8e24fe4f75": "Crash report sent.",
             "8b8473c544": "Crash report copied.",
             "765591798d": "Checking for crash reports...",
-            "ead6fc0510": "No automatic crash report was captured. You can still send details and include recent diagnostic logs when available."
+            "ead6fc0510": "No automatic crash report was captured. You can still copy local diagnostics."
           },
           "submit": {
             "notice": {
@@ -20686,11 +20643,11 @@
             "copyFailed": "Crash report details could not be copied."
           },
           "CrashReportDialogSurface": {
-            "reportTitle": "Report a crash",
+            "reportTitle": "Crash diagnostics",
             "uiErrorTitle": "Myorca hit a recoverable UI error",
             "closedTitle": "Myorca closed unexpectedly",
-            "reportDescription": "Send a privacy-safe crash report. Recent redacted diagnostic logs are included when available.",
-            "uiErrorDescription": "Send a privacy-safe diagnostic report to help us understand the failed UI surface.",
+            "reportDescription": "Copy local diagnostic details about this build. Nothing is sent from Myorca.",
+            "uiErrorDescription": "Review or copy the local diagnostic details for the failed UI surface.",
             "reportNotesPlaceholder": "Optional: what happened?",
             "uiErrorNotesPlaceholder": "Optional: what were you doing before this UI error?",
             "renderError": "React render error",
@@ -22932,17 +22889,6 @@
             "window": {
               "title": "Myorca Agent Dashboard"
             }
-          }
-        }
-      },
-      "ipc": {
-        "diagnostics": {
-          "uploadConfirm": {
-            "send": "Send",
-            "cancel": "Cancel",
-            "title": "Send this file to support?",
-            "message": "This uploads the redacted app diagnostics file you reviewed.",
-            "detail": "Diagnostic ID: {{id}}\nDiagnostic records: {{records}}\nSize: {{sizeKb}} KB"
           }
         }
       }
@@ -26900,7 +26846,7 @@
     "crash": {
       "report": {
         "CrashReportDialogSurface": {
-          "closedSummary": "Send a privacy-safe report so we can fix it.",
+          "closedSummary": "Review or copy the local crash report. It stays on this device.",
           "closedNotesQuestion": "What were you doing? (optional)"
         }
       }
@@ -35089,24 +35035,20 @@
     "message": "Myorca was updated on this computer while it was running."
   },
   "crashReport": {
+    "closeLocalReport": "Close",
     "freeze": {
       "attachmentsOmitted": "The saved freeze report and diagnostic logs were not attached: {{value0}}",
-      "description": "Send the saved freeze report to help us understand what happened.",
+      "description": "Review or copy the saved freeze report. It stays on this device.",
       "notSent": "Freeze report wasn't sent",
       "notes": "Optional: what were you doing before Myorca froze?",
       "sent": "Freeze report sent.",
       "sentWithoutAttachments": "Details sent without the saved freeze report or diagnostic logs",
       "summary": "Myorca stopped responding",
-      "title": "Report a freeze",
-      "uncheckAttachments": "Uncheck \"Include the saved freeze report and recent logs (redacted)\" and try again, or copy the details.",
-      "includeRedacted": "Include the saved freeze report and recent logs (redacted)"
+      "title": "Freeze diagnostics",
+      "uncheckAttachments": "Uncheck \"Include the saved freeze report and recent logs (redacted)\" and try again, or copy the details."
     },
-    "includeRecentLogsRedacted": "Include recent logs (redacted)",
     "details": "Details",
-    "copyDetails": "Copy details",
-    "dontSend": "Don’t send",
-    "sending": "Sending…",
-    "sendReport": "Send report"
+    "copyDetails": "Copy details"
   },
   "tabBar": {
     "createRow": {
@@ -35737,8 +35679,7 @@
   },
   "crashReporting": {
     "errors": {
-      "diagnosticsTooLargeToCopy": "Crash diagnostics are too large to copy safely.",
-      "submissionInProgress": "Crash report submission already in progress."
+      "diagnosticsTooLargeToCopy": "Crash diagnostics are too large to copy safely."
     }
   },
   "web": {
