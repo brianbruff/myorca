@@ -341,15 +341,10 @@ jobs:
         background: true
         run: node ../config/scripts/typecheck/project-execution/run-typecheck-projects-in-parallel.mjs --compiler=bun --bun-threads=2 --project=mobile/tsconfig.json
 
-      # Why a ratchet and not the raw typecheck: mobile/tsconfig.json excludes test files, so until
-      # tsconfig.test.json existed nothing checked them, and at introduction 127 of the 632 had
-      # drifted. This fails when a test file that checks today stops checking, when a test leaves
-      # the program, and on @ts-nocheck; the baseline may only shrink. It then emits phone and host
-      # declarations and strictly checks the phone/host contract tests against them.
-      - name: Typecheck tests (ratchet)
+      - name: Typecheck phone/host contract tests
         id: test-types
         background: true
-        run: node scripts/check-tests-typecheck-ratchet.mjs
+        run: node scripts/check-node-tests-typecheck.mjs
 
       # Check mobile import cycles after Expo deps install; pre-install pr.yml cannot load its tsconfig.
       - name: Lint mobile imports with mobile dependencies installed
@@ -392,7 +387,7 @@ jobs:
           bun-version-file: config/.bun-version
           no-cache: true
 
-      # Compiler work (including the ratchet's declaration emission) finishes before Vitest workers start.
+      # Contract declaration emission finishes before Vitest workers start.
       - wait: [production-types, test-types]
 
       - name: Test
@@ -457,10 +452,10 @@ jobs:
         background: true
         run: node ../config/scripts/typecheck/project-execution/run-typecheck-projects-in-parallel.mjs --compiler=bun --bun-threads=2 --project=mobile/tsconfig.json
 
-      - name: Typecheck tests (ratchet)
+      - name: Typecheck phone/host contract tests
         id: test-types
         background: true
-        run: node scripts/check-tests-typecheck-ratchet.mjs
+        run: node scripts/check-node-tests-typecheck.mjs
 
       # Run all golden consumers, including mutant/page-bridge suites; failures name the recording and rpc:record command.
       - name: Find installed Bun
