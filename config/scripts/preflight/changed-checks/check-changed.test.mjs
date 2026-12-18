@@ -134,9 +134,7 @@ it('continues later root chunks after a failed chunk, with native runtime as a p
 })
 
 it('keeps the mobile-only diff unit-test skip policy', () => {
-  const plan = planChangedChecks([`mobile/${mobileTest}`], {
-    scriptsDir: path.join(repo, 'config', 'scripts')
-  })
+  const plan = planChangedChecks([`mobile/${mobileTest}`], {})
   expect(plan.unitTests).toEqual({ related: [], colocated: [] })
 })
 
@@ -144,7 +142,6 @@ it('selects the check-changed suite when only the mobile test helper changes', (
   const plan = planChangedChecks(
     ['config/scripts/preflight/changed-checks/check-changed-mobile-tests.mjs'],
     {
-      scriptsDir: path.join(repo, 'config', 'scripts'),
       listDirectory: (directory) => readdirSync(path.join(repo, directory))
     }
   )
