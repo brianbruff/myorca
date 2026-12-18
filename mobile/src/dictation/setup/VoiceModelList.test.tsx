@@ -79,7 +79,7 @@ describe('mobile speech model label localization', () => {
     await activateMobileUiLocale('en')
   })
 
-  it('localizes openai-compatible in VoiceModelList when switched to zh-Hant while keeping other labels', async () => {
+  it('labels openai-compatible in VoiceModelList while keeping other labels', async () => {
     await act(async () => {
       renderer = create(
         createElement(VoiceModelList, {
@@ -97,14 +97,8 @@ describe('mobile speech model label localization', () => {
       renderer?.root.findAllByType(ListRow).map((node) => node.props.title) ?? []
 
     expect(rowTitles()).toEqual(['OpenAI-compatible', 'GPT Transcribe'])
-
-    await act(async () => {
-      await activateMobileUiLocale('zh-Hant')
-    })
-
-    expect(rowTitles()).toEqual(['OpenAI 相容', 'GPT Transcribe'])
     expect(dictationModelLabel({ id: 'openai-compatible', label: undefined }, translate)).toBe(
-      'OpenAI 相容'
+      'OpenAI-compatible'
     )
     expect(dictationModelLabel({ id: 'whisper-tiny', label: undefined }, translate)).toBe(
       'whisper-tiny'

@@ -66,7 +66,12 @@ async function readBase(base: string): Promise<Map<string, DecodedGolden>> {
     const body = batch.subarray(newline + 1, newline + 1 + size).toString()
     offset = newline + 1 + size + 1
     const id = goldenId(path)!
-    goldens.set(id, decodeGoldenFile(JSON.parse(body), id))
+    // The base is history this branch cannot repair; skip an invalid base golden so it diffs as added.
+    try {
+      goldens.set(id, decodeGoldenFile(JSON.parse(body), id))
+    } catch (error) {
+      process.stderr.write(`Skipping unreadable base golden ${id}: ${String(error)}\n`)
+    }
   }
   return goldens
 }
