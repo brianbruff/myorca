@@ -58,7 +58,7 @@ export function getDialogDescription(
   if (!report) {
     return t(
       'auto.components.crash.report.CrashReportDialogSurface.reportDescription',
-      'Copy local diagnostic details about this build. Nothing is sent from myorca.'
+      'Copy local diagnostic details about this build. Nothing is sent from Myorca.'
     )
   }
   return report && isReactErrorBoundaryReport(report)

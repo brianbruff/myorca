@@ -98,7 +98,7 @@ describe('Kimi expired-session shared usage copy', () => {
         },
         t
       )
-    ).toBe('Kimi session expired — run kimi on the computer running myorca, then retry usage.')
+    ).toBe('Kimi session expired — run kimi on the computer running Myorca, then retry usage.')
     expect(
       getProviderUsageErrorMessage(
         { provider: 'kimi', error: unknown, usageMetadata: delegated },

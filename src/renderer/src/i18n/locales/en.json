@@ -1111,7 +1111,7 @@
   },
   "settings": {
     "privacy": {
-      "localOnly": "myorca does not send product analytics or upload diagnostic reports."
+      "localOnly": "Myorca does not send product analytics or upload diagnostic reports."
     },
     "chat": {
       "permissionsAgentsLink": "Settings → Agents",

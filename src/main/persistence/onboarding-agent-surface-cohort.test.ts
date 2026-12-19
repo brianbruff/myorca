@@ -209,7 +209,7 @@ it('leaves a saved empty profile empty without creating a Home directory', async
   await close(await start(options))
   const reopened = await start({ ...options, initializeHomeWorkspace: true })
   expect(reopened.getRepos()).toEqual([])
-  expect(existsSync(join(dirname(options.dataFile), 'myorca'))).toBe(false)
+  expect(existsSync(join(dirname(options.dataFile), 'orca'))).toBe(false)
 })
 
 it('enrolls once with a forced background E2E identity and inherits both across profiles', async () => {
