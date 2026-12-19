@@ -79,7 +79,7 @@ describe.skipIf(process.platform === 'win32')(
     })
 
     it("runs this checkout's dev build, never the session's CLI, and says so on stderr only", () => {
-      const expectedReplayShim = path.join(profile, 'cli', 'bin', 'orca-dev')
+      const expectedReplayShim = path.join(profile, 'cli', 'bin', 'myorca-dev')
       for (const entry of [launcher, sameNameLink]) {
         const result = spawnSync(nodeExecutable, [entry, 'repo', 'add', 'x'], {
           env: {
@@ -127,7 +127,7 @@ describe.skipIf(process.platform === 'win32')(
         encoding: 'utf8'
       })
       expect(firstRun.status).toBe(0)
-      const expectedShim = path.join(profileP, 'cli', 'bin', 'orca-dev')
+      const expectedShim = path.join(profileP, 'cli', 'bin', 'myorca-dev')
       expect(JSON.parse(firstRun.stdout)).toEqual({
         checkout: 'A',
         argv: ['status'],
@@ -179,7 +179,7 @@ describe.skipIf(process.platform === 'win32')(
 
       for (const testCase of cases) {
         const staleProfile = path.join(root, testCase.name)
-        const shimPath = path.join(staleProfile, 'cli', 'bin', 'orca-dev')
+        const shimPath = path.join(staleProfile, 'cli', 'bin', 'myorca-dev')
         mkdirSync(path.dirname(shimPath), { recursive: true })
         writeFileSync(shimPath, testCase.content(staleProfile), 'utf8')
         chmodSync(shimPath, 0o755)
@@ -224,7 +224,7 @@ describe.skipIf(process.platform === 'win32')(
     it('keeps $(), $VAR, and apostrophes literal in the replay shim path', () => {
       const marker = path.join(root, 'replay-dollar-marker')
       const trickyProfile = path.join(root, `profile $EXPANDED $(touch ${marker}) it's`)
-      const expectedShim = path.join(trickyProfile, 'cli', 'bin', 'orca-dev')
+      const expectedShim = path.join(trickyProfile, 'cli', 'bin', 'myorca-dev')
 
       const run = spawnSync(nodeExecutable, [launcher, 'status'], {
         env: {
@@ -262,8 +262,8 @@ describe.skipIf(process.platform === 'win32')(
 
     it('keeps checkout-local out/bin shims from overwriting an inherited profile-pinned ORCA_CLI_COMMAND', () => {
       const profileP = path.join(root, 'checkout-local-preserve-p')
-      const pinnedShim = path.join(profileP, 'cli', 'bin', 'orca-dev')
-      const outBinShim = path.join(checkoutA, 'out', 'bin', 'orca-dev')
+      const pinnedShim = path.join(profileP, 'cli', 'bin', 'myorca-dev')
+      const outBinShim = path.join(checkoutA, 'out', 'bin', 'myorca-dev')
 
       const run = spawnSync(nodeExecutable, [launcher, 'status'], {
         env: {

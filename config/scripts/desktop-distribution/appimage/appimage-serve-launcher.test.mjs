@@ -22,7 +22,7 @@ describe.skipIf(process.platform === 'win32')('packaged AppImage serve entrypoin
         mkdirSync(dir, { recursive: true })
       }
       mkdirSync(join(appOutDir, 'resources/bin'), { recursive: true })
-      cpSync('resources/linux/bin/orca-ide', join(appOutDir, 'resources/bin/orca-ide'))
+      cpSync('resources/linux/bin/myorca-ide', join(appOutDir, 'resources/bin/myorca-ide'))
       writeFileSync(
         join(appOutDir, 'orca-ide'),
         `#!/usr/bin/env node

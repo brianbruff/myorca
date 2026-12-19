@@ -26,7 +26,7 @@ describe.skipIf(process.platform === 'win32')('cli-dev-launcher POSIX shims', ()
     }
   })
 
-  it('pins distinct absolute ORCA_CLI_COMMAND paths and ORCA_DEV_CLI_INVOCATION=1 in myorca-dev and orca, keeping $ literal', async () => {
+  it('pins distinct absolute ORCA_CLI_COMMAND paths and ORCA_DEV_CLI_INVOCATION=1 in myorca-dev and myorca, keeping $ literal', async () => {
     const marker = path.join(root, 'dev-launcher-injected')
     const userDataPath = path.join(root, `profile $EXPANDED $(touch ${marker}) it's`)
 
@@ -35,10 +35,10 @@ describe.skipIf(process.platform === 'win32')('cli-dev-launcher POSIX shims', ()
       userDataPath,
       execPath: process.execPath,
       cliEntryPath: cliEntry,
-      commandName: 'orca-dev'
+      commandName: 'myorca-dev'
     })
-    const expectedDevShim = path.join(userDataPath, 'cli', 'bin', 'orca-dev')
-    const expectedAliasShim = path.join(userDataPath, 'cli', 'bin', 'orca')
+    const expectedDevShim = path.join(userDataPath, 'cli', 'bin', 'myorca-dev')
+    const expectedAliasShim = path.join(userDataPath, 'cli', 'bin', 'myorca')
     expect(devShimPath).toBe(expectedDevShim)
 
     const devBytes = readFileSync(expectedDevShim, 'utf8')
@@ -52,7 +52,7 @@ describe.skipIf(process.platform === 'win32')('cli-dev-launcher POSIX shims', ()
         env: {
           PATH: `${path.dirname(process.execPath)}${path.delimiter}/usr/bin${path.delimiter}/bin`,
           EXPANDED: 'SHOULD_NOT_EXPAND',
-          ORCA_CLI_COMMAND: '/Applications/Myorca.app/Contents/Resources/bin/orca'
+          ORCA_CLI_COMMAND: '/Applications/Myorca.app/Contents/Resources/bin/myorca'
         },
         encoding: 'utf8'
       })
@@ -68,7 +68,7 @@ describe.skipIf(process.platform === 'win32')('cli-dev-launcher POSIX shims', ()
   })
 
   it('leaves orcad branches (node, bun-compiled, bun-aot) of buildUnixCliLauncher untouched', () => {
-    const launcherPath = '/tmp/orca-profile/cli/bin/orca'
+    const launcherPath = '/tmp/orca-profile/cli/bin/myorca'
     for (const runtime of ['node', 'bun-compiled', 'bun-aot'] as const) {
       const script = buildUnixCliLauncher(
         '/usr/local/bin/node',

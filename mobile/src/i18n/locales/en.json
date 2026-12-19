@@ -2677,7 +2677,7 @@
       "typingFailed": "Typing didn't reach the page"
     },
     "stream": {
-      "updateApp": "Update the Myorca app to stream browser tabs here.",
+      "updateApp": "Update Myorca to stream browser tabs here.",
       "hostCannotStream": "This host can't stream browser tabs here.",
       "checking": "Checking desktop browser streaming support.",
       "pageUnavailable": "Browser page is not available yet.",

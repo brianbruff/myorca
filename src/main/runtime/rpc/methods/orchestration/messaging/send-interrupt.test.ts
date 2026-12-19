@@ -60,7 +60,7 @@ function wireStructuredDelivery(
       const custody = structuredMailboxCustody(handle, db)
       return typeof custody === 'object' ? custody : null
     },
-    getCliCommand: () => 'orca',
+    getCliCommand: () => 'myorca',
     senderSnapshot: () => ({ name: null, agent: null }),
     host: createStructuredMailboxPointerHost()
   })

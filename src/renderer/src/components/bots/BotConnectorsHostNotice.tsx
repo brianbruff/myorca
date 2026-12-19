@@ -308,7 +308,9 @@ function ServerNotice({
           </>
         )
       case 'unreachable':
-        return line(t('bots.host.notice.unreachable', '{{host}} can’t reach Myorca Cloud.', { host }))
+        return line(
+          t('bots.host.notice.unreachable', '{{host}} can’t reach Myorca Cloud.', { host })
+        )
       case 'cant-save':
         return (
           <>
@@ -350,7 +352,9 @@ function ServerNotice({
               ? line(
                   joinSentences(
                     [
-                      t('bots.host.notice.signedOut', '{{host}} is signed out of Myorca.', { host }),
+                      t('bots.host.notice.signedOut', '{{host}} is signed out of Myorca.', {
+                        host
+                      }),
                       state.linkedTo?.email === null
                         ? t(
                             'bots.host.notice.linksBelongElsewhere',

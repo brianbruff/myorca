@@ -151,9 +151,7 @@ async function getReleaseAssetReadiness(
   const isRelativeAsset = !/^https?:\/\//i.test(assetName)
   const isGitHubReleaseAsset =
     forceManualRedirect ||
-    (process.platform === 'win32' &&
-      (isRelativeAsset ||
-        RELEASES_DOWNLOAD_RE.test(assetName)))
+    (process.platform === 'win32' && (isRelativeAsset || RELEASES_DOWNLOAD_RE.test(assetName)))
   const assetUrl = isRelativeAsset
     ? getReleaseAssetUrl(tag, assetName.split('/').findLast(Boolean) ?? assetName)
     : assetName

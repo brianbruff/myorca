@@ -18,13 +18,21 @@ export function settingUpLabel(
 ): string {
   switch (phase) {
     case 'deploying':
-      return t('auto.components.settings.sshHostServer.deploying', 'Setting up Myorca on {{host}}…', {
-        host
-      })
+      return t(
+        'auto.components.settings.sshHostServer.deploying',
+        'Setting up Myorca on {{host}}…',
+        {
+          host
+        }
+      )
     case 'converting':
-      return t('auto.components.settings.sshHostServer.converting', 'Moving to Myorca on {{host}}…', {
-        host
-      })
+      return t(
+        'auto.components.settings.sshHostServer.converting',
+        'Moving to Myorca on {{host}}…',
+        {
+          host
+        }
+      )
     case 'connecting':
       return t(
         'auto.components.settings.sshHostServer.connecting',

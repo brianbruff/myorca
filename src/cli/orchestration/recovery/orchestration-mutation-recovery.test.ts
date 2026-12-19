@@ -89,18 +89,18 @@ describe('orchestration mutation recovery', () => {
   it.each([
     [
       'split',
-      ['orca', 'orchestration', 'send', '--pairing-code', 'split-secret', '--subject', 'status'],
+      ['myorca', 'orchestration', 'send', '--pairing-code', 'split-secret', '--subject', 'status'],
       'split-secret'
     ],
     [
       'equals',
-      ['orca', 'orchestration', 'send', '--pairing-code=equals-secret', '--subject', 'status'],
+      ['myorca', 'orchestration', 'send', '--pairing-code=equals-secret', '--subject', 'status'],
       'equals-secret'
     ],
     [
       'dispatch split',
       [
-        'orca',
+        'myorca',
         'orchestration',
         'send',
         '--dispatch-capability',
@@ -113,7 +113,7 @@ describe('orchestration mutation recovery', () => {
     [
       'dispatch equals',
       [
-        'orca',
+        'myorca',
         'orchestration',
         'send',
         '--dispatch-capability=equals-dispatch-secret',
@@ -150,7 +150,7 @@ describe('orchestration mutation recovery', () => {
         'This mail is still being delivered on devB; nothing more was applied.',
         {
           orchestrationRequestId: 'request_slow',
-          originalCommand: ['orca', 'orchestration', 'send', '--on', 'devB', '--subject', 'hi']
+          originalCommand: ['myorca', 'orchestration', 'send', '--on', 'devB', '--subject', 'hi']
         }
       )
     )
@@ -161,7 +161,7 @@ describe('orchestration mutation recovery', () => {
     expect(result.data).toMatchObject({
       recovery: {
         retryCommand: [
-          'orca',
+          'myorca',
           'orchestration',
           'send',
           '--on',
@@ -180,7 +180,7 @@ describe('orchestration mutation recovery', () => {
   it('keeps plain Windows cmd tokens unquoted while still quoting spaces, =, and percent signs', () => {
     const rendered = renderCommand(
       [
-        'orca-dev',
+        'myorca-dev',
         'orchestration',
         'send',
         '--on',
@@ -201,7 +201,7 @@ describe('orchestration mutation recovery', () => {
   })
 
   it('renders for the active Windows shell instead of ComSpec, which every Windows shell inherits', () => {
-    const command = ['orca', 'send', "--note=it's 100%"]
+    const command = ['myorca', 'send', "--note=it's 100%"]
     const comSpec = { ComSpec: 'C:\\Windows\\System32\\cmd.exe' }
     const globalShell = { SHELL: 'C:\\msys64\\usr\\bin\\bash.exe' }
     const powerShell = "myorca send '--note=it''s 100%'"
@@ -225,7 +225,7 @@ describe('orchestration mutation recovery', () => {
   it('leaves PowerShell barewords unquoted unless PowerShell would reparse them', () => {
     expect(
       renderCommand(
-        ['orca', 'orchestration', 'worker-show', '--dispatch', 'd1', '--json'],
+        ['myorca', 'orchestration', 'worker-show', '--dispatch', 'd1', '--json'],
         'win32',
         {}
       )

@@ -251,7 +251,7 @@ describe('adoptSessionToolCaller', () => {
           ANTIGRAVITY_APP_DATA_DIR: appDataDir,
           ANTIGRAVITY_CONVERSATION_ID: id,
           ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER: '1',
-          ORCA_CLI_COMMAND: 'orca'
+          ORCA_CLI_COMMAND: 'myorca'
         }
         await adoptSessionToolCaller(env, async () => ({ env: { ORCA_AGENT_SESSION_ID: id } }))
         expect(env.ORCA_CLI_COMMAND).toBe('orca')

@@ -29,7 +29,7 @@ function ask(
 }
 
 const ORCA_READ = {
-  command: '"${ORCA_CLI_COMMAND:-orca}" bot list',
+  command: '"${ORCA_CLI_COMMAND:-myorca}" bot list',
   dangerouslyDisableSandbox: true
 }
 

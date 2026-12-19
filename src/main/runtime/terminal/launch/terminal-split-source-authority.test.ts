@@ -5,7 +5,7 @@ import type * as ShimEnv from './claude-agent-teams-shim-env'
 vi.mock('./claude-agent-teams-shim-env', async (importOriginal) => ({
   ...(await importOriginal<typeof ShimEnv>()),
   ensureClaudeAgentTeamsShimDir: async () => '/shim',
-  resolveClaudeAgentTeamsShimBin: () => '/bin/orca'
+  resolveClaudeAgentTeamsShimBin: () => '/bin/myorca'
 }))
 
 describe('Claude Agent Teams leader auth', () => {

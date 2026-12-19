@@ -70,7 +70,7 @@ describe('Windows worker brief pointer sandbox hint (STA-22777)', () => {
         return { handle, accepted: true, bytesWritten: prompt.length }
       })
       vi.spyOn(runtime, 'getTerminalOrchestrationCliTarget').mockReturnValue({
-        cliCommand: 'orca',
+        cliCommand: 'myorca',
         runsOnNativeWindows: true,
         runsInAntigravity: false,
         agent: 'codex'
@@ -93,7 +93,7 @@ describe('Windows worker brief pointer sandbox hint (STA-22777)', () => {
       })
       const pointer = `You are a worker started by Myorca, the multi-agent IDE you are running in. Get your task from Myorca by running \`myorca orchestration brief --dispatch ${dispatch.id}\`, then follow it.`
       expect(sent).toEqual([
-        hinted ? `${pointer} ${windowsSandboxCliEscalationRule('orca', 'worker_done')}` : pointer
+        hinted ? `${pointer} ${windowsSandboxCliEscalationRule('myorca', 'worker_done')}` : pointer
       ])
     }
   )

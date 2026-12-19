@@ -96,8 +96,10 @@ export function resolveClaudeAgentTeamsShimBin(
     return override
   }
   return (
-    findExecutableOnPath(process.platform === 'win32' ? 'myorca-dev.cmd' : 'myorca-dev', pathValue) ??
-    findExecutableOnPath(getOrcaCliCommandNameForPlatform(process.platform), pathValue)
+    findExecutableOnPath(
+      process.platform === 'win32' ? 'myorca-dev.cmd' : 'myorca-dev',
+      pathValue
+    ) ?? findExecutableOnPath(getOrcaCliCommandNameForPlatform(process.platform), pathValue)
   )
 }
 

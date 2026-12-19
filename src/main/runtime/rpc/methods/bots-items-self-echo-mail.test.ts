@@ -512,7 +512,7 @@ describe('sendBotItemMail same-bot sibling-chat self-echoes', () => {
       db: rig.mail,
       mailboxHandle: `orca_session_id:${HOME}`,
       dispatchId: null,
-      cliCommand: 'orca' as const,
+      cliCommand: 'myorca' as const,
       senderSnapshot: () => ({ name: 'Items', agent: null })
     }
     const deliverLatest = async () => {

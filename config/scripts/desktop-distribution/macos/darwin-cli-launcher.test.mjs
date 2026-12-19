@@ -12,14 +12,14 @@ function runLauncherWithoutWrites(minimumSystemVersion) {
   const home = realpathSync(mkdtempSync(join(tmpdir(), 'orca-darwin-cli-')))
   onTestFinished(() => rmSync(home, { recursive: true, force: true }))
   const contents = join(home, 'Myorca.app', 'Contents')
-  const launcher = join(contents, 'Resources', 'bin', 'orca')
-  const electron = join(contents, 'MacOS', 'Orca')
+  const launcher = join(contents, 'Resources', 'bin', 'myorca')
+  const electron = join(contents, 'MacOS', 'Myorca')
   const agentsContents = join(contents, 'Helpers', 'Myorca Agents.app', 'Contents')
   const agents = join(agentsContents, 'MacOS', 'Myorca Agents')
   for (const file of [launcher, electron, agents]) {
     mkdirSync(dirname(file), { recursive: true })
   }
-  copyFileSync('resources/darwin/bin/orca', launcher)
+  copyFileSync('resources/darwin/bin/myorca', launcher)
   writeFileSync(electron, '#!/bin/sh\necho electron\n', { mode: 0o755 })
   writeFileSync(agents, '#!/bin/sh\necho agents\n', { mode: 0o755 })
   writeFileSync(

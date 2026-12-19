@@ -115,7 +115,10 @@ export function getRuntimeServerProblemLine(
     !isOldOrcadManualUpdate(remoteUpdate)
   ) {
     return {
-      text: t('auto.components.settings.serverList.manualUpdate', 'Update Myorca on the server host'),
+      text: t(
+        'auto.components.settings.serverList.manualUpdate',
+        'Update Myorca on the server host'
+      ),
       destructive: false
     }
   }

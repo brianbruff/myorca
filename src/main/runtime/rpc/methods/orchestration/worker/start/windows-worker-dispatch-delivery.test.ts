@@ -98,8 +98,8 @@ describe('Windows worker dispatch brief pointer launch and delivery', () => {
   })
 
   it('builds the exact one-line pointer with intact backticks and quotes it safely for PowerShell and cmd.exe', () => {
-    expect(buildWindowsDispatchBriefPointer(DISPATCH_ID, 'orca')).toBe(EXPECTED_POINTER)
-    expect(buildWindowsDispatchBriefPointer(DISPATCH_ID, 'orca-dev')).toBe(EXPECTED_DEV_POINTER)
+    expect(buildWindowsDispatchBriefPointer(DISPATCH_ID, 'myorca')).toBe(EXPECTED_POINTER)
+    expect(buildWindowsDispatchBriefPointer(DISPATCH_ID, 'myorca-dev')).toBe(EXPECTED_DEV_POINTER)
 
     for (const agent of [
       'codex',
@@ -366,7 +366,7 @@ describe('Windows worker dispatch brief pointer launch and delivery', () => {
 
     // Native Windows paste path (reused terminal / stdin-after-start like Muse)
     vi.spyOn(runtime, 'getTerminalOrchestrationCliTarget').mockReturnValue({
-      cliCommand: 'orca',
+      cliCommand: 'myorca',
       runsOnNativeWindows: true
     })
     await deliverWorkerDispatchPreamble({
@@ -385,7 +385,7 @@ describe('Windows worker dispatch brief pointer launch and delivery', () => {
       launchedAgent: 'muse'
     })
     expect(sentCalls).toHaveLength(1)
-    expect(sentCalls[0].prompt).toBe(buildWindowsDispatchBriefPointer(dispatch.id, 'orca'))
+    expect(sentCalls[0].prompt).toBe(buildWindowsDispatchBriefPointer(dispatch.id, 'myorca'))
     expect(sentCalls[0].leadLine).toBeUndefined()
 
     // Non-Windows (macOS / Linux / WSL / SSH): output is byte-for-byte identical to buildDispatchPreamble
@@ -397,13 +397,13 @@ describe('Windows worker dispatch brief pointer launch and delivery', () => {
       coordinatorHandle: 'term_coord',
       workerHandle: 'term_worker',
       devMode: false,
-      cliCommand: 'orca',
+      cliCommand: 'myorca',
       runsOnNativeWindows: false,
       runsInAntigravity: false,
       unreadMail: false
     })
     vi.spyOn(runtime, 'getTerminalOrchestrationCliTarget').mockReturnValue({
-      cliCommand: 'orca',
+      cliCommand: 'myorca',
       runsOnNativeWindows: false
     })
     await deliverWorkerDispatchPreamble({

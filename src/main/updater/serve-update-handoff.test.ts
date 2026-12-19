@@ -87,10 +87,18 @@ describe('serve update handoff', () => {
   })
 
   it.runIf(process.platform === 'linux').each([
-    { relaunch: '/opt/apps/Myorca.AppImage', appImage: '/opt/apps/Myorca.AppImage', supervised: true },
+    {
+      relaunch: '/opt/apps/Myorca.AppImage',
+      appImage: '/opt/apps/Myorca.AppImage',
+      supervised: true
+    },
     { relaunch: '', appImage: '/opt/apps/Myorca.AppImage', supervised: false },
     // The updater would replace a file the supervisor does not watch.
-    { relaunch: '/opt/apps/Myorca.AppImage', appImage: '/home/me/Myorca.AppImage', supervised: false },
+    {
+      relaunch: '/opt/apps/Myorca.AppImage',
+      appImage: '/home/me/Myorca.AppImage',
+      supervised: false
+    },
     { relaunch: '/opt/apps/Myorca.AppImage', appImage: undefined, supervised: false }
   ])(
     'treats a Linux serve as supervised only when the updater replaces the watched AppImage (%o)',

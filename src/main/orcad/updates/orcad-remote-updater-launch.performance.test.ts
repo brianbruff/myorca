@@ -53,7 +53,7 @@ function installedPackage(runtimeLine: string) {
   roots.push(root)
   mkdirSync(join(root, 'orca-server', 'bin'), { recursive: true })
   mkdirSync(join(root, 'data'))
-  writeFileSync(join(root, 'orca-server', 'bin', 'orca-ide'), '')
+  writeFileSync(join(root, 'orca-server', 'bin', 'myorca-ide'), '')
   writeFileSync(
     join(root, 'orca-server', 'VERSION'),
     `orca 1.4.300\norcad 0.1.0+aaaaaaaaaaaa\ntarget linux-x64-glibc\n${runtimeLine}\n`

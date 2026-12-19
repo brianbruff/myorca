@@ -198,11 +198,11 @@ export const claude: TerminalMcpAdapter = {
   }
 }
 
-/** `orca claude-teams` passes its args on to the lead's `claude`, which replays --mcp-config on each
+/** `myorca claude-teams` passes its args on to the lead's `claude`, which replays --mcp-config on each
  *  teammate's command line; the relay env reaches teammates through the team's env. */
 export const claudeAgentTeams: TerminalMcpAdapter = {
   agent: 'claude',
-  executables: ['orca', 'orca-dev', 'orca-ide'],
+  executables: ['myorca', 'myorca-dev', 'myorca-ide', 'orca', 'orca-dev', 'orca-ide'],
   launcher: { subcommand: 'claude-teams', runs: 'claude' },
   // Agent Teams runs in neither WSL nor Windows (tui-agent-config.ts).
   wsl: false,

@@ -17,19 +17,19 @@ import {
   structuredWorkerSession
 } from '../../terminal-authority/structured-sessions/structured-worker-authority'
 
-export type OrchestrationCliCommand = 'orca' | 'orca-dev' | 'orca-ide'
+export type OrchestrationCliCommand = 'myorca' | 'myorca-dev' | 'myorca-ide'
 
 /** Dev builds run the CLI as `orca-dev`; a packaged app, or a process with no app, must not advertise it. */
 export function runtimeOrchestrationCliCommand(): OrchestrationCliCommand | undefined {
-  return hasAppEnvironment() && !getAppEnvironment().isPackaged() ? 'orca-dev' : undefined
+  return hasAppEnvironment() && !getAppEnvironment().isPackaged() ? 'myorca-dev' : undefined
 }
 
 function nativeHostOrchestrationCliCommand(
   hostPlatform: NodeJS.Platform = process.platform,
   skipLinuxRename: boolean = skipsLinuxOrcaCliRename(false)
-): 'orca' | 'orca-ide' {
+): 'myorca' | 'myorca-ide' {
   // GNOME's screen reader installs `/usr/bin/orca` on Linux desktops; headless Linux servers keep `orca`.
-  return hostPlatform === 'linux' && !skipLinuxRename ? 'orca-ide' : 'orca'
+  return hostPlatform === 'linux' && !skipLinuxRename ? 'myorca-ide' : 'myorca'
 }
 
 /** What a local, non-WSL terminal is told to run; a structured session is always one. */
@@ -54,13 +54,13 @@ export function resolveTerminalOrchestrationCliCommand(args: {
   skipLinuxRename?: boolean
 }): OrchestrationCliCommand {
   if (args.connectionId) {
-    return 'orca'
+    return 'myorca'
   }
   if (args.runtimeCliCommand) {
     return args.runtimeCliCommand
   }
   if (args.isWsl === true) {
-    return 'orca-ide'
+    return 'myorca-ide'
   }
   const hostCliCommand = nativeHostOrchestrationCliCommand(args.hostPlatform, args.skipLinuxRename)
   if (args.isWsl !== null && args.isWsl !== undefined) {
@@ -68,11 +68,11 @@ export function resolveTerminalOrchestrationCliCommand(args: {
   }
   const projectRuntime = args.getProjectRuntime?.()
   if (projectRuntime?.status === 'resolved' && projectRuntime.runtime.kind === 'wsl') {
-    return 'orca-ide'
+    return 'myorca-ide'
   }
 
   const worktreePath = splitWorktreeIdForFilesystem(args.worktreeId)?.worktreePath
-  return worktreePath && isWslUncPath(worktreePath) ? 'orca-ide' : hostCliCommand
+  return worktreePath && isWslUncPath(worktreePath) ? 'myorca-ide' : hostCliCommand
 }
 
 export type OrchestrationCliTarget = {
@@ -204,9 +204,9 @@ export function resolveRuntimeTerminalOrchestrationCliTarget(
     runsOnNativeWindows:
       process.platform === 'win32' &&
       !pty.connectionId &&
-      (cliCommand === 'orca-dev'
+      (cliCommand === 'myorca-dev'
         ? resolveTerminalOrchestrationCliCommand(terminal)
-        : cliCommand) === 'orca',
+        : cliCommand) === 'myorca',
     ...(terminalAgent
       ? { agent: terminalAgent, runsInAntigravity: terminalAgent === 'antigravity' }
       : {})

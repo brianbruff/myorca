@@ -31,7 +31,8 @@ export type OrcadManagedServingInput = {
 export const MANAGED_ORCAD_FENCED_DETAIL =
   'An update, rollback or recovery holds this host; it was not started.'
 
-export const MANAGED_ORCAD_NOT_ACTIVATED_DETAIL = 'This host has no activated Myorca server to start.'
+export const MANAGED_ORCAD_NOT_ACTIVATED_DETAIL =
+  'This host has no activated Myorca server to start.'
 
 const PROBE_TIMEOUT_MS = 5_000
 // Share connect/tunnel verdicts only for the same transport and port; reboots/rebinds need fresh checks.

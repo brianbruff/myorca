@@ -288,7 +288,7 @@ describe('agent mail between paired Myorca servers', () => {
       mailboxHandle: CHAT_ON_B,
       dispatchId: null,
       message,
-      cliCommand: 'orca',
+      cliCommand: 'myorca',
       senderSnapshot: () => ({ name: null, agent: null }),
       followUp: undefined
     })

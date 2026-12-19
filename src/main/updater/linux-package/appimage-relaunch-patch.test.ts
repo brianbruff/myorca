@@ -316,7 +316,7 @@ function runAfterInstall(root: string): void {
     'utf8'
   )
     .replaceAll('/opt/', `${root}/opt/`)
-    .replaceAll('/usr/bin/orca-ide', `${root}/usr/bin/orca-ide`)
+    .replaceAll('/usr/bin/myorca-ide', `${root}/usr/bin/myorca-ide`)
   execFileSync('bash', ['-c', script], { encoding: 'utf8', stdio: 'pipe' })
 }
 
@@ -324,8 +324,8 @@ function installTree(directory: string): void {
   mkdirSync(join(directory, 'resources', 'bin'), { recursive: true })
   writeFileSync(join(directory, 'chrome-sandbox'), '')
   chmodSync(join(directory, 'chrome-sandbox'), 0o755)
-  writeFileSync(join(directory, 'resources', 'bin', 'orca-ide'), '#!/bin/sh\n')
-  chmodSync(join(directory, 'resources', 'bin', 'orca-ide'), 0o755)
+  writeFileSync(join(directory, 'resources', 'bin', 'myorca-ide'), '#!/bin/sh\n')
+  chmodSync(join(directory, 'resources', 'bin', 'myorca-ide'), 0o755)
 }
 
 function scratchRoot(): string {
@@ -346,7 +346,7 @@ describe.skipIf(process.platform === 'win32')('Linux after-install.sh packaging 
     runAfterInstall(root)
 
     expect(statSync(join(outside, 'chrome-sandbox')).mode & 0o7777).toBe(0o755)
-    expect(existsSync(join(root, 'usr', 'bin', 'orca-ide'))).toBe(false)
+    expect(existsSync(join(root, 'usr', 'bin', 'myorca-ide'))).toBe(false)
   })
 
   it('never registers the CLI through a symlinked resources directory', () => {
@@ -359,6 +359,6 @@ describe.skipIf(process.platform === 'win32')('Linux after-install.sh packaging 
 
     runAfterInstall(root)
 
-    expect(existsSync(join(root, 'usr', 'bin', 'orca-ide'))).toBe(false)
+    expect(existsSync(join(root, 'usr', 'bin', 'myorca-ide'))).toBe(false)
   })
 })

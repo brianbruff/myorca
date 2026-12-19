@@ -38,7 +38,7 @@ async function basePackage(versionFile: string): Promise<{ installRoot: string; 
   roots.push(root)
   await mkdir(join(root, 'orca-server', 'bin'), { recursive: true })
   await mkdir(join(root, 'orca-server', 'orcad'))
-  await writeFile(join(root, 'orca-server', 'bin', 'orca-ide'), '#!/bin/sh\n')
+  await writeFile(join(root, 'orca-server', 'bin', 'myorca-ide'), '#!/bin/sh\n')
   await writeFile(join(root, 'orca-server', 'VERSION'), versionFile)
   return { installRoot: join(root, 'orca-server', 'orcad'), data: join(root, 'data') }
 }

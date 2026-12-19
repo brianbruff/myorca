@@ -47,8 +47,8 @@ function createFakeAppImageScript(filePath: string, payloadMarker: string): void
     '#!/bin/sh',
     'set -eu',
     'mkdir -p squashfs-root/resources/bin',
-    `printf '#!/bin/sh\\necho ${payloadMarker}\\n' > squashfs-root/resources/bin/orca-ide`,
-    'chmod +x squashfs-root/resources/bin/orca-ide'
+    `printf '#!/bin/sh\\necho ${payloadMarker}\\n' > squashfs-root/resources/bin/myorca-ide`,
+    'chmod +x squashfs-root/resources/bin/myorca-ide'
   ].join('\n')
   writeFileSync(filePath, `${script}\n`, { mode: 0o755 })
 }
@@ -184,8 +184,8 @@ describe.skipIf(!isLinux)('AppImage no-follow descriptor extraction (#17321)', (
         'set -eu',
         `touch "${originalRan}"`,
         'mkdir -p squashfs-root/resources/bin',
-        'printf "#!/bin/sh\\necho ORIGINAL\\n" > squashfs-root/resources/bin/orca-ide',
-        'chmod +x squashfs-root/resources/bin/orca-ide'
+        'printf "#!/bin/sh\\necho ORIGINAL\\n" > squashfs-root/resources/bin/myorca-ide',
+        'chmod +x squashfs-root/resources/bin/myorca-ide'
       ].join('\n')}\n`,
       { mode: 0o755 }
     )

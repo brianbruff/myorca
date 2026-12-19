@@ -593,9 +593,21 @@ describe('LarkReplyDrainer', () => {
       'The agent on Myorca stopped before it answered. Send again to retry.',
       false
     ],
-    ['cancellation', 'Partial leaked text.', 'Stopped after 7s', 'Stopped on Myorca. · Scout', false],
+    [
+      'cancellation',
+      'Partial leaked text.',
+      'Stopped after 7s',
+      'Stopped on Myorca. · Scout',
+      false
+    ],
     [null, 'Final answer text.', 'Done · 7s', 'Final answer text.', false],
-    ['cancellation', 'Partial leaked text.', 'Stopped after 7s', 'Stopped on Myorca. · Scout', true],
+    [
+      'cancellation',
+      'Partial leaked text.',
+      'Stopped after 7s',
+      'Stopped on Myorca. · Scout',
+      true
+    ],
     [
       'superseded',
       'Partial leaked text.',

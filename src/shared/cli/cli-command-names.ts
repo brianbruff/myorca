@@ -13,10 +13,13 @@ export type CliCommandName = (typeof CLI_COMMAND_NAMES)[number]
 export const WINDOWS_CLI_COMMAND_NAMES = ['myorca', 'myorca-ide', 'orca', 'orca-ide'] as const
 export type WindowsCliCommandName = (typeof WINDOWS_CLI_COMMAND_NAMES)[number]
 
+const CLI_COMMAND_NAME_SET: ReadonlySet<string> = new Set(CLI_COMMAND_NAMES)
+const WINDOWS_CLI_COMMAND_NAME_SET: ReadonlySet<string> = new Set(WINDOWS_CLI_COMMAND_NAMES)
+
 export function isCliCommandName(value: string): value is CliCommandName {
-  return (CLI_COMMAND_NAMES as readonly string[]).includes(value)
+  return CLI_COMMAND_NAME_SET.has(value)
 }
 
 export function isWindowsCliCommandName(value: string): value is WindowsCliCommandName {
-  return (WINDOWS_CLI_COMMAND_NAMES as readonly string[]).includes(value)
+  return WINDOWS_CLI_COMMAND_NAME_SET.has(value)
 }

@@ -72,7 +72,8 @@ describe('sidebar and tab labels for brief-pointer prompts and legacy saved prom
     }
 
     // Ordinary prompts that merely quote the brief command must not be treated as dispatch pointers.
-    const quoted = 'Explain "myorca orchestration brief --dispatch ctx_7a1e3c9b4d2f"; do not run it.'
+    const quoted =
+      'Explain "myorca orchestration brief --dispatch ctx_7a1e3c9b4d2f"; do not run it.'
     expect(getOrcaDispatchBriefPointerDispatchId(quoted)).toBeNull()
     expect(isOrcaDispatchPrompt(quoted)).toBe(false)
     expect(getAgentRowPrimaryText({ prompt: quoted, orchestration: makeOrchestration() })).toBe(

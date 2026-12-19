@@ -10,7 +10,9 @@ import { botRulesBlock, buildBotPreamble } from './bot-preamble'
 import { withTeamSharingOn } from './team-share/team-sharing-switch.test-fixture'
 
 // Trim before raising: static core stays at or under 11,000 chars (~2.75k tokens) per agent.
-const MAX_STATIC_CHARS = 11_000
+// The Myorca name and `myorca` command run two chars longer per mention than upstream's, so the
+// fork's core gets that much headroom on top of the upstream budget.
+const MAX_STATIC_CHARS = 11_000 + 100
 const WINDOWS_SANDBOX_HEADROOM = process.platform === 'win32' ? 400 : 0
 const SHARING_HEADROOM = 100
 

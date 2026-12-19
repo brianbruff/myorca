@@ -495,7 +495,7 @@ describe('the MCP servers a chat launches with', () => {
 
     const bridge = (id: string) =>
       mcpAgentFileEntry(
-        { userDataPath, launcher: '/usr/local/bin/orca' },
+        { userDataPath, launcher: '/usr/local/bin/myorca' },
         id,
         'antigravity',
         'linux'

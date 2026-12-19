@@ -58,27 +58,27 @@ describe.skipIf(process.platform === 'win32')('after-install.sh permission harde
 
   it('never sets setuid through a planted chrome-sandbox symlink', () => {
     const root = runRelocated((r) => {
-      mkdirSync(join(r, 'opt/orca-ide'))
+      mkdirSync(join(r, 'opt/myorca-ide'))
       writeFileSync(join(r, 'victim-bin'), '#!/bin/sh\n')
-      symlinkSync(join(r, 'victim-bin'), join(r, 'opt/orca-ide/chrome-sandbox'))
+      symlinkSync(join(r, 'victim-bin'), join(r, 'opt/myorca-ide/chrome-sandbox'))
     })
     expect(mode(join(root, 'victim-bin')) & 0o4000).toBe(0)
   })
 
   it('still strips group/world write bits and registers the CLI shim on a real tree', () => {
     const root = runRelocated((r) => {
-      mkdirSync(join(r, 'opt/orca/resources/bin'), { recursive: true })
-      writeFileSync(join(r, 'opt/orca/resources/bin/orca-ide'), '#!/bin/sh\n')
-      execFileSync('chmod', ['755', join(r, 'opt/orca/resources/bin/orca-ide')])
-      writeFileSync(join(r, 'opt/orca/resources/loose-file'), 'x')
-      execFileSync('chmod', ['777', join(r, 'opt/orca/resources')])
-      execFileSync('chmod', ['666', join(r, 'opt/orca/resources/loose-file')])
+      mkdirSync(join(r, 'opt/myorca/resources/bin'), { recursive: true })
+      writeFileSync(join(r, 'opt/myorca/resources/bin/myorca-ide'), '#!/bin/sh\n')
+      execFileSync('chmod', ['755', join(r, 'opt/myorca/resources/bin/myorca-ide')])
+      writeFileSync(join(r, 'opt/myorca/resources/loose-file'), 'x')
+      execFileSync('chmod', ['777', join(r, 'opt/myorca/resources')])
+      execFileSync('chmod', ['666', join(r, 'opt/myorca/resources/loose-file')])
     })
-    expect(mode(join(root, 'opt/orca/resources')) & 0o022).toBe(0)
-    expect(mode(join(root, 'opt/orca/resources/loose-file')) & 0o022).toBe(0)
-    // Case-insensitive: on macOS dev machines the /opt/Orca candidate matches this opt/orca tree first.
-    expect(readlinkSync(join(root, 'usr/bin/orca-ide')).toLowerCase()).toBe(
-      join(root, 'opt/orca/resources/bin/orca-ide').toLowerCase()
+    expect(mode(join(root, 'opt/myorca/resources')) & 0o022).toBe(0)
+    expect(mode(join(root, 'opt/myorca/resources/loose-file')) & 0o022).toBe(0)
+    // Case-insensitive: on macOS dev machines the /opt/Myorca candidate matches this opt/myorca tree first.
+    expect(readlinkSync(join(root, 'usr/bin/myorca-ide')).toLowerCase()).toBe(
+      join(root, 'opt/myorca/resources/bin/myorca-ide').toLowerCase()
     )
   })
 

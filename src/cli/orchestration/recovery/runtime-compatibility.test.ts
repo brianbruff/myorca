@@ -14,13 +14,21 @@ describe('resolvePackagedWindowsCompatibilityCommand', () => {
     vi.stubEnv('ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER', '1')
     vi.stubEnv(
       'ORCA_CLI_COMMAND',
-      'C:\\Users\\alice\\AppData\\Local\\Programs\\orca\\resources\\bin\\orca.exe'
+      'C:\\Users\\alice\\AppData\\Local\\Programs\\myorca\\resources\\bin\\myorca.exe'
     )
-    expect(resolvePackagedWindowsCompatibilityCommand()).toBe('orca')
+    expect(resolvePackagedWindowsCompatibilityCommand()).toBe('myorca')
   })
 
   it('accepts a POSIX myorca-ide path', () => {
     vi.stubEnv('ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER', '1')
+    vi.stubEnv('ORCA_CLI_COMMAND', '/opt/stably-orca/myorca-ide')
+    expect(resolvePackagedWindowsCompatibilityCommand()).toBe('myorca-ide')
+  })
+
+  it('still accepts the launcher names older builds publish', () => {
+    vi.stubEnv('ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER', '1')
+    vi.stubEnv('ORCA_CLI_COMMAND', 'C:\\Program Files\\Orca\\resources\\bin\\orca.exe')
+    expect(resolvePackagedWindowsCompatibilityCommand()).toBe('orca')
     vi.stubEnv('ORCA_CLI_COMMAND', '/opt/stably-orca/orca-ide')
     expect(resolvePackagedWindowsCompatibilityCommand()).toBe('orca-ide')
   })
@@ -28,7 +36,7 @@ describe('resolvePackagedWindowsCompatibilityCommand', () => {
   it('accepts mixed-case Windows executable basenames', () => {
     vi.stubEnv('ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER', '1')
     vi.stubEnv('ORCA_CLI_COMMAND', 'C:\\Program Files\\Myorca\\resources\\bin\\Myorca.exe')
-    expect(resolvePackagedWindowsCompatibilityCommand()).toBe('orca')
+    expect(resolvePackagedWindowsCompatibilityCommand()).toBe('myorca')
   })
 
   it('still refuses anything that is not the Myorca launcher', () => {
@@ -41,9 +49,9 @@ describe('resolvePackagedWindowsCompatibilityCommand', () => {
 })
 
 describe('resolveCompatibilityCliCommand', () => {
-  it('names a dev launcher path as orca-dev', () => {
-    vi.stubEnv('ORCA_CLI_COMMAND', '/home/alice/orca/out/orca-dev')
-    expect(resolveCompatibilityCliCommand()).toBe('orca-dev')
+  it('names a dev launcher path as myorca-dev', () => {
+    vi.stubEnv('ORCA_CLI_COMMAND', '/home/alice/orca/out/myorca-dev')
+    expect(resolveCompatibilityCliCommand()).toBe('myorca-dev')
   })
 })
 
@@ -51,7 +59,7 @@ describe('withInvokedCliCommandInNextStep', () => {
   it.runIf(process.platform === 'linux')(
     'rewrites executable commands without corrupting quoted selectors',
     () => {
-      vi.stubEnv('ORCA_CLI_COMMAND', 'orca-ide')
+      vi.stubEnv('ORCA_CLI_COMMAND', 'myorca-ide')
       expect(
         withInvokedCliCommandInNextStep(
           "Run `myorca computer get-app-state --app <app> --json --environment 'myorca dev'` to see what the app shows now."

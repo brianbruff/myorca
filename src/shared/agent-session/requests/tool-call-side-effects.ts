@@ -82,7 +82,7 @@ const READ_PROGRAMS: Record<string, (args: readonly string[]) => boolean> = {
   cd: () => true,
   git: (args) => gitReads(args),
   gh: (args) => ghReads(args),
-  orca: (args) => orcaReads(args)
+  myorca: (args) => orcaReads(args)
 }
 
 const GIT_READS = new Set([

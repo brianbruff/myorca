@@ -264,7 +264,7 @@ it.each(['resume', 'relay'])(
     const second = await rig.handoffId(next)
     const update = await received(second)
     expect(update).toContain(
-      release === 'relay' ? 'Myorca sent this automation run' : 'Myorca sent this background update'
+      release === 'relay' ? 'Orca sent this automation run' : 'Orca sent this background update'
     )
     expect(update).not.toContain('reports are ready')
     expect(update).not.toContain('withdrawn before handover')
@@ -332,7 +332,7 @@ it.each(['stop', 'restart'])(
     expect(await rig.handoff(id)).toBeUndefined()
     expect(await rig.resume()).toMatchObject({ ok: true })
     await eventually(async () => expect((await rig.handoff(id))?.handedOverAt).toBeDefined())
-    expect(await received(await rig.handoffId(id))).toContain('Myorca sent this automation run')
+    expect(await received(await rig.handoffId(id))).toContain('Orca sent this automation run')
   }
 )
 

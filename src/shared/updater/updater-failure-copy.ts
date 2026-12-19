@@ -2,7 +2,8 @@
 export const UPDATER_FAILURE_COPY = {
   automaticInstallTerminalBusy:
     'Some terminals would end on restart. Myorca will try again on a later update check.',
-  macStagingTimeout: 'macOS is still preparing the update. If this persists, quit and reopen Myorca.',
+  macStagingTimeout:
+    'macOS is still preparing the update. If this persists, quit and reopen Myorca.',
   automaticInstallCheckpointFailed:
     'Myorca could not save the current window before restarting. Try installing the update again.',
   restartToInstallFailedMac:

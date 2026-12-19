@@ -58,8 +58,14 @@ export function getUpdateInstallBlockGuidance(
   return {
     title: t('updates.installBlock.readyTitle', 'Your update is ready'),
     summary: onlyServers
-      ? t('updates.installBlock.serverSummary', 'A background Myorca server is still using this app.')
-      : t('updates.installBlock.instanceSummary', 'Another Myorca instance is still using this app.'),
+      ? t(
+          'updates.installBlock.serverSummary',
+          'A background Myorca server is still using this app.'
+        )
+      : t(
+          'updates.installBlock.instanceSummary',
+          'Another Myorca instance is still using this app.'
+        ),
     explainer: onlyServers
       ? t(
           'updates.installBlock.serverGuidance',

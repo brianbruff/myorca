@@ -361,7 +361,7 @@ describe('structured mail wake notes', () => {
       mailboxHandle: mailboxHandle ?? readerHandle,
       dispatchId: null,
       message,
-      cliCommand: 'orca',
+      cliCommand: 'myorca',
       senderSnapshot: () => ({ name: 'helper', agent: null }),
       followUp: undefined,
       sessionId: readerSession,

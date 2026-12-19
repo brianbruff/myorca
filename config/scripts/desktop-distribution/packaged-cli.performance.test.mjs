@@ -21,9 +21,9 @@ describe.skipIf(process.platform === 'win32').each(['darwin', 'linux'])(
       const mac = platform === 'darwin'
       const app = join(home, 'Myorca.app', 'Contents')
       const resources = join(app, mac ? 'Resources' : 'resources')
-      const name = mac ? 'orca' : 'orca-ide'
+      const name = mac ? 'myorca' : 'myorca-ide'
       const launcher = join(resources, 'bin', name)
-      const electron = join(app, mac ? 'MacOS/Myorca' : 'orca-ide')
+      const electron = join(app, mac ? 'MacOS/Myorca' : 'myorca-ide')
       const metadata = join(resources, 'app.asar.unpacked/out/package.json')
       for (const file of [launcher, electron, metadata]) {
         mkdirSync(dirname(file), { recursive: true })

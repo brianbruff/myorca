@@ -50,7 +50,7 @@ import { isDirectInvocation } from '../../tool-invocation/script-entry-detection
 
 const root = resolve(import.meta.dirname, '../../../..')
 const SLOT_DIR = 'orcad'
-const LAUNCHER = 'bin/orca-ide'
+const LAUNCHER = 'bin/myorca-ide'
 
 /** Published name without the libc suffix: only glibc slots are published. */
 export function orcaServerArtifactName(target) {
@@ -303,7 +303,7 @@ export async function packOrcaServerArtifact({
   const runtimeLine = standalone ? 'runtime standalone-bun' : `node ${NODE_RUNTIME_PIN.version}`
   writeFileSync(
     join(staging, 'VERSION'),
-    `myorca ${appVersion}\norcad ${orcadVersion}\n${runtimeLine}\ntarget ${target}\n`
+    `orca ${appVersion}\norcad ${orcadVersion}\n${runtimeLine}\ntarget ${target}\n`
   )
   copyFileSync(join(root, 'LICENSE'), join(staging, 'LICENSE'))
   if (!standalone) {

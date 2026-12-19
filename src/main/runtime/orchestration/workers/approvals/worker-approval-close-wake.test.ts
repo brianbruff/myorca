@@ -127,7 +127,7 @@ describe('worker approval close coordinator wake suppression', () => {
         handle === runMailbox ? { sessionId: COORDINATOR_SESSION, dispatchId: null } : null,
       mailboxEnded: () => false,
       unresolvedCustody: () => 'elsewhere',
-      getCliCommand: () => 'orca',
+      getCliCommand: () => 'myorca',
       senderSnapshot: () => ({ name: 'worker', agent: null }),
       host: chat.host()
     })

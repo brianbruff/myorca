@@ -99,7 +99,7 @@ function instance(folder: string, homeDir: string, userDataPath: string): McpAge
   return {
     folder,
     userDataPath,
-    launcher: join(userDataPath, 'bin', 'orca'),
+    launcher: join(userDataPath, 'bin', 'myorca'),
     context: { homeDir, env: {}, platform: 'darwin' },
     ledger: new McpAgentFileLedger(join(folder, '.orca', 'agent-files-ledger.json')),
     log: () => {}
@@ -294,7 +294,7 @@ describe("Myorca's servers in agents' own MCP files", () => {
     const agy = JSON.parse(read(path))
     const [name] = serverKeys(agy, 'postgres')
     expect(agy.mcpServers[name!]).toEqual({
-      command: join(homeDir, 'orca', 'bin', 'orca'),
+      command: join(homeDir, 'orca', 'bin', 'myorca'),
       args: ['mcp', 'connect', expect.any(String), '--agent', 'antigravity'],
       env: { ORCA_USER_DATA_PATH: join(homeDir, 'orca') }
     })
@@ -338,17 +338,20 @@ describe("Myorca's servers in agents' own MCP files", () => {
       '"mcpServers": {\n    // keep: my token lives in ~/.factory/env',
       '{\n  "mcpServers": {\n    // keep: my token lives in ~/.factory/env\n  }\n}\n'
     ]
-  ])('keeps a file Myorca made once the user writes a comment after %s', async (at, noted, left) => {
-    const { homeDir, folder, paths } = await setUp()
-    const app = instance(folder, homeDir, join(homeDir, 'orca'))
-    await setMcpAgentFileAllowed('droid', true, folder)
-    await syncMcpAgentFiles(app)
-    writeFileSync(paths.droid, read(paths.droid).replace(at, noted))
+  ])(
+    'keeps a file Myorca made once the user writes a comment after %s',
+    async (at, noted, left) => {
+      const { homeDir, folder, paths } = await setUp()
+      const app = instance(folder, homeDir, join(homeDir, 'orca'))
+      await setMcpAgentFileAllowed('droid', true, folder)
+      await syncMcpAgentFiles(app)
+      writeFileSync(paths.droid, read(paths.droid).replace(at, noted))
 
-    await setMcpAgentFileAllowed('droid', false, folder)
-    await syncMcpAgentFiles(app)
-    expect(read(paths.droid)).toBe(left)
-  })
+      await setMcpAgentFileAllowed('droid', false, folder)
+      await syncMcpAgentFiles(app)
+      expect(read(paths.droid)).toBe(left)
+    }
+  )
 
   // After the sync's own read, or after the read that decides the removal.
   it.each([1, 2])(

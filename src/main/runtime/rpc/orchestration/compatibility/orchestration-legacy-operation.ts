@@ -1,3 +1,4 @@
+import type { CliCommandName } from '../../../../../shared/cli/cli-command-names'
 import { createHash, randomUUID } from 'node:crypto'
 import type { RpcRequest } from '../../core'
 import type {
@@ -34,7 +35,7 @@ export type LegacyCheckParams = {
   timeoutMs?: number
   compatibilityAck?: string
   compatibilityQuestionAck?: string
-  compatibilityCliCommand?: 'orca' | 'orca-ide' | 'orca-dev'
+  compatibilityCliCommand?: CliCommandName
 }
 
 export type LegacyAskParams = {
@@ -45,7 +46,7 @@ export type LegacyAskParams = {
   resume?: string
   options?: string
   timeoutMs?: number
-  compatibilityCliCommand?: 'orca' | 'orca-ide' | 'orca-dev'
+  compatibilityCliCommand?: CliCommandName
   compatibilityWindowsCommand?: 'orca' | 'orca-ide'
 }
 
@@ -166,7 +167,7 @@ export function parseLegacyOptions(raw: string | undefined): string[] {
 export function supportedLegacyHints(
   message: MessageRow,
   principal: LegacyCompatibilityPrincipalRow,
-  cliCommand: 'orca' | 'orca-ide' | 'orca-dev'
+  cliCommand: CliCommandName
 ): string[] {
   if (
     principal.role !== 'coordinator' ||

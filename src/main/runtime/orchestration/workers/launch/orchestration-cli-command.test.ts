@@ -62,7 +62,7 @@ describe('orchestration CLI command resolution', () => {
         connectionId: null,
         isWsl: false,
         worktreeId: 'repo::/home/alice/repo',
-        runtimeCliCommand: 'orca-dev',
+        runtimeCliCommand: 'myorca-dev',
         hostPlatform: 'linux',
         skipLinuxRename: false
       })
@@ -106,7 +106,7 @@ describe('orchestration CLI command resolution', () => {
     setAppEnvironment({
       ...baseAppEnv,
       isPackaged: () => true,
-      getCliLauncherPath: () => '/usr/local/bin/orca'
+      getCliLauncherPath: () => '/usr/local/bin/myorca'
     })
     expect(localOrchestrationCliCommand('linux')).toBe('orca')
   })

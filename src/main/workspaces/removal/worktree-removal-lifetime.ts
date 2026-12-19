@@ -22,7 +22,9 @@ class WorktreeRemovalLifetime {
     this.drain = drain
     this.ready = load().then(() => {
       if (this.closing) {
-        throw new Error('Myorca stopped while preparing workspace deletion. Restart Myorca and retry.')
+        throw new Error(
+          'Myorca stopped while preparing workspace deletion. Restart Myorca and retry.'
+        )
       }
     })
     return this.ready

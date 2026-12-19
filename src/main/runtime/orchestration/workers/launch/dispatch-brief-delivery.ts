@@ -35,7 +35,7 @@ export function resolveBriefPointerCliCommand(
   cliTarget: Pick<OrchestrationCliTarget, 'cliCommand'>,
   devMode: boolean | undefined
 ): OrchestrationCliCommand {
-  return devMode ? 'orca-dev' : cliTarget.cliCommand
+  return devMode ? 'myorca-dev' : cliTarget.cliCommand
 }
 
 function readRuntimeLaunchProfileSettings(
@@ -57,7 +57,7 @@ export function buildWindowsDispatchBriefPointerForTarget(
   devMode: boolean | undefined,
   runtime?: { requireStore?: () => { getSettings(): AgentLaunchProfileSettings } }
 ): string {
-  const cli = resolveBriefPointerCliCommand(cliTarget ?? { cliCommand: 'orca' }, devMode)
+  const cli = resolveBriefPointerCliCommand(cliTarget ?? { cliCommand: 'myorca' }, devMode)
   const sandboxHint = resolveWindowsBriefPointerSandboxHint({
     agent: cliTarget?.agent,
     settings: readRuntimeLaunchProfileSettings(runtime)

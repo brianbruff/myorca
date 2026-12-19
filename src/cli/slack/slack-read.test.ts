@@ -236,7 +236,7 @@ describe('Slack read refusals', () => {
       message: "That message is gone, or the bot can't see it."
     })
     expect(error.message).toMatch(
-      /^That message is gone, or the bot can't see it\. .*`orca slack read <channel>`/
+      /^That message is gone, or the bot can't see it\. .*`myorca slack read <channel>`/
     )
   })
 

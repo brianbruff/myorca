@@ -23,7 +23,7 @@ describe('appRailAccount', () => {
     expect(appRailAccount(undefined, 'Myorca account')).toEqual({
       name: 'Myorca account',
       email: undefined,
-      initial: 'O'
+      initial: 'M'
     })
   })
 })

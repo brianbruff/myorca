@@ -101,7 +101,7 @@ async function close(store: Store): Promise<void> {
 
 it('reserves a new Home without adopting existing files or reseeding on restart', async () => {
   const options = { ...profile(), initializeHomeWorkspace: true }
-  const projects = join(dirname(options.dataFile), 'orca', 'projects')
+  const projects = join(dirname(options.dataFile), 'myorca', 'projects')
   mkdirSync(join(projects, 'Home'), { recursive: true })
   writeFileSync(join(projects, 'Home', 'private.txt'), 'existing')
   const fresh = await start(options)
@@ -118,7 +118,7 @@ it('reserves a new Home without adopting existing files or reseeding on restart'
 
 it('reuses the Home a launch reserved before it died without saving', async () => {
   const options = { ...profile(), initializeHomeWorkspace: true }
-  const projects = join(dirname(options.dataFile), 'orca', 'projects')
+  const projects = join(dirname(options.dataFile), 'myorca', 'projects')
   const reservation = `${options.databaseFile}.initial-home`
   const first = await createInitialHomeProject(reservation)
   expect(first?.path).toBe(join(projects, 'Home'))
@@ -148,8 +148,8 @@ it('keeps a fresh workspace outside a redirected projects directory', async () =
   const home = dirname(options.dataFile)
   const target = join(home, 'elsewhere')
   mkdirSync(target)
-  mkdirSync(join(home, 'orca'))
-  symlinkSync(target, join(home, 'orca', 'projects'), 'junction')
+  mkdirSync(join(home, 'myorca'))
+  symlinkSync(target, join(home, 'myorca', 'projects'), 'junction')
   mkdirSync(join(home, 'Myorca Home'))
 
   const fresh = await start(options)
@@ -162,9 +162,9 @@ it('keeps a fresh workspace outside a redirected projects directory', async () =
 it('does not create projects inside an existing Myorca checkout', async () => {
   const options = { ...profile(), initializeHomeWorkspace: true }
   const home = dirname(options.dataFile)
-  const checkout = join(home, 'orca')
+  const checkout = join(home, 'myorca')
   mkdirSync(checkout)
-  writeFileSync(join(checkout, '.git'), 'gitdir: ../main/.git/worktrees/orca')
+  writeFileSync(join(checkout, '.git'), 'gitdir: ../main/.git/worktrees/myorca')
 
   const fresh = await start(options)
   expect(fresh.getRepos()[0]?.path).toBe(join(home, 'Myorca Home'))

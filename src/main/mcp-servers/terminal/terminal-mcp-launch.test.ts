@@ -136,7 +136,7 @@ describe('the host list in an agent terminal', () => {
 
     const parsed = tokenizeStartupCommand(command!, 'posix')
     const tokens = parsed.ok ? parsed.tokens : []
-    expect(tokens.slice(0, 2)).toEqual(['orca', 'claude-teams'])
+    expect(tokens.slice(0, 2)).toEqual(['myorca', 'claude-teams'])
     expect(tokens[2]).toBe('--foo')
     expect(tokens[3]).toMatch(/^--mcp-config=/)
     expect(command).not.toContain(TOKEN)

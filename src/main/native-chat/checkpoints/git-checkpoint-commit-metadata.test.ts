@@ -120,7 +120,9 @@ describe('git-checkpoint capture-time LFS filter metadata (STA-23556)', () => {
         'set',
         '_lfs'
       ])
-    ).toBe(`myorca checkpoint ref=${ref}\n\nOrca-Checkpoint-Lfs-Filters: ["_lfs","custom+lfs","lfs"]`)
+    ).toBe(
+      `myorca checkpoint ref=${ref}\n\nOrca-Checkpoint-Lfs-Filters: ["_lfs","custom+lfs","lfs"]`
+    )
 
     expect(parseCheckpointLfsFilters(`myorca checkpoint ref=${ref}`)).toEqual([])
     expect(
@@ -135,7 +137,9 @@ describe('git-checkpoint capture-time LFS filter metadata (STA-23556)', () => {
       parseCheckpointLfsFilters(`myorca checkpoint ref=${ref}\n\nOrca-Checkpoint-Lfs-Filters: {bad`)
     ).toEqual([])
     expect(
-      parseCheckpointLfsFilters(`myorca checkpoint ref=${ref}\n\nOrca-Checkpoint-Lfs-Filters: "lfs"`)
+      parseCheckpointLfsFilters(
+        `myorca checkpoint ref=${ref}\n\nOrca-Checkpoint-Lfs-Filters: "lfs"`
+      )
     ).toEqual([])
 
     const signedCommit = [
@@ -149,7 +153,7 @@ describe('git-checkpoint capture-time LFS filter metadata (STA-23556)', () => {
       '',
       `myorca checkpoint ref=${ref}`,
       '',
-      'Myorca-Checkpoint-Lfs-Filters: ["custom+lfs","lfs"]',
+      'Orca-Checkpoint-Lfs-Filters: ["custom+lfs","lfs"]',
       ''
     ].join('\n')
     expect(parseCheckpointLfsFilters(extractCommitMessageFromCatFile(signedCommit))).toEqual([
@@ -393,7 +397,7 @@ describe('git-checkpoint capture-time LFS filter metadata (STA-23556)', () => {
     const plainRef = 'refs/orca/checkpoints/sta23556/no-lfs-trailer'
     const { commitOid } = await captureGitCheckpoint({ cwd: plainRepo }, plainRef)
     const rawCommit = await git(plainRepo, ['cat-file', 'commit', commitOid])
-    expect(rawCommit).not.toContain('Myorca-Checkpoint-Lfs-Filters')
+    expect(rawCommit).not.toContain('Orca-Checkpoint-Lfs-Filters')
 
     await writeFile(path.join(plainRepo, 'raw.bin'), 'raw-v2\n', 'utf8')
     await writeFile(path.join(plainRepo, 'untracked.bin'), 'clean-me\n', 'utf8')
@@ -417,7 +421,7 @@ describe('git-checkpoint capture-time LFS filter metadata (STA-23556)', () => {
     const ptrRef = 'refs/orca/checkpoints/sta23556/no-lfs-ptr'
     const ptrCaptured = await captureGitCheckpoint({ cwd: ptrRepo }, ptrRef)
     expect(await git(ptrRepo, ['cat-file', 'commit', ptrCaptured.commitOid])).not.toContain(
-      'Myorca-Checkpoint-Lfs-Filters'
+      'Orca-Checkpoint-Lfs-Filters'
     )
 
     await writeFile(path.join(ptrRepo, 'ptr.bin'), ptr('v2'), 'utf8')

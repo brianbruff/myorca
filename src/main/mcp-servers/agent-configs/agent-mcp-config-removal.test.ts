@@ -75,7 +75,7 @@ beforeEach(() => {
   )
   write(
     '.cursor/mcp.json',
-    '{ "mcpServers": { "cur": { "url": "https://cur.dev/mcp" }, "orca-linear": { "command": "/Applications/Myorca.app/Contents/Resources/bin/orca", "args": ["mcp", "connect", "linear"] } } }'
+    '{ "mcpServers": { "cur": { "url": "https://cur.dev/mcp" }, "orca-linear": { "command": "/Applications/Myorca.app/Contents/Resources/bin/myorca", "args": ["mcp", "connect", "linear"] } } }'
   )
   write(
     '.factory/mcp.json',

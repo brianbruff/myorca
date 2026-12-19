@@ -102,7 +102,9 @@ export function installedElectronCandidates(
       ...(environment.LOCALAPPDATA
         ? [joinPath(environment.LOCALAPPDATA, 'Programs', 'Myorca', 'Myorca.exe')]
         : []),
-      ...(environment.ProgramFiles ? [joinPath(environment.ProgramFiles, 'Myorca', 'Myorca.exe')] : [])
+      ...(environment.ProgramFiles
+        ? [joinPath(environment.ProgramFiles, 'Myorca', 'Myorca.exe')]
+        : [])
     ]
   }
   const servedAppImage = environment[ORCA_SERVE_APPIMAGE_ENV]
@@ -110,7 +112,7 @@ export function installedElectronCandidates(
     joinPath(homePath, '.local', 'bin', 'myorca-ide'),
     '/usr/local/bin/myorca-ide',
     '/usr/bin/myorca-ide',
-    '/opt/Myorca/orca-ide',
+    '/opt/Myorca/myorca-ide',
     // Last: hosts where an installer copy already works keep it.
     ...(servedAppImage && posix.isAbsolute(servedAppImage) ? [servedAppImage] : [])
   ]

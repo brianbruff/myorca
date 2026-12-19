@@ -362,7 +362,7 @@ describe('Discord setup auto-attach paths', () => {
     await flush()
 
     const orcaBrowserOption = screen.getByRole('menuitem', {
-      name: /Orca browser on this computer/
+      name: /Myorca browser on this computer/
     })
     fireEvent.click(orcaBrowserOption)
     await flush(12)

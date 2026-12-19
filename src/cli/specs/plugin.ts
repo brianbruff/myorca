@@ -244,10 +244,7 @@ export const PLUGIN_RUNTIME_COMMAND_SPECS: CommandSpec[] = [
       'With --environment the folder is a path on that Myorca server; pass it absolute.',
       EXIT_CODES_NOTE
     ],
-    examples: [
-      'myorca plugin dev load ./dusk-theme',
-      'myorca plugin dev load ./notes-editor --json'
-    ]
+    examples: ['myorca plugin dev load ./dusk-theme', 'myorca plugin dev load ./notes --json']
   },
   {
     path: ['plugin', 'dev', 'reload'],

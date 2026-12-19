@@ -17,7 +17,10 @@ export const ADHOC_RELEASE_REPO = 'brianbruff/myorca-adhoc'
 export const MAIN_RELEASE_REPO = 'brianbruff/myorca'
 export const MAIN_RELEASE_REPO_URL = `https://github.com/${MAIN_RELEASE_REPO}`
 /** MAIN_RELEASE_REPO_URL as a RegExp source, for matching release links. */
-export const MAIN_RELEASE_REPO_URL_PATTERN = MAIN_RELEASE_REPO_URL.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')
+export const MAIN_RELEASE_REPO_URL_PATTERN = MAIN_RELEASE_REPO_URL.replace(
+  /[.*+?^${}()|[\]\\/]/g,
+  '\\$&'
+)
 
 /** The dev channels, each published to its own repo rather than the main one. */
 const DEDICATED_REPO_CHANNELS = ['hourly', 'adhoc'] as const

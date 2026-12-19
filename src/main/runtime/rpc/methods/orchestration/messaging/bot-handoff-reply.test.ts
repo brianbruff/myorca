@@ -114,7 +114,7 @@ it.each([
   const ids = [...banner.matchAll(/orchestration reply --id (\w+)/g)].map((match) => match[1])
   expect(ids).toEqual([handoff.id, handoff.id])
   expect(handoff.payload).toContain("Docs's conversation")
-  expect(handoff.payload).not.toMatch(/orca slack post|ifThePostIsRefused/)
+  expect(handoff.payload).not.toMatch(/myorca slack post|ifThePostIsRefused/)
   expect(sent.next).toContain('answers you by mail')
   if (answer === 'after handoff') {
     await answerQuestion()

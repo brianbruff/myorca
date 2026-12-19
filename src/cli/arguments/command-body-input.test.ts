@@ -26,7 +26,7 @@ describe('readTextOrFileFlag --body-file from a WSL shell', () => {
     )
 
     expect(message).toMatch(
-      /^Could not read \\\\wsl\.localhost\\Orca-Test-Distro\\home\\me\\orca-missing-reply\.md: /
+      /^Could not read \\\\wsl\.localhost\\Myorca-Test-Distro\\home\\me\\orca-missing-reply\.md: /
     )
   })
 })

@@ -30,8 +30,8 @@ const install = join(work, 'install')
 const projectRoot = join(work, 'project')
 const serverProfile = join(work, 'server-profile')
 const clientProfile = join(work, 'client-profile')
-// Linux names the CLI orca-ide, like the desktop package.
-const orca = join(install, 'bin', 'orca-ide')
+// Linux names the CLI myorca-ide, like the desktop package.
+const orca = join(install, 'bin', 'myorca-ide')
 
 try {
   verifyChecksum()

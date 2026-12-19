@@ -96,9 +96,9 @@ export async function createProfile(
   await writeFile(
     join(appRoot, 'VERSION'),
     options.versionFile ??
-      `myorca ${options.baseAppVersion ?? '1.4.290'}\norcad 0.1.0+111111111111\nnode 22.14.0\ntarget linux-x64-glibc\n`
+      `orca ${options.baseAppVersion ?? '1.4.290'}\norcad 0.1.0+111111111111\nnode 22.14.0\ntarget linux-x64-glibc\n`
   )
-  await writeFile(join(appRoot, 'bin', 'orca-ide'), '#!/bin/sh\n')
+  await writeFile(join(appRoot, 'bin', 'myorca-ide'), '#!/bin/sh\n')
   // A whole base build: every file it needs to run, its launcher, and its own pinned Node.
   for (const artifact of ORCAD_TARBALL_CORE_ARTIFACTS) {
     await mkdir(join(appRoot, 'orcad', artifact, '..'), { recursive: true })

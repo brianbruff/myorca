@@ -31,7 +31,7 @@ const sheetsView = {
 // Continuation commands are quoted for the caller's shell; pin POSIX and the default CLI name.
 beforeEach(() => {
   vi.spyOn(process, 'platform', 'get').mockReturnValue('linux')
-  vi.stubEnv('ORCA_CLI_COMMAND', 'orca')
+  vi.stubEnv('ORCA_CLI_COMMAND', 'myorca')
 })
 afterEach(() => {
   vi.restoreAllMocks()
