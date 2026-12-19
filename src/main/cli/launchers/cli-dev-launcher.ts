@@ -46,7 +46,7 @@ export async function ensureDevLauncher(args: {
     mode: args.platform === 'win32' ? undefined : 0o755
   })
   if (args.commandName === DEV_COMMAND_NAME && args.platform !== 'win32') {
-    const aliasPath = join(dirname(launcherPath), 'orca')
+    const aliasPath = join(dirname(launcherPath), 'myorca')
     // Why: dev PTYs prepend this dir to PATH, so keep a local `orca` alias with its own pinned ORCA_CLI_COMMAND.
     const aliasContent = buildUnixCliLauncher(
       args.execPath,

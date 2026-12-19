@@ -167,7 +167,7 @@ describe.each([
     expect(systemHookEnabled()).toBe(false)
   })
 
-  it('promotes an in-Orca approval again once a later pass completes its snapshot', () => {
+  it('promotes an in-Myorca approval again once a later pass completes its snapshot', () => {
     setSystemHookEnabled(false)
     interruption.beforeSnapshot = true
     runPass(runtimeHome())

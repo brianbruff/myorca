@@ -189,7 +189,7 @@ describe('splitSnapshotByOwner browser attribution', () => {
     expect(zeroBrowsers.browsers).toBeUndefined()
   })
 
-  it('attributes browserProcesses to browsers without counting them under orca or agents', () => {
+  it('attributes browserProcesses to browsers without counting them under myorca or agents', () => {
     const split = splitSnapshotByOwner(
       makeSnapshot({
         browserProcesses: { cpu: 4, memory: 3_600_000_000 },

@@ -143,7 +143,7 @@ function partRefusal(part: string, shell: LookAroundShell): string | null {
   const read = part.replace(TRAILING_REDIRECT[shell], '')
   const inner =
     shell === 'bash' && read.startsWith(BOT_CLI_PREFIX)
-      ? `orca ${read.slice(BOT_CLI_PREFIX.length)}`
+      ? `myorca ${read.slice(BOT_CLI_PREFIX.length)}`
       : read
   const parsed = words(inner)
   if (!parsed) {
@@ -177,8 +177,8 @@ function partRefusal(part: string, shell: LookAroundShell): string | null {
     const label = refused.startsWith('--') ? refused.split('=', 1)[0] : refused
     return notARead(`"${label}" makes "${name}" more than a read`)
   }
-  if (name === 'orca bot chats' && cliPositionalWords(args).includes('open')) {
-    return notARead('"orca bot chats open" changes which tabs are open')
+  if (name === 'myorca bot chats' && cliPositionalWords(args).includes('open')) {
+    return notARead('"myorca bot chats open" changes which tabs are open')
   }
   if (program === 'gh' && !ghStaysOnGitHub(args)) {
     return notARead(`"${name}" may only read github.com, without --web`)
@@ -210,7 +210,7 @@ export function lookAroundCommandRefusal(
       const selector = SELECTOR_FLAG.exec(part)?.[0]
       if (selector) {
         // Named by the flag alone: no refusal may echo the part, or the word a shell check quotes.
-        return notARead(`"${selector}" makes this more than a read of this Orca`)
+        return notARead(`"${selector}" makes this more than a read of this Myorca`)
       }
       return parts.length > 1 ? `${refusal} Refused part: ${part || '(empty)'}` : refusal
     }

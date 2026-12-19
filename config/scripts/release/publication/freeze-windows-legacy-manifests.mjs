@@ -66,7 +66,7 @@ import {
 } from './windows-arm64-manifest.mjs'
 
 const API_VERSION = '2022-11-28'
-export const CANONICAL_RELEASE_REPO = 'stablyai/orca'
+export const CANONICAL_RELEASE_REPO = 'brianbruff/myorca'
 const AZURE_PUBLISHER_CN = 'Lovecast Inc. d/b/a Stably AI'
 
 const LEGACY_WINDOWS_MANIFEST_TARGETS = [

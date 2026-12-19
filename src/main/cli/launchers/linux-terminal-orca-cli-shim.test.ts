@@ -39,7 +39,7 @@ function createShimFixture() {
 }
 
 describe.skipIf(process.platform === 'win32')('ensureLinuxTerminalOrcaCliShimDir', () => {
-  it('routes the advertised orca-ide name to the CLI ahead of a same-named GUI binary', () => {
+  it('routes the advertised myorca-ide name to the CLI ahead of a same-named GUI binary', () => {
     const { options, shimDir, run } = createShimFixture()
     for (const command of ['orca', 'orca-ide']) {
       expect(run(`${command} claude-teams --x`)).toBe('cli claude-teams --x\n')
@@ -52,11 +52,11 @@ describe.skipIf(process.platform === 'win32')('ensureLinuxTerminalOrcaCliShimDir
     expect(inodes()).toEqual(before)
   })
 
-  it('makes the alias follow an orca shim rewritten by an older build', () => {
+  it('makes the alias follow an myorca shim rewritten by an older build', () => {
     const { run, shimDir } = createShimFixture()
     writeExecutable(join(shimDir, 'orca'), 'echo "older $*"')
 
-    expect(run('orca-ide claude-teams')).toBe('older claude-teams\n')
+    expect(run('myorca-ide claude-teams')).toBe('older claude-teams\n')
   })
 
   it('restores both entries when the shim dir is deleted mid-session', () => {

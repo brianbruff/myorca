@@ -53,7 +53,7 @@ function searchedWorkspace(target: ReplyTarget | null | undefined): string {
   if (!workspace) {
     throw new ConnectorActError(
       'connector_invalid_request',
-      "Name the Slack workspace to search: `orca slack find --search '<words>' --workspace <name>` (`orca bot connectors` lists them)."
+      "Name the Slack workspace to search: `myorca slack find --search '<words>' --workspace <name>` (`myorca bot connectors` lists them)."
     )
   }
   return `slack:${workspace}:workspace`
@@ -65,8 +65,8 @@ function signedOutError(host: { server: OrcaSignInServer; botName: string }): Co
   return new ConnectorActError(
     'connector_not_connected',
     steps
-      ? `${hostNotSignedIn(host.server)}, so it can't reach Orca Cloud. ${steps} Then try again.`
-      : `${hostNotSignedIn(host.server)}: sign in to Orca Cloud on this computer, then try again.`
+      ? `${hostNotSignedIn(host.server)}, so it can't reach Myorca Cloud. ${steps} Then try again.`
+      : `${hostNotSignedIn(host.server)}: sign in to Myorca Cloud on this computer, then try again.`
   )
 }
 
@@ -85,42 +85,42 @@ export function actFailure(
     if (verb === 'set') {
       return new ConnectorActError(
         'connector_set_unknown',
-        `Orca Cloud didn't answer, so the change may have been made. Read ${ref ?? 'the issue'} before trying again.`
+        `Myorca Cloud didn't answer, so the change may have been made. Read ${ref ?? 'the issue'} before trying again.`
       )
     }
     // A reply's files may have been queued too: a retry under new ids would post them twice.
     if (verb === 'post' || verb === 'attach' || verb === 'reply') {
       return new ConnectorActError(
         'connector_post_unknown',
-        `Orca Cloud didn't answer, so the ${verb === 'post' ? 'post' : 'file'} may have gone. Read ${ref ?? (verb === 'reply' ? 'the thread that woke you' : 'the place')} before trying again.`
+        `Myorca Cloud didn't answer, so the ${verb === 'post' ? 'post' : 'file'} may have gone. Read ${ref ?? (verb === 'reply' ? 'the thread that woke you' : 'the place')} before trying again.`
       )
     }
     if (verb === 'canvas' || verb === 'list') {
       return new ConnectorActError(
         'connector_post_unknown',
-        `Orca Cloud didn't answer, so the ${verb} may have been created. Check ${ref ?? 'the channel'} before trying again.`
+        `Myorca Cloud didn't answer, so the ${verb} may have been created. Check ${ref ?? 'the channel'} before trying again.`
       )
     }
     return new ConnectorActError(
       'connector_unavailable',
       verb === 'edit' || verb === 'delete'
-        ? `Orca Cloud didn't answer, so the ${verb} may have gone through. Read ${ref ?? 'the message'} before trying again.`
-        : "Orca Cloud didn't answer; nothing was done. Try again in a moment."
+        ? `Myorca Cloud didn't answer, so the ${verb} may have gone through. Read ${ref ?? 'the message'} before trying again.`
+        : "Myorca Cloud didn't answer; nothing was done. Try again in a moment."
     )
   }
   if (failure.status === 404 && failure.error === 'unknown_bot') {
     return new ConnectorActError(
       'bot_not_in_cloud',
-      "This bot isn't on Orca Cloud from this machine yet: connect it to Slack, Linear or GitHub, or wait a moment after connecting it."
+      "This bot isn't on Myorca Cloud from this machine yet: connect it to Slack, Linear or GitHub, or wait a moment after connecting it."
     )
   }
   const reason = failure.error ?? `HTTP ${failure.status}`
   return failure.status === 400
     ? new ConnectorActError(
         'connector_invalid_request',
-        `Orca Cloud refused the request (${reason}).`
+        `Myorca Cloud refused the request (${reason}).`
       )
-    : new ConnectorActError('connector_refused', `Orca Cloud refused it (${reason}).`)
+    : new ConnectorActError('connector_refused', `Myorca Cloud refused it (${reason}).`)
 }
 
 /** `turn`: the chat's running turn when the caller already read it, so it is not read again. */
@@ -163,39 +163,39 @@ export async function actAsBot(
     throw new ConnectorActError(
       'connector_not_connected',
       cloudStatus === 'ok' && cloud?.isIdle()
-        ? 'No bot on this host is connected to Slack, Linear, or GitHub yet. Run `orca bot connectors --offer <slack|linear|github>` to link one.'
-        : "Orca isn't connected to Orca Cloud: sign in to Orca Cloud and connect a bot to Slack, Linear or GitHub, then try again."
+        ? 'No bot on this host is connected to Slack, Linear, or GitHub yet. Run `myorca bot connectors --offer <slack|linear|github>` to link one.'
+        : "Myorca isn't connected to Myorca Cloud: sign in to Myorca Cloud and connect a bot to Slack, Linear or GitHub, then try again."
     )
   }
   if (!features.has('actions' satisfies ConnectorCloudFeature)) {
     throw new ConnectorActError(
       'cloud_lacks_actions',
-      "Orca Cloud doesn't take connector actions yet. Update Orca and try again later."
+      "Myorca Cloud doesn't take connector actions yet. Update Myorca and try again later."
     )
   }
   if (verb === 'places' && !features.has('places' satisfies ConnectorCloudFeature)) {
     throw new ConnectorActError(
       'cloud_lacks_places',
-      "Orca Cloud can't list the bot's workspaces yet. Update Orca, and find Slack channels with `orca slack find <name|link>`."
+      "Myorca Cloud can't list the bot's workspaces yet. Update Myorca, and find Slack channels with `myorca slack find <name|link>`."
     )
   }
   // A titled post is an issue; a canvas or a list is titled too, and needs only Slack's verbs.
   if (verb === 'post' && args.title && !features.has('create' satisfies ConnectorCloudFeature)) {
     throw new ConnectorActError(
       'cloud_lacks_create',
-      "Orca Cloud can't make issues yet. Say what the issue should be instead, and try again after Orca Cloud updates."
+      "Myorca Cloud can't make issues yet. Say what the issue should be instead, and try again after Myorca Cloud updates."
     )
   }
   if (verb === 'set' && !features.has('set' satisfies ConnectorCloudFeature)) {
     throw new ConnectorActError(
       'cloud_lacks_set',
-      "Orca Cloud can't change issues yet. Say what should change instead, and try again after Orca Cloud updates."
+      "Myorca Cloud can't change issues yet. Say what should change instead, and try again after Myorca Cloud updates."
     )
   }
   if (args.search && !features.has('find.search' satisfies ConnectorCloudFeature)) {
     throw new ConnectorActError(
       'cloud_lacks_search',
-      "Orca Cloud can't search yet. Find a channel by its name or link with `orca slack find`."
+      "Myorca Cloud can't search yet. Find a channel by its name or link with `myorca slack find`."
     )
   }
   if (
@@ -204,19 +204,19 @@ export async function actAsBot(
   ) {
     throw new ConnectorActError(
       'cloud_lacks_slack_tools',
-      "Orca Cloud can't do that in Slack yet; nothing was changed. Try again after Orca Cloud updates."
+      "Myorca Cloud can't do that in Slack yet; nothing was changed. Try again after Myorca Cloud updates."
     )
   }
   if (args.postAt && !features.has(CONNECTOR_CLOUD_POST_SCHEDULE_FEATURE)) {
     throw new ConnectorActError(
       'cloud_lacks_schedule',
-      "Orca Cloud can't post later yet; nothing was scheduled. Post it now, or try again after Orca Cloud updates."
+      "Myorca Cloud can't post later yet; nothing was scheduled. Post it now, or try again after Myorca Cloud updates."
     )
   }
   if ((args.stage || args.files) && !features.has('reply.files' satisfies ConnectorCloudFeature)) {
     throw new ConnectorActError(
       'cloud_lacks_reply_files',
-      "Orca Cloud can't post several files in one reply yet; each file goes as its own message."
+      "Myorca Cloud can't post several files in one reply yet; each file goes as its own message."
     )
   }
   // An older cloud refuses the field outright; this says what to do instead.
@@ -231,7 +231,7 @@ export async function actAsBot(
   ) {
     throw new ConnectorActError(
       'cloud_lacks_direct_files',
-      "Orca Cloud can't take files from this version of Orca yet; nothing was sent. Try again after Orca Cloud updates."
+      "Myorca Cloud can't take files from this version of Myorca yet; nothing was sent. Try again after Myorca Cloud updates."
     )
   }
   const signal = context.signal ?? new AbortController().signal
@@ -258,7 +258,7 @@ export async function actAsBot(
   if (args.postAt && !cloud.cloudFeatures()?.has(CONNECTOR_CLOUD_POST_SCHEDULE_FEATURE)) {
     throw new ConnectorActError(
       'cloud_lacks_schedule',
-      "Orca Cloud can't post later yet; nothing was scheduled. Post it now, or try again after Orca Cloud updates."
+      "Myorca Cloud can't post later yet; nothing was scheduled. Post it now, or try again after Myorca Cloud updates."
     )
   }
   if (args.card) {

@@ -49,7 +49,7 @@ describe('folded mail conversation-routing performance contract', () => {
     })
     const orcaDispatch = mixed
       ? db.createDispatchContext({
-          taskId: db.createTask({ runId: run.id, spec: 'orca work' }).id,
+          taskId: db.createTask({ runId: run.id, spec: 'myorca work' }).id,
           assigneeHandle: 'term_orca_worker',
           creator: { kind: 'terminal', handle: COORDINATOR },
           maxDepth: Number.MAX_SAFE_INTEGER

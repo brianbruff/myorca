@@ -51,7 +51,7 @@ export type LinuxBareOrcaDispatcherResult = {
 export async function installLinuxBareOrcaDispatcher(
   options: LinuxBareOrcaDispatcherOptions
 ): Promise<LinuxBareOrcaDispatcherResult> {
-  const dispatcherPath = join(options.homePath ?? homedir(), '.local', 'bin', 'orca')
+  const dispatcherPath = join(options.homePath ?? homedir(), '.local', 'bin', 'myorca')
   if (existsSync(dispatcherPath) && !(await isOwnedDispatcher(dispatcherPath))) {
     return { state: 'skipped-foreign', dispatcherPath, target: null }
   }
@@ -83,7 +83,7 @@ export function buildBareOrcaDispatcherScript(launcherPath: string): string {
     '#!/usr/bin/env bash',
     `launcher=${quotePosixShellDoubleQuotedApostrophe(launcherPath)}`,
     'gone() {',
-    `  printf 'orca: Orca is no longer installed at %s. Remove %s to stop this message.\\n' "$launcher" "\${BASH_SOURCE[0]}" >&2`,
+    `  printf 'orca: Myorca is no longer installed at %s. Remove %s to stop this message.\\n' "$launcher" "\${BASH_SOURCE[0]}" >&2`,
     '  exit 127',
     '}',
     // An agent's `orca …` must never start a talking screen reader, even once Orca is gone.
@@ -114,7 +114,7 @@ export function buildBareOrcaDispatcherScript(launcherPath: string): string {
 
 /** Removes only Orca's own dispatcher; a user's `orca` at that path is left alone. */
 export async function removeLinuxBareOrcaDispatcher(homePath = homedir()): Promise<boolean> {
-  const dispatcherPath = join(homePath, '.local', 'bin', 'orca')
+  const dispatcherPath = join(homePath, '.local', 'bin', 'myorca')
   if (!(await isOwnedDispatcher(dispatcherPath))) {
     return false
   }

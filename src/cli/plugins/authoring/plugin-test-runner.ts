@@ -6,7 +6,7 @@ import { runProcess } from '@orca/process-host'
 import { getPackagedAppRoot } from '../../runtime/app-launch/packaged-cli-interpreter'
 import { selectPluginTestNode, type PluginTestNode } from './plugin-test-node'
 
-/** Plugin test files `orca plugin test` runs. */
+/** Plugin test files `myorca plugin test` runs. */
 export const PLUGIN_TEST_FILE = /\.test\.(?:tsx?|mts|jsx?|mjs)$/i
 // Not plugin sources: dependencies, Orca's own generated files, VCS and build output.
 const SKIPPED_DIRS = new Set(['node_modules', '.orca', '.git', 'dist', 'out', 'coverage'])
@@ -52,11 +52,11 @@ export function pluginTestRunner(dir: string): { runner: PluginTestRunner; entry
   return existsSync(vitest) ? { runner: 'vitest', entry: vitest } : { runner: 'node' }
 }
 
-/** A Vite config that resolves `orca` like the guest's import map and transpiles like Orca. */
+/** A Vite config that resolves `myorca` like the guest's import map and transpiles like Orca. */
 export function pluginVitestConfig(files: ReturnType<typeof pluginTestingFiles>): string {
   const url = (path: string): string => JSON.stringify(pathToFileURL(path).href)
   const path = (value: string): string => JSON.stringify(value)
-  return `// Written by \`orca plugin test\`. Do not edit.
+  return `// Written by \`myorca plugin test\`. Do not edit.
 import { transformPluginSourceForTest } from ${url(files.hooks)}
 
 const SOURCE = /\\.(?:tsx?|mts|jsx)$/

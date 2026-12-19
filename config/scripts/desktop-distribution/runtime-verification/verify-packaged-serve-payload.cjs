@@ -108,7 +108,7 @@ function missingRelativeRequires(entry) {
 function assertPackagedServeSelectionEntry(resourcesDir) {
   const entry = join(resourcesDir, 'app.asar.unpacked', 'out', ...SERVE_SELECTION_ENTRY.split('/'))
   if (!existsSync(entry)) {
-    throw failure(`missing unpacked ${entry}; orca serve runs it under ELECTRON_RUN_AS_NODE`)
+    throw failure(`missing unpacked ${entry}; myorca serve runs it under ELECTRON_RUN_AS_NODE`)
   }
   const missing = missingRelativeRequires(entry)
   if (missing.length > 0) {

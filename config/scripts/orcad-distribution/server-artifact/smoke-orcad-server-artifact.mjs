@@ -42,7 +42,7 @@ try {
     stdio: 'inherit'
   })
   const version = run([orca, '--version'], serverProfile)
-  assert(version.status === 0, `orca --version failed:\n${version.stderr}`)
+  assert(version.status === 0, `myorca --version failed:\n${version.stderr}`)
   console.log(`installed ${version.stdout.trim()}`)
 
   const serverTargetPath = join(install, 'orcad', '.server-target')

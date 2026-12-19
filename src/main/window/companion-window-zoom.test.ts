@@ -121,7 +121,7 @@ describe('companion window zoom chords', () => {
         kind: 'workspace',
         html: 'index.html',
         restore: 'none',
-        title: () => 'Orca',
+        title: () => 'Myorca',
         size: { width: 800, height: 600, minWidth: 400, minHeight: 300 },
         nativeSettings
       })
@@ -153,7 +153,7 @@ describe('companion window zoom chords', () => {
         kind: 'workspace',
         html: 'index.html',
         restore: 'none',
-        title: () => 'Orca',
+        title: () => 'Myorca',
         size: { width: 800, height: 600, minWidth: 400, minHeight: 300 },
         nativeSettings,
         getKeybindings: () => ({ 'worktree.palette': ['DoubleTap+Shift'] })
@@ -201,7 +201,7 @@ describe('companion window zoom chords', () => {
         kind: 'workspace',
         html: 'index.html',
         restore: 'none',
-        title: () => 'Orca',
+        title: () => 'Myorca',
         size: { width: 800, height: 600, minWidth: 400, minHeight: 300 },
         nativeSettings
       })

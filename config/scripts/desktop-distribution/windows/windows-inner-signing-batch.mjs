@@ -167,8 +167,8 @@ export function collectInnerSigningCacheKeys({ inputDir, arches = ['x64', 'arm64
       throw new Error(`Missing staged inner binaries directory for ${arch} at ${stageDir}`)
     }
     const listedRelPaths = readSigningList(listPath).map(toPosixPath)
-    if (!listedRelPaths.includes('Orca.exe')) {
-      throw new Error(`Missing Orca.exe in ${arch} inner signing list`)
+    if (!listedRelPaths.includes('Myorca.exe')) {
+      throw new Error(`Missing Myorca.exe in ${arch} inner signing list`)
     }
     for (const relPath of [...listedRelPaths, UNINSTALLER_REL_PATH]) {
       assertSafeRelativePosixPath(relPath)
@@ -225,8 +225,8 @@ export function combineInnerSigningBatch({
     }
 
     const listedRelPaths = readSigningList(listPath).map(toPosixPath)
-    if (!listedRelPaths.includes('Orca.exe')) {
-      throw new Error(`Missing Orca.exe in ${arch} inner signing list`)
+    if (!listedRelPaths.includes('Myorca.exe')) {
+      throw new Error(`Missing Myorca.exe in ${arch} inner signing list`)
     }
     const allRelPaths = [...listedRelPaths, UNINSTALLER_REL_PATH]
     const archEntries = {}

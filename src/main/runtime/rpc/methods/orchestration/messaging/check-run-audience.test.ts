@@ -217,7 +217,7 @@ describe('orchestration.check audience isolation on bound external conversations
     return { db, runtime, ctx, run, mailbox, addRunMessage, pointerOpenerFor }
   }
 
-  it('keeps unread Orca-audience sibling out of an external-audience split pointer check --run (STA-21286)', async () => {
+  it('keeps unread Myorca-audience sibling out of an external-audience split pointer check --run (STA-21286)', async () => {
     const { db, ctx, run, mailbox, addRunMessage, pointerOpenerFor } = setupBoundEnv()
     const connectorMsg = addRunMessage('connector', 0, {
       alreadyOffered: true,
@@ -259,7 +259,7 @@ describe('orchestration.check audience isolation on bound external conversations
     expect(db.getMessageById(orcaMsg.id)?.read).toBe(1)
   })
 
-  it('keeps unread connector-audience sibling out of an Orca-only turn check --run (orca then connector)', async () => {
+  it('keeps unread connector-audience sibling out of a Myorca-only turn check --run (myorca then connector)', async () => {
     const { db, ctx, run, addRunMessage, pointerOpenerFor } = setupBoundEnv()
     const orcaMsg = addRunMessage('orca', 0, {
       alreadyOffered: true,
@@ -532,7 +532,7 @@ describe('orchestration.check audience isolation on bound external conversations
       senderDispatchId: dispatch.id
     })
     for (let i = 0; i < 60; i++) {
-      const t = db.createTask({ runId: run.id, spec: `orca q ${i}` })
+      const t = db.createTask({ runId: run.id, spec: `myorca q ${i}` })
       const d = db.createDispatchContext({
         taskId: t.id,
         assigneeHandle: `term_orca_q_${i}`,
@@ -543,7 +543,7 @@ describe('orchestration.check audience isolation on bound external conversations
         runId: run.id,
         from: `term_orca_q_${i}`,
         to: `run:${run.id}`,
-        subject: `orca q ${i}`,
+        subject: `myorca q ${i}`,
         body: 'private',
         type: 'question',
         senderDispatchId: d.id

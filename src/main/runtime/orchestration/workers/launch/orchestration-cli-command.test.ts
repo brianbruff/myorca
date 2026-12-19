@@ -26,7 +26,7 @@ afterEach(() => {
 })
 
 describe('orchestration CLI command resolution', () => {
-  it('uses orca-ide on native Linux desktops and keeps orca on headless Linux, SSH, macOS, and native Windows', () => {
+  it('uses myorca-ide on native Linux desktops and keeps myorca on headless Linux, SSH, macOS, and native Windows', () => {
     expect(
       resolveTerminalOrchestrationCliCommand({
         connectionId: null,

@@ -1,5 +1,6 @@
 import { mkdirSync } from 'node:fs'
 import { win32 } from 'node:path'
+import { PACKAGED_DATA_FOLDER_NAME } from '../../../shared/app-lifecycle/identity/packaged-data-folder'
 
 export type WindowsAppDataPathHost = {
   getPath(name: 'appData'): string
@@ -18,7 +19,7 @@ export function deriveWindowsAppDataPath(env: NodeJS.ProcessEnv): string {
     return win32.join(userProfile, 'AppData', 'Roaming')
   }
   throw new Error(
-    'Orca could not find the Windows roaming AppData folder: Windows did not report it, and neither APPDATA nor USERPROFILE is set.'
+    'Myorca could not find the Windows roaming AppData folder: Windows did not report it, and neither APPDATA nor USERPROFILE is set.'
   )
 }
 
@@ -50,5 +51,5 @@ export function ensureWindowsAppDataPath(
     return
   }
   // Use Electron's own value while bypassing its unsafe provider.
-  host.setPath('userData', win32.join(appData, host.getName()))
+  host.setPath('userData', win32.join(appData, PACKAGED_DATA_FOLDER_NAME))
 }

@@ -136,11 +136,14 @@ function withNextLast(fields: AgentViewFields): AgentViewFields {
 
 function resolveOrcaCommandsInText(text: string): string {
   const executable = resolveOrchestrationCliExecutable()
-  if (executable === 'orca') {
+  if (executable === 'myorca') {
     return text
   }
   const rendered = renderCommand([executable])
-  return text.replace(/(^|[\s`'"(])orca(?= orchestration )/gm, (_, lead: string) => lead + rendered)
+  return text.replace(
+    /(^|[\s`'"(])(?:my)?orca(?= orchestration )/gm,
+    (_, lead: string) => lead + rendered
+  )
 }
 
 export function renderOrchestrationArgv(argv: readonly string[]): string | undefined {
@@ -148,7 +151,7 @@ export function renderOrchestrationArgv(argv: readonly string[]): string | undef
     return undefined
   }
   // Fleet next actions are subcommand argv (`orchestration ...`); older hosts named `orca`.
-  const subcommand = argv[0] === 'orca' ? argv.slice(1) : argv
+  const subcommand = argv[0] === 'myorca' || argv[0] === 'orca' ? argv.slice(1) : argv
   return renderCommand([resolveOrchestrationCliExecutable(), ...subcommand])
 }
 

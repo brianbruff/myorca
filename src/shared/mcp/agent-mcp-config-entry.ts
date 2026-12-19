@@ -317,7 +317,7 @@ export function agentMcpServerMergeKey(configName: string, server: BotToolServer
   )
 }
 
-const ORCA_LAUNCHER = /(^|[\\/])orca(-[a-z]+)?(\.(cmd|exe))?$/i
+const ORCA_LAUNCHER = /(^|[\\/])(?:my)?orca(-[a-z]+)?(\.(cmd|exe))?$/i
 
 export const hasOrcaBridgeWords = (words: readonly string[]): boolean =>
   words.some(

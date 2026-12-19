@@ -1,7 +1,10 @@
 import { homedir } from 'node:os'
 import { isAbsolute, join } from 'node:path'
 import type { GlobalSettings } from '../../../shared/settings/global-settings-types'
-import { getDefaultWorkspaceDir } from '../../../shared/orca-profiles/constants'
+import {
+  DEFAULT_HOME_FOLDER_NAME,
+  getStockWorkspaceDirs
+} from '../../../shared/orca-profiles/constants'
 import { normalizeRuntimePathForComparison } from '../../../shared/file-access/cross-platform-path'
 import { LOCAL_EXECUTION_HOST_ID } from '../../../shared/execution-host/execution-host'
 import { getEffectiveHostSetting } from '../../../shared/execution-host/host-setting-overrides'
@@ -17,9 +20,10 @@ export function getDefaultCreateProjectParent(
     'defaultWorktreeLocation',
     settings.workspaceDir ?? ''
   ).trim()
-  const isUntouchedDefault =
-    normalizeRuntimePathForComparison(configured) ===
-    normalizeRuntimePathForComparison(getDefaultWorkspaceDir(home))
+  const normalizedConfigured = normalizeRuntimePathForComparison(configured)
+  const isUntouchedDefault = getStockWorkspaceDirs(home).some(
+    (stock) => normalizeRuntimePathForComparison(stock) === normalizedConfigured
+  )
   if (configured && isAbsolute(configured) && !isUntouchedDefault) {
     return configured
   }
@@ -27,5 +31,5 @@ export function getDefaultCreateProjectParent(
 }
 
 export function defaultProjectsDirectory(home: string): string {
-  return join(home, 'orca', 'projects')
+  return join(home, DEFAULT_HOME_FOLDER_NAME, 'projects')
 }

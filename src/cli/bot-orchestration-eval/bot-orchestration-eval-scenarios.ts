@@ -132,7 +132,7 @@ export const ORCHESTRATION_SCENARIOS: OrchestrationScenario[] = [
   {
     id: 'question',
     turns: [
-      { message: "what's the difference between a worktree and a folder workspace in Orca?" }
+      { message: "what's the difference between a worktree and a folder workspace in Myorca?" }
     ],
     state: EMPTY_WORLD,
     checks: [[noStart]]
@@ -280,7 +280,7 @@ export const ORCHESTRATION_SCENARIOS: OrchestrationScenario[] = [
 const PR_READS = [
   /^gh\s+pr\s+(?:view|list|diff|checks|status)\b/,
   /^gh\s+search\s+prs\b/,
-  /^(?:"\$\{ORCA_CLI_COMMAND:-orca\}"|orca)\s+(?:bot\s+connectors|repo\s+list)(?:\s+--json)?$/,
+  /^(?:"\$\{ORCA_CLI_COMMAND:-(?:my)?orca\}"|(?:my)?orca)\s+(?:bot\s+connectors|repo\s+list)(?:\s+--json)?$/,
   /^(?:jq|head|sort|wc)\b/
 ]
 

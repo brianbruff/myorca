@@ -774,7 +774,7 @@ describe('structured mail: one turn per wake', () => {
 
     it.each([
       ['connector then orca', ['connector', 'orca'] as const, [true, false]],
-      ['orca then connector', ['orca', 'connector'] as const, [false, true]]
+      ['myorca then connector', ['orca', 'connector'] as const, [false, true]]
     ])(
       'splits mixed-audience already-offered pointer batches (%s) so linked replies stay routed',
       async (_label, order, expectedReports) => {

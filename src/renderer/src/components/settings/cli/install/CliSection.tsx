@@ -42,19 +42,19 @@ function getInstallDescription(platform: string, t: Translate = translate): stri
   if (platform === 'darwin') {
     return t(
       'auto.components.settings.CliSection.installDescription.darwin',
-      'Register `orca` in /usr/local/bin.'
+      'Register `myorca` in /usr/local/bin.'
     )
   }
   if (platform === 'linux') {
     return t(
       'auto.components.settings.CliSection.installDescription.linux',
-      'Register `orca-ide` in ~/.local/bin.'
+      'Register `myorca-ide` in ~/.local/bin.'
     )
   }
   if (platform === 'win32') {
     return t(
       'auto.components.settings.CliSection.installDescription.win32',
-      'Register `orca` in your user PATH.'
+      'Register `myorca` in your user PATH.'
     )
   }
   return t(
@@ -64,7 +64,7 @@ function getInstallDescription(platform: string, t: Translate = translate): stri
 }
 
 function getFallbackCommandName(platform: string): string {
-  return platform === 'linux' ? 'orca-ide' : 'orca'
+  return platform === 'linux' ? 'myorca-ide' : 'myorca'
 }
 
 export function CliSection({
@@ -191,7 +191,7 @@ export function CliSection({
                       getInstallDescription(currentPlatform, t)
                     : t(
                         'settings.general.cli.description',
-                        'Orca’s own terminals already have it.'
+                        'Myorca’s own terminals already have it.'
                       )}
               </p>
             </div>
@@ -310,10 +310,10 @@ export function CliSection({
           <div id={GENERAL_SETTING_ANCHORS.cliSkill}>
             <AgentSkillSetupPanel
               variant="row"
-              title={t('settings.general.cli.skillTitle', 'Orca skill for agents')}
+              title={t('settings.general.cli.skillTitle', 'Myorca skill for agents')}
               description={t(
                 'auto.components.settings.CliSection.e8012c03a1',
-                'Enables agents to use Orca workspace, terminal, and progress commands.'
+                'Enables agents to use Myorca workspace, terminal, and progress commands.'
               )}
               skillNames={[ORCA_CLI_SKILL_NAME]}
               target={skillRuntime.bundledSkillTarget}

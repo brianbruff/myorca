@@ -21,9 +21,9 @@ export const CHECKPOINT_INDEX_CONFIG = [
 ] as const
 
 export const CHECKPOINT_IDENTITY_ENV: NodeJS.ProcessEnv = {
-  GIT_AUTHOR_NAME: 'Orca',
+  GIT_AUTHOR_NAME: 'Myorca',
   GIT_AUTHOR_EMAIL: 'orca@users.noreply.github.com',
-  GIT_COMMITTER_NAME: 'Orca',
+  GIT_COMMITTER_NAME: 'Myorca',
   GIT_COMMITTER_EMAIL: 'orca@users.noreply.github.com'
 }
 

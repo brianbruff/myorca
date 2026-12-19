@@ -102,7 +102,7 @@ function readProcFile(path: string): string {
   const [, , pid, kind, fd] = path.split('/')
   const proc = procs[pid] ?? enoent()
   if (kind === 'stat') {
-    return `${pid} (orca ide) S 1 1 ${proc.session ?? enoent()} 0`
+    return `${pid} (myorca ide) S 1 1 ${proc.session ?? enoent()} 0`
   }
   return `pos:\t0\nflags:\t${proc.fds?.[fd]?.[1] ?? enoent()}\n`
 }

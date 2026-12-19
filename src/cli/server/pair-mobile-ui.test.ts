@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { PAIR_HANDLERS } from './pair'
 import type { RuntimeClient } from '../runtime/client'
 
-describe('orca pair mobile CLI path', () => {
+describe('myorca pair mobile CLI path', () => {
   it('opens Settings > Mobile on desktop and never returns or prints any pairing code or QR payload', async () => {
     const writes: string[] = []
     const logSpy = vi.spyOn(console, 'log').mockImplementation((...args) => {

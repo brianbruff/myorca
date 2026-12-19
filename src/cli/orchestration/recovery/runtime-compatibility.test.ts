@@ -19,7 +19,7 @@ describe('resolvePackagedWindowsCompatibilityCommand', () => {
     expect(resolvePackagedWindowsCompatibilityCommand()).toBe('orca')
   })
 
-  it('accepts a POSIX orca-ide path', () => {
+  it('accepts a POSIX myorca-ide path', () => {
     vi.stubEnv('ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER', '1')
     vi.stubEnv('ORCA_CLI_COMMAND', '/opt/stably-orca/orca-ide')
     expect(resolvePackagedWindowsCompatibilityCommand()).toBe('orca-ide')
@@ -27,11 +27,11 @@ describe('resolvePackagedWindowsCompatibilityCommand', () => {
 
   it('accepts mixed-case Windows executable basenames', () => {
     vi.stubEnv('ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER', '1')
-    vi.stubEnv('ORCA_CLI_COMMAND', 'C:\\Program Files\\Orca\\resources\\bin\\Orca.exe')
+    vi.stubEnv('ORCA_CLI_COMMAND', 'C:\\Program Files\\Myorca\\resources\\bin\\Myorca.exe')
     expect(resolvePackagedWindowsCompatibilityCommand()).toBe('orca')
   })
 
-  it('still refuses anything that is not the Orca launcher', () => {
+  it('still refuses anything that is not the Myorca launcher', () => {
     vi.stubEnv('ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER', '1')
     vi.stubEnv('ORCA_CLI_COMMAND', 'C:\\Tools\\orca-dev.exe')
     expect(() => resolvePackagedWindowsCompatibilityCommand()).toThrow(
@@ -54,31 +54,31 @@ describe('withInvokedCliCommandInNextStep', () => {
       vi.stubEnv('ORCA_CLI_COMMAND', 'orca-ide')
       expect(
         withInvokedCliCommandInNextStep(
-          "Run `orca computer get-app-state --app <app> --json --environment 'orca dev'` to see what the app shows now."
+          "Run `myorca computer get-app-state --app <app> --json --environment 'myorca dev'` to see what the app shows now."
         )
       ).toBe(
-        "Run `orca-ide computer get-app-state --app <app> --json --environment 'orca dev'` to see what the app shows now."
+        "Run `myorca-ide computer get-app-state --app <app> --json --environment 'myorca dev'` to see what the app shows now."
       )
       expect(
         withInvokedCliCommandInNextStep(
-          "Run `orca computer get-app-state --app <app> --json --environment 'run orca dev'` to see what the app shows now."
+          "Run `myorca computer get-app-state --app <app> --json --environment 'run myorca dev'` to see what the app shows now."
         )
       ).toBe(
-        "Run `orca-ide computer get-app-state --app <app> --json --environment 'run orca dev'` to see what the app shows now."
+        "Run `myorca-ide computer get-app-state --app <app> --json --environment 'run myorca dev'` to see what the app shows now."
       )
       expect(
         withInvokedCliCommandInNextStep(
-          "orca status --environment 'it'\\''$ orca `orca dev`' --json"
+          "myorca status --environment 'it'\\''$ orca `myorca dev`' --json"
         )
-      ).toBe("orca-ide status --environment 'it'\\''$ orca `orca dev`' --json")
+      ).toBe("myorca-ide status --environment 'it'\\''$ orca `myorca dev`' --json")
       expect(
         withInvokedCliCommandInNextStep(
-          "Do not re-run 'orca open' to recover, or check 'orca status --json'."
+          "Do not re-run 'myorca open' to recover, or check 'myorca status --json'."
         )
-      ).toBe("Do not re-run 'orca-ide open' to recover, or check 'orca-ide status --json'.")
-      expect(withInvokedCliCommandInNextStep('Element "a`b" not found. Run `orca snapshot`.')).toBe(
-        'Element "a`b" not found. Run `orca-ide snapshot`.'
-      )
+      ).toBe("Do not re-run 'myorca-ide open' to recover, or check 'myorca-ide status --json'.")
+      expect(
+        withInvokedCliCommandInNextStep('Element "a`b" not found. Run `myorca snapshot`.')
+      ).toBe('Element "a`b" not found. Run `myorca-ide snapshot`.')
     }
   )
 })

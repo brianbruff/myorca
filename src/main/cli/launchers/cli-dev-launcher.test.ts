@@ -26,7 +26,7 @@ describe.skipIf(process.platform === 'win32')('cli-dev-launcher POSIX shims', ()
     }
   })
 
-  it('pins distinct absolute ORCA_CLI_COMMAND paths and ORCA_DEV_CLI_INVOCATION=1 in orca-dev and orca, keeping $ literal', async () => {
+  it('pins distinct absolute ORCA_CLI_COMMAND paths and ORCA_DEV_CLI_INVOCATION=1 in myorca-dev and orca, keeping $ literal', async () => {
     const marker = path.join(root, 'dev-launcher-injected')
     const userDataPath = path.join(root, `profile $EXPANDED $(touch ${marker}) it's`)
 
@@ -52,7 +52,7 @@ describe.skipIf(process.platform === 'win32')('cli-dev-launcher POSIX shims', ()
         env: {
           PATH: `${path.dirname(process.execPath)}${path.delimiter}/usr/bin${path.delimiter}/bin`,
           EXPANDED: 'SHOULD_NOT_EXPAND',
-          ORCA_CLI_COMMAND: '/Applications/Orca.app/Contents/Resources/bin/orca'
+          ORCA_CLI_COMMAND: '/Applications/Myorca.app/Contents/Resources/bin/orca'
         },
         encoding: 'utf8'
       })

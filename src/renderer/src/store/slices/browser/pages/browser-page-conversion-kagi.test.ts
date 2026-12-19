@@ -180,7 +180,7 @@ describe('convertBrowserPage Kagi private initial navigation', () => {
       pageId: 'doc-gen',
       filePath: '/docs/report.html'
     })
-    const generated = resolveBrowserAddressBarSubmission('orca preview search', {
+    const generated = resolveBrowserAddressBarSubmission('myorca preview search', {
       allowFileUrls: false
     })
     expect(generated).toEqual({

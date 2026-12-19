@@ -96,7 +96,7 @@ export async function createProfile(
   await writeFile(
     join(appRoot, 'VERSION'),
     options.versionFile ??
-      `orca ${options.baseAppVersion ?? '1.4.290'}\norcad 0.1.0+111111111111\nnode 22.14.0\ntarget linux-x64-glibc\n`
+      `myorca ${options.baseAppVersion ?? '1.4.290'}\norcad 0.1.0+111111111111\nnode 22.14.0\ntarget linux-x64-glibc\n`
   )
   await writeFile(join(appRoot, 'bin', 'orca-ide'), '#!/bin/sh\n')
   // A whole base build: every file it needs to run, its launcher, and its own pinned Node.

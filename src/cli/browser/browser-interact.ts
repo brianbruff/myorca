@@ -228,7 +228,7 @@ export const BROWSER_INTERACT_HANDLERS: Record<string, CommandHandler> = {
     if (!runtimeCapabilities?.includes(BROWSER_MOUSE_CLICK_EXPECT_URL_CAPABILITY)) {
       throw new RuntimeClientError(
         'incompatible_runtime',
-        'This Orca runtime is too old for atomic `orca mouse click`. Update Orca on it or use `orca mouse move`, `mouse down`, and `mouse up`.'
+        'This Myorca runtime is too old for atomic `myorca mouse click`. Update Myorca on it or use `myorca mouse move`, `mouse down`, and `mouse up`.'
       )
     }
     const result = await client.call<unknown>('browser.mouseClick', {

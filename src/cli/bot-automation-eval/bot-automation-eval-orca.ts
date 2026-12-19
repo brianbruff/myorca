@@ -278,7 +278,7 @@ if (
 }
 const refused = refusedCommand(argv)
 if (refused) {
-  process.stderr.write(`orca ${refused} is not available on this host.\n`)
+  process.stderr.write(`myorca ${refused} is not available on this host.\n`)
   process.exit(1)
 }
 // Bundled, the CLI entry runs itself: it is the bundle's main module.

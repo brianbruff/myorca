@@ -16,9 +16,9 @@ function shArgv(commandLine: string): string[] {
 
 describe.skipIf(process.platform === 'win32')('bot names in pasted commands', () => {
   it.each(names)('keeps %s one literal argument', (name) => {
-    expect(shArgv(`orca --bot ${quotePosixDoubleQuotedUnlessPlain(name)}`)).toEqual(['--bot', name])
-    expect(shArgv(`orca --to ${botAddressArgument(name)}`)).toEqual(['--to', `bot:${name}`])
-    expect(shArgv(`orca ${botSendTarget('bot:x', { name, on: name })}`)).toEqual([
+    expect(shArgv(`myorca --bot ${quotePosixDoubleQuotedUnlessPlain(name)}`)).toEqual(['--bot', name])
+    expect(shArgv(`myorca --to ${botAddressArgument(name)}`)).toEqual(['--to', `bot:${name}`])
+    expect(shArgv(`myorca ${botSendTarget('bot:x', { name, on: name })}`)).toEqual([
       '--on',
       name,
       '--to',

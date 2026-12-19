@@ -78,7 +78,7 @@ afterEach(() => {
 
 it.each<[NodeJS.Platform, Electron.RelaunchOptions?]>([
   ['darwin'],
-  ['win32', { execPath: 'C:\\Orca\\Orca.exe', args: ['--admin'] }]
+  ['win32', { execPath: 'C:\\Myorca\\Myorca.exe', args: ['--admin'] }]
 ])('keeps app.relaunch on %s', (platform, options) => {
   simulate(platform, `${MOUNT}/orca-ide`, { APPIMAGE: '/home/u/orca.AppImage' })
   relaunch.mockReturnValue(false)

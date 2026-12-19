@@ -75,7 +75,7 @@ export async function readBaseTarballManifest(
   appRoot: string
 ): Promise<OrcadServerTarballManifest | null> {
   try {
-    await stat(join(appRoot, 'bin', 'orca-ide'))
+    await stat(join(appRoot, 'bin', 'myorca-ide'))
     return parseOrcadServerTarballManifest(await readFile(join(appRoot, 'VERSION'), 'utf8'))
   } catch {
     return null

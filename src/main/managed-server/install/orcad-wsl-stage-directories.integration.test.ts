@@ -18,7 +18,7 @@ const hasAclTools = process.platform === 'linux' && spawnSync('setfacl', ['--ver
 it.skipIf(!hasAclTools)(
   'WSL repair inherits a restrictive destination ACL throughout a new subtree',
   () => {
-    const slot = mkdtempSync(join(tmpdir(), "orca 'acl-"))
+    const slot = mkdtempSync(join(tmpdir(), "myorca 'acl-"))
     try {
       const owner = { fileName: '.orca-fence-owner', token: 'repair' }
       const stageName = '.stage-repair'

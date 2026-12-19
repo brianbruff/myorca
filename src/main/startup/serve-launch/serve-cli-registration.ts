@@ -53,12 +53,12 @@ export async function registerCliForHeadlessServe(): Promise<void> {
         ...(appImageDeadlineAt === undefined ? {} : { appImageDeadlineAt })
       })
       console.log(
-        `[serve] bare orca dispatcher ${dispatcher.state}: ${dispatcher.dispatcherPath}` +
+        `[serve] bare myorca dispatcher ${dispatcher.state}: ${dispatcher.dispatcherPath}` +
           `${dispatcher.target ? ` -> ${dispatcher.target}` : ''}`
       )
     } catch (error) {
       console.warn(
-        '[serve] bare orca dispatcher install skipped:',
+        '[serve] bare myorca dispatcher install skipped:',
         error instanceof Error ? error.message : String(error)
       )
     }

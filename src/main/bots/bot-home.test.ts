@@ -71,7 +71,7 @@ describe('bot home', () => {
     })
   })
 
-  it('keeps the user’s soul and memory and rewrites only what Orca owns', async () => {
+  it('keeps the user’s soul and memory and rewrites only what Myorca owns', async () => {
     const folder = join(root, 'reviewer')
     await writeBotHome(fs, folder, makeBot())
     await writeFile(join(folder, 'SOUL.md'), 'Terse and kind.\n')
@@ -135,7 +135,7 @@ describe('bot folder names', () => {
     expect(folder).toBe('a'.repeat(39))
   })
 
-  it.each(['Orca', 'orca-dev'])('keeps the %s profile on ~/.orca/bots', (profile) => {
+  it.each(['Myorca', 'orca-dev'])('keeps the %s profile on ~/.orca/bots', (profile) => {
     const appData = join('home', 'me', 'Library', 'Application Support')
     const home = join('home', 'me')
     expect(botsRootFolder({ userData: join(appData, profile), appData, home })).toBe(
@@ -166,7 +166,7 @@ describe('bot folder names', () => {
   })
 
   it.each([
-    ['Orca desktop', join('home', 'me', 'Library', 'Application Support', 'Orca')],
+    ['Myorca desktop', join('home', 'me', 'Library', 'Application Support', 'Orca')],
     ['orca-dev', join('home', 'me', 'Library', 'Application Support', 'orca-dev')],
     ['default ~/.orca', join('home', 'me', '.orca')],
     ['orcad under XDG_DATA_HOME', join('home', 'me', '.local', 'share', 'Orca')],

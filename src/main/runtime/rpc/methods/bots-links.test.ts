@@ -57,14 +57,14 @@ const linearLink = (workspaceId: string, userId: string) => ({
 afterEach(() => logins.clear.mockReset())
 
 describe('bots.links.* with team sharing off', () => {
-  it('refuses list and unlink without calling Orca Cloud', async () => {
+  it('refuses list and unlink without calling Myorca Cloud', async () => {
     const { calls, context } = host(() => json({ links: [] }))
     await expect(list.handler(undefined, context)).rejects.toThrow(
-      'Sharing with teammates is not on for this Orca account.'
+      'Sharing with teammates is not on for this Myorca account.'
     )
     await expect(
       unlink.handler({ source: 'slack', workspaceId: 'T1', userId: 'U1' }, context)
-    ).rejects.toThrow('Sharing with teammates is not on for this Orca account.')
+    ).rejects.toThrow('Sharing with teammates is not on for this Myorca account.')
     expect(calls).toEqual([])
   })
 })

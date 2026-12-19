@@ -69,7 +69,7 @@ vi.mock('./macos-update-running-instances', () => ({
 const requireHere = createRequire(import.meta.url)
 const electronId = createRequire(requireHere.resolve('electron-updater')).resolve('electron')
 const SHIPIT_RUNNING =
-  '/Applications/Orca.app/Contents/Frameworks/Squirrel.framework/Resources/ShipIt com.stablyai.orca.ShipIt /state'
+  '/Applications/Myorca.app/Contents/Frameworks/Squirrel.framework/Resources/ShipIt com.stablyai.orca.ShipIt /state'
 
 /** Squirrel.Mac as MacUpdater sees it. Electron announces the quit inside quitAndInstall, before closing windows. */
 class FakeSquirrel extends EventEmitter {
@@ -124,7 +124,7 @@ beforeEach(async () => {
   vi.stubEnv('HOME', home)
   vi.stubEnv('USERPROFILE', home)
   Object.defineProperty(process, 'platform', { value: 'darwin' })
-  process.execPath = '/Applications/Orca.app/Contents/MacOS/Orca'
+  process.execPath = '/Applications/Myorca.app/Contents/MacOS/Myorca'
   vi.useFakeTimers({ now: 0, toFake: ['setTimeout', 'clearTimeout', 'Date'] })
   vi.clearAllMocks()
   policy = undefined
@@ -151,8 +151,8 @@ beforeEach(async () => {
   }
   library.downloadUpdate = () =>
     library.updateDownloaded(
-      { url: new URL('https://example.invalid/Orca.zip'), info: { size: 1, sha512: 'same' } },
-      { downloadedFile: 'Orca.zip', version: '1.1.0' }
+      { url: new URL('https://example.invalid/Myorca.zip'), info: { size: 1, sha512: 'same' } },
+      { downloadedFile: 'Myorca.zip', version: '1.1.0' }
     )
   orca = new UpdaterSetup()
   orca.setupAutoUpdater(null, {

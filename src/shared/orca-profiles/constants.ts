@@ -40,11 +40,25 @@ import {
 
 export const SCHEMA_VERSION = 1
 
-/** Expose the stock root so callers can distinguish an untouched default from a user-selected directory. */
-export function getDefaultWorkspaceDir(homeDir: string): string {
+/** Home subfolder that holds the stock workspaces and projects roots. */
+export const DEFAULT_HOME_FOLDER_NAME = 'myorca'
+/** Pre-rename home subfolder; profiles seeded before the rename still carry it as their untouched default. */
+export const LEGACY_DEFAULT_HOME_FOLDER_NAME = 'orca'
+
+function joinHomeRoot(homeDir: string, folder: string): string {
   const separator = homeDir.includes('\\') ? '\\' : '/'
   const trimmedHomeDir = homeDir.replace(/[\\/]+$/, '')
-  return [trimmedHomeDir, 'orca', 'workspaces'].join(separator)
+  return [trimmedHomeDir, folder, 'workspaces'].join(separator)
+}
+
+/** Expose the stock root so callers can distinguish an untouched default from a user-selected directory. */
+export function getDefaultWorkspaceDir(homeDir: string): string {
+  return joinHomeRoot(homeDir, DEFAULT_HOME_FOLDER_NAME)
+}
+
+/** Every stock workspaces root a profile may hold, including the pre-rename one. */
+export function getStockWorkspaceDirs(homeDir: string): string[] {
+  return [getDefaultWorkspaceDir(homeDir), joinHomeRoot(homeDir, LEGACY_DEFAULT_HOME_FOLDER_NAME)]
 }
 
 export function getDefaultSettings(homedir: string): GlobalSettings {

@@ -47,7 +47,7 @@ describe('discardCopilotListingSession', () => {
 
   it('removes only a listing session whose workspace.yaml proves matching id and cwd', async () => {
     const accountHomePath = await makeTempDir('orca-copilot-home-')
-    const listingCwd = await makeTempDir('orca copilot #1 ')
+    const listingCwd = await makeTempDir('myorca copilot #1 ')
     const userCwd = await makeTempDir('orca-user-project-')
 
     const listingId = '11111111-2222-3333-4444-555555555555'
@@ -96,7 +96,7 @@ describe('discardCopilotListingSession', () => {
     const session = writeCopilotSession(
       accountHomePath,
       listingId,
-      `id: ${listingId}\ncwd: '\\\\?\\C:\\Users\\Alice\\AppData\\Local\\Orca\\run-1'\n`
+      `id: ${listingId}\ncwd: '\\\\?\\C:\\Users\\Alice\\AppData\\Local\\Myorca\\run-1'\n`
     )
 
     await discardCopilotListingSession({
@@ -112,7 +112,7 @@ describe('discardCopilotListingSession', () => {
 
   it('refuses oversized workspace.yaml files and parses yaml-folded Application Support paths', async () => {
     const accountHomePath = await makeTempDir('orca-copilot-home-')
-    const foldedRoot = await makeTempDir('Library Application Support orca ')
+    const foldedRoot = await makeTempDir('Library Application Support myorca ')
     const foldedCwd = join(
       foldedRoot,
       'Application Support',

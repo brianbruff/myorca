@@ -34,7 +34,7 @@ export const BOT_COMPOSIO_EVENTS_METHODS = [
       const automation = webhooksOf(context.runtime).automationOf(params.hookId)
       if (automation.bot?.botId !== bot.id) {
         throw new InvalidArgumentError(
-          'That webhook isn’t one of yours. `orca webhooks list` lists them.'
+          'That webhook isn’t one of yours. `myorca webhooks list` lists them.'
         )
       }
       const type = await bots.withKey((api) => api.triggerType(params.trigger))
@@ -68,7 +68,7 @@ export const BOT_COMPOSIO_EVENTS_METHODS = [
     share: SHARE_BY_BOT,
     params: ComposioEventsSetUp,
     handler: async ({ botId, hookId, trigger, config, replace, byHand }, context) => {
-      ownerOnly(context, 'Only your owner answers setup cards, in Orca.')
+      ownerOnly(context, 'Only your owner answers setup cards, in Myorca.')
       composio(context, botId)
       await requireSetupCaller(context, 'composio', botId)
       const { bots, events, setup } = instanceOf(context.runtime)
@@ -93,7 +93,7 @@ export const BOT_COMPOSIO_EVENTS_METHODS = [
     share: SHARE_BY_BOT,
     params: ComposioEventsByHand,
     handler: async ({ botId, hookId }, context) => {
-      ownerOnly(context, 'Only your owner answers setup cards, in Orca.')
+      ownerOnly(context, 'Only your owner answers setup cards, in Myorca.')
       composio(context, botId)
       await requireSetupCaller(context, 'composio', botId)
       const { events, setup } = instanceOf(context.runtime)

@@ -35,10 +35,10 @@ export function getRequiredReleaseAssetNames(tag) {
     'orca-windows-setup.exe.blockmap',
     'orca-windows-setup-arm64.exe',
     'orca-windows-setup-arm64.exe.blockmap',
-    `Orca-${version}-mac.zip`,
-    `Orca-${version}-mac.zip.blockmap`,
-    `Orca-${version}-arm64-mac.zip`,
-    `Orca-${version}-arm64-mac.zip.blockmap`,
+    `Myorca-${version}-mac.zip`,
+    `Myorca-${version}-mac.zip.blockmap`,
+    `Myorca-${version}-arm64-mac.zip`,
+    `Myorca-${version}-arm64-mac.zip.blockmap`,
     'orca-macos-x64.dmg',
     'orca-macos-x64.dmg.blockmap',
     'orca-macos-arm64.dmg',
@@ -272,7 +272,7 @@ async function main() {
   if (!token) {
     throw new Error('GH_TOKEN or GITHUB_TOKEN must be set')
   }
-  const repo = process.env.GITHUB_REPOSITORY || 'stablyai/orca'
+  const repo = process.env.GITHUB_REPOSITORY || 'brianbruff/myorca'
   const requireFreshWindowsArm64 =
     requireFreshFlag || process.env.REQUIRE_FRESH_WINDOWS_ARM64 === 'true'
   const result = await verifyRequiredReleaseAssets({

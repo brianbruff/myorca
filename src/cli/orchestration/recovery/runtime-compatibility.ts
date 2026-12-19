@@ -1,34 +1,38 @@
 import { basename } from 'node:path'
 import { RuntimeClientError } from '../../runtime/connection/types'
+import {
+  type CliCommandName,
+  isCliCommandName,
+  isWindowsCliCommandName,
+  type WindowsCliCommandName
+} from '../../../shared/cli/cli-command-names'
 
 // A packaged launcher and a shared tool process publish ORCA_CLI_COMMAND as their executable's path.
-function compatibilityCommand(
-  raw: string | undefined
-): 'orca' | 'orca-ide' | 'orca-dev' | undefined {
+function compatibilityCommand(raw: string | undefined): CliCommandName | undefined {
   const name = basename((raw ?? '').trim().replaceAll('\\', '/'))
     .replace(/\.(exe|cmd)$/i, '')
     .toLowerCase()
-  return name === 'orca' || name === 'orca-ide' || name === 'orca-dev' ? name : undefined
+  return isCliCommandName(name) ? name : undefined
 }
 
-export function resolveCompatibilityCliCommand(): 'orca' | 'orca-ide' | 'orca-dev' {
+export function resolveCompatibilityCliCommand(): CliCommandName {
   return (
     compatibilityCommand(process.env.ORCA_CLI_COMMAND) ??
-    (process.platform === 'linux' ? 'orca-ide' : 'orca')
+    (process.platform === 'linux' ? 'myorca-ide' : 'myorca')
   )
 }
 
-export function resolvePackagedWindowsCompatibilityCommand(): 'orca' | 'orca-ide' | undefined {
+export function resolvePackagedWindowsCompatibilityCommand(): WindowsCliCommandName | undefined {
   if (process.env.ORCA_WINDOWS_PACKAGED_CLI_LAUNCHER !== '1') {
     return undefined
   }
   const command = compatibilityCommand(process.env.ORCA_CLI_COMMAND)
-  if (command === 'orca' || command === 'orca-ide') {
+  if (command && isWindowsCliCommandName(command)) {
     return command
   }
   throw new RuntimeClientError(
     'invalid_argument',
-    'The packaged Orca launcher did not provide a valid resume command. No question was created.'
+    'The packaged Myorca launcher did not provide a valid resume command. No question was created.'
   )
 }
 
@@ -51,39 +55,39 @@ export function isDevCliInvocation(): boolean {
   )
 }
 
-// Linux desktop installs the app CLI as `orca-ide` (GNOME's screen reader owns `orca`), while
-// Orca terminals advertise their shim via ORCA_CLI_COMMAND, dev launchers are `orca-dev`, and
-// SSH/headless Node CLIs stay `orca`.
+// Linux desktop installs the app CLI as `myorca-ide` (mirroring upstream's GNOME-safe `orca-ide`), while
+// terminals advertise their shim via ORCA_CLI_COMMAND, dev launchers are `myorca-dev`, and
+// SSH/headless Node CLIs stay `myorca`.
 export function resolveInvokedCliCommand(): string {
   if (process.platform !== 'linux') {
-    return 'orca'
+    return 'myorca'
   }
   const configured = process.env.ORCA_CLI_COMMAND?.trim()
   if (configured) {
     return basename(configured)
   }
   if (isDevCliInvocation()) {
-    return 'orca-dev'
+    return 'myorca-dev'
   }
-  return process.env.ELECTRON_RUN_AS_NODE === '1' ? 'orca-ide' : 'orca'
+  return process.env.ELECTRON_RUN_AS_NODE === '1' ? 'myorca-ide' : 'myorca'
 }
 
-// Command lines only: leaves `name:orca`, paths, `orca://`, `orca-ide` and quoted `orca` names intact.
-const CLI_COMMAND_WORD = /(^|[\s`(])orca(?=\s|$)/gm
+// Command lines only: leaves `name:orca`, paths, `orca://`, `myorca-ide` and quoted names intact.
+const CLI_COMMAND_WORD = /(^|[\s`(])(?:my)?orca(?=\s|$)/gm
 // Skip whole quoted flag values (e.g. `--environment 'run orca dev'`) so no alternative rewrites inside them.
 const NEXT_STEP_CLI_COMMAND_SEGMENT =
-  /((?:^|[\s(`])--?[a-zA-Z0-9][-\w]*[=\s](?:'(?:[^']|'\\'')*'|"(?:[^"\\]|\\.)*"))|(^|[`$']\s*|\b(?:Run|run)\s+)orca(?=\s|$)/gm
+  /((?:^|[\s(`])--?[a-zA-Z0-9][-\w]*[=\s](?:'(?:[^']|'\\'')*'|"(?:[^"\\]|\\.)*"))|(^|[`$']\s*|\b(?:Run|run)\s+)(?:my)?orca(?=\s|$)/gm
 
 export function withInvokedCliCommand(text: string): string {
   const command = resolveInvokedCliCommand()
-  return command === 'orca'
+  return command === 'myorca'
     ? text
     : text.replace(CLI_COMMAND_WORD, (_match, prefix: string) => `${prefix}${command}`)
 }
 
 export function withInvokedCliCommandInNextStep(text: string): string {
   const command = resolveInvokedCliCommand()
-  return command === 'orca'
+  return command === 'myorca'
     ? text
     : text.replace(
         NEXT_STEP_CLI_COMMAND_SEGMENT,

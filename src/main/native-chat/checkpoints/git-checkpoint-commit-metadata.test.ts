@@ -106,7 +106,7 @@ async function listTempRestoreFiles(gitDir: string): Promise<string[]> {
 describe('git-checkpoint capture-time LFS filter metadata (STA-23556)', () => {
   it('formats, extracts, and strictly validates checkpoint LFS filter trailers', () => {
     const ref = 'refs/orca/checkpoints/s1/c1'
-    expect(formatCheckpointCommitMessage(ref, [])).toBe(`orca checkpoint ref=${ref}`)
+    expect(formatCheckpointCommitMessage(ref, [])).toBe(`myorca checkpoint ref=${ref}`)
     expect(
       formatCheckpointCommitMessage(ref, [
         'lfs',
@@ -120,36 +120,36 @@ describe('git-checkpoint capture-time LFS filter metadata (STA-23556)', () => {
         'set',
         '_lfs'
       ])
-    ).toBe(`orca checkpoint ref=${ref}\n\nOrca-Checkpoint-Lfs-Filters: ["_lfs","custom+lfs","lfs"]`)
+    ).toBe(`myorca checkpoint ref=${ref}\n\nOrca-Checkpoint-Lfs-Filters: ["_lfs","custom+lfs","lfs"]`)
 
-    expect(parseCheckpointLfsFilters(`orca checkpoint ref=${ref}`)).toEqual([])
+    expect(parseCheckpointLfsFilters(`myorca checkpoint ref=${ref}`)).toEqual([])
     expect(
       parseCheckpointLfsFilters(
-        `orca checkpoint ref=${ref}\r\n\r\nOrca-Checkpoint-Lfs-Filters: ["lfs","custom+lfs","_lfs","x=y","bad\\nkey","","unspecified","unset","set",123]\r\n`
+        `myorca checkpoint ref=${ref}\r\n\r\nOrca-Checkpoint-Lfs-Filters: ["lfs","custom+lfs","_lfs","x=y","bad\\nkey","","unspecified","unset","set",123]\r\n`
       )
     ).toEqual(['lfs', 'custom+lfs', '_lfs'])
     expect(
       parseCheckpointLfsFilters(`feat: spoofed commit\n\nOrca-Checkpoint-Lfs-Filters: ["lfs"]`)
     ).toEqual([])
     expect(
-      parseCheckpointLfsFilters(`orca checkpoint ref=${ref}\n\nOrca-Checkpoint-Lfs-Filters: {bad`)
+      parseCheckpointLfsFilters(`myorca checkpoint ref=${ref}\n\nOrca-Checkpoint-Lfs-Filters: {bad`)
     ).toEqual([])
     expect(
-      parseCheckpointLfsFilters(`orca checkpoint ref=${ref}\n\nOrca-Checkpoint-Lfs-Filters: "lfs"`)
+      parseCheckpointLfsFilters(`myorca checkpoint ref=${ref}\n\nOrca-Checkpoint-Lfs-Filters: "lfs"`)
     ).toEqual([])
 
     const signedCommit = [
       'tree 4b825dc642cb6eb9a060e54bf8d69288fbee4904',
-      'author Orca <orca@users.noreply.github.com> 1700000000 +0000',
-      'committer Orca <orca@users.noreply.github.com> 1700000000 +0000',
+      'author Myorca <orca@users.noreply.github.com> 1700000000 +0000',
+      'committer Myorca <orca@users.noreply.github.com> 1700000000 +0000',
       'gpgsig -----BEGIN PGP SIGNATURE-----',
       ' ',
       ' iQIzBAABCAAdFiEEexample',
       ' -----END PGP SIGNATURE-----',
       '',
-      `orca checkpoint ref=${ref}`,
+      `myorca checkpoint ref=${ref}`,
       '',
-      'Orca-Checkpoint-Lfs-Filters: ["custom+lfs","lfs"]',
+      'Myorca-Checkpoint-Lfs-Filters: ["custom+lfs","lfs"]',
       ''
     ].join('\n')
     expect(parseCheckpointLfsFilters(extractCommitMessageFromCatFile(signedCommit))).toEqual([
@@ -393,7 +393,7 @@ describe('git-checkpoint capture-time LFS filter metadata (STA-23556)', () => {
     const plainRef = 'refs/orca/checkpoints/sta23556/no-lfs-trailer'
     const { commitOid } = await captureGitCheckpoint({ cwd: plainRepo }, plainRef)
     const rawCommit = await git(plainRepo, ['cat-file', 'commit', commitOid])
-    expect(rawCommit).not.toContain('Orca-Checkpoint-Lfs-Filters')
+    expect(rawCommit).not.toContain('Myorca-Checkpoint-Lfs-Filters')
 
     await writeFile(path.join(plainRepo, 'raw.bin'), 'raw-v2\n', 'utf8')
     await writeFile(path.join(plainRepo, 'untracked.bin'), 'clean-me\n', 'utf8')
@@ -417,7 +417,7 @@ describe('git-checkpoint capture-time LFS filter metadata (STA-23556)', () => {
     const ptrRef = 'refs/orca/checkpoints/sta23556/no-lfs-ptr'
     const ptrCaptured = await captureGitCheckpoint({ cwd: ptrRepo }, ptrRef)
     expect(await git(ptrRepo, ['cat-file', 'commit', ptrCaptured.commitOid])).not.toContain(
-      'Orca-Checkpoint-Lfs-Filters'
+      'Myorca-Checkpoint-Lfs-Filters'
     )
 
     await writeFile(path.join(ptrRepo, 'ptr.bin'), ptr('v2'), 'utf8')

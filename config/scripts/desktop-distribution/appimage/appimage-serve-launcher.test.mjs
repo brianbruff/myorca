@@ -43,7 +43,7 @@ process.exit(17);
         appOutDir,
         packager: {
           executableName: 'orca-ide',
-          appInfo: { productName: 'Orca', productFilename: 'Orca' },
+          appInfo: { productName: 'Myorca', productFilename: 'Myorca' },
           config: { appImage: {} }
         }
       })
@@ -54,13 +54,13 @@ process.exit(17);
         output: join(root, 'orca.AppImage'),
         options: {
           executableName: 'orca-ide',
-          productName: 'Orca',
-          productFilename: 'Orca',
-          desktopEntry: '[Desktop Entry]\nType=Application\nName=Orca\nExec=AppRun\n',
+          productName: 'Myorca',
+          productFilename: 'Myorca',
+          desktopEntry: '[Desktop Entry]\nType=Application\nName=Myorca\nExec=AppRun\n',
           icons: [{ file: icon, size: 128 }]
         }
       })
-      const appImage = '/opt/Orca with spaces.AppImage'
+      const appImage = '/opt/Myorca with spaces.AppImage'
       const foreignCli = join(root, 'foreign-cli')
       writeFileSync(foreignCli, '#!/bin/sh\necho hijacked >&2\nexit 99\n', { mode: 0o755 })
       const env = {

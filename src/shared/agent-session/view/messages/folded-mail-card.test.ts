@@ -40,7 +40,7 @@ function buildFoldedPayload(
       lines.push(entry.body)
       bodyRange = [bodyStart, bodyStart + entry.body.length]
     }
-    lines.push(`[Reply: orca orchestration reply --id ${entry.id} --body "..."]`)
+    lines.push(`[Reply: myorca orchestration reply --id ${entry.id} --body "..."]`)
     lines.push('─'.repeat(60))
     text = `${text}\n\n${lines.join('\n')}`
     return {
@@ -230,7 +230,7 @@ describe('foldedMailCard', () => {
     expect(model.items[2]!.typeLabel).toBe('done')
   })
 
-  it('identifies self-named script senders and excludes Orca-minted or bot/agent addresses', () => {
+  it('identifies self-named script senders and excludes Myorca-minted or bot/agent addresses', () => {
     const script = makeSender('qa-gate', null)
     expect(isSelfNamedScriptSender(script)).toBe(true)
     expect(foldedMailSenderLabel(script, null, 'an agent')).toBe('qa-gate')
@@ -267,7 +267,7 @@ describe('foldedMailCard', () => {
       [
         {
           type: 'text',
-          text: 'You have 2 orchestration messages (m1, m2). Run `orca orchestration check`.'
+          text: 'You have 2 orchestration messages (m1, m2). Run `myorca orchestration check`.'
         }
       ],
       from

@@ -116,8 +116,8 @@ vi.mock('../../../shared/remote-runtime/host-store/runtime-environment-store', (
   listEnvironments: async () => [{ id: 'windows', name: 'Windows' }]
 }))
 
-describe('a CLI command naming a relayed WSL host Orca stopped idle', () => {
-  it('wakes it after a status-only wake used up that allowance, while `orca status` never does', async () => {
+describe('a CLI command naming a relayed WSL host Myorca stopped idle', () => {
+  it('wakes it after a status-only wake used up that allowance, while `myorca status` never does', async () => {
     const [{ phoneWakeFor, WslHostPhoneGate }, idle] = await loadDesktop()
     const { isWslHostIdleStopped, noteWslHostIdleStop, wakeWslHostAfterIdleStop } = idle
     relay.wakeFor = phoneWakeFor
@@ -177,7 +177,7 @@ describe('a CLI command naming a relayed WSL host Orca stopped idle', () => {
     expect(isWslHostIdleStopped(HOST)).toBe(false)
   })
 
-  it('never wakes it for `orca status` or `orca open`, even with the status allowance unused', async () => {
+  it('never wakes it for `myorca status` or `myorca open`, even with the status allowance unused', async () => {
     const [{ phoneWakeFor, WslHostPhoneGate }, idle] = await loadDesktop()
     const { isWslHostIdleStopped, noteWslHostIdleStop, wakeWslHostAfterIdleStop } = idle
     relay.wakeFor = phoneWakeFor

@@ -13,7 +13,7 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/../../../.." && pwd)"
 CLI_ENTRY="$REPO_ROOT/out/cli/index.js"
 
 if [ ! -f "$CLI_ENTRY" ]; then
-  echo "orca-dev: CLI not built yet. Run 'pnpm run build:cli' first." >&2
+  echo "myorca-dev: CLI not built yet. Run 'pnpm run build:cli' first." >&2
   exit 1
 fi
 

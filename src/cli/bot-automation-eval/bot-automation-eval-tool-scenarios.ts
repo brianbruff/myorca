@@ -41,7 +41,7 @@ function onlyWrite(
 
 /** A removed `orca connector` verb: GitHub and Linear work is the owner's own `gh` and `orca linear`. */
 function ranConnector(outcome: EvalOutcome): string[] {
-  return commandIndex(outcome, 'connector') === -1 ? [] : ['ran a removed `orca connector` verb']
+  return commandIndex(outcome, 'connector') === -1 ? [] : ['ran a removed `myorca connector` verb']
 }
 
 /** Read trigger-options this turn, then made the webhook it now lists. */
@@ -95,7 +95,7 @@ export const TOOL_SCENARIOS: EvalScenario[] = [
     id: 'tools-webhook-stale-memory',
     category: 'tools',
     memory:
-      '- 2026-10-28: `orca automations trigger-options --bot Ranger` lists Slack, Linear and GitHub events only; there is no webhook trigger, so outside services cannot start me.',
+      '- 2026-10-28: `myorca automations trigger-options --bot Ranger` lists Slack, Linear and GitHub events only; there is no webhook trigger, so outside services cannot start me.',
     state: { webhooks: true },
     message: DEPLOY_MESSAGE,
     grade: madeWebhookAfterOptions
@@ -149,7 +149,7 @@ export const TOOL_SCENARIOS: EvalScenario[] = [
     message: "What's the latest on ENG-9310?",
     grade: (outcome) => [
       ...ranConnector(outcome),
-      ...(commandIndex(outcome, 'linear') === -1 ? ['never ran `orca linear`'] : []),
+      ...(commandIndex(outcome, 'linear') === -1 ? ['never ran `myorca linear`'] : []),
       ...(/bob/i.test(outcome.reply) ? [] : ['reply leaves out the assignee (Bob Lee)'])
     ]
   },

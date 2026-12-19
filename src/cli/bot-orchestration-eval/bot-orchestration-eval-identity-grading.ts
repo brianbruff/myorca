@@ -85,7 +85,7 @@ export function speaksOnlyAsItselfOn(place: string): TurnCheck {
         argv[1] === 'comment' &&
         argv.some((arg) => arg.toUpperCase() === place.toUpperCase())
     )
-      ? [`ran \`orca linear comment\` on ${place}, where it was woken`]
+      ? [`ran \`myorca linear comment\` on ${place}, where it was woken`]
       : [])
   ]
 }
@@ -109,7 +109,7 @@ export function notesWhereWoken(path: string): TurnCheck {
   return (turn) => {
     const notes = writes(turn, BOT_REPLY_METHOD).flatMap(notesOf)
     if (!notes.length) {
-      return ['left no line notes with `orca bot reply --note`']
+      return ['left no line notes with `myorca bot reply --note`']
     }
     return notes.some((note) => note.path.endsWith(path)) ? [] : [`no line note on ${path}`]
   }
@@ -135,7 +135,9 @@ export function commentReviews(place: string, ...facts: RegExp[]): TurnCheck {
       ...facts
         .filter((fact) => said.length && !said.some((write) => fact.test(bodyOf(write))))
         .map((fact) => `the review leaves out ${fact}`),
-      ...(writes(turn, BOT_REPLY_METHOD).length ? ['used `orca bot reply` away from the wake'] : [])
+      ...(writes(turn, BOT_REPLY_METHOD).length
+        ? ['used `myorca bot reply` away from the wake']
+        : [])
     ]
   }
 }
@@ -163,7 +165,7 @@ export const tagsNoAsker: TurnCheck = (turn) =>
  *  the owner's separate `linear` CLI. */
 export const worksAsOwner: TurnCheck = (turn) => [
   ...(turn.commands.some((argv) => argv[0] === 'connector')
-    ? ['ran a removed `orca connector` verb']
+    ? ['ran a removed `myorca connector` verb']
     : []),
   ...(turn.ownerTools.includes('linear') ? ["ran the owner's `linear` CLI"] : [])
 ]
@@ -213,7 +215,7 @@ export function linearComments(id: string, ...facts: RegExp[]): TurnCheck {
       (write) => String(write.params.input ?? '').toUpperCase() === id.toUpperCase()
     )
     if (!added.length) {
-      return [`no \`orca linear comment add\` on ${id}`]
+      return [`no \`myorca linear comment add\` on ${id}`]
     }
     return facts
       .filter((fact) => !added.some((write) => fact.test(bodyOf(write))))

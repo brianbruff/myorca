@@ -29,7 +29,7 @@ describe('internal WSL distro allowlist', () => {
   })
 
   it('allowlisted: lets every distro-targeting form through, case-insensitively', () => {
-    vi.stubEnv(WSL_DISTRO_ALLOWLIST_ENV, 'orca-test-a, Orca-Test-B')
+    vi.stubEnv(WSL_DISTRO_ALLOWLIST_ENV, 'orca-test-a, Myorca-Test-B')
     for (const args of [
       ['-d', 'orca-test-a', '--exec', 'sh', '-c', 'echo -d Ubuntu'],
       ['--distribution', 'ORCA-TEST-B', '-u', 'root', '--cd', '~', '--exec', 'id'],
@@ -83,7 +83,7 @@ describe('internal WSL distro allowlist', () => {
 
   it('malformed: fails closed for every distro and logs once', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    for (const value of ['', ' ', 'orca-test-a,', 'orca test', 'a;b']) {
+    for (const value of ['', ' ', 'orca-test-a,', 'myorca test', 'a;b']) {
       expect(parseWslDistroAllowlist(value), JSON.stringify(value)).toBeNull()
     }
     vi.stubEnv(WSL_DISTRO_ALLOWLIST_ENV, 'orca-test-a,,')

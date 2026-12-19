@@ -64,21 +64,23 @@ function orca(pairingCode, args) {
     }
   )
   if (result.error) {
-    throw new Error(`orca ${args[0]} failed to spawn: ${result.error.message}`)
+    throw new Error(`myorca ${args[0]} failed to spawn: ${result.error.message}`)
   }
   if (result.status !== 0) {
     throw new Error(
-      `orca ${args.join(' ')} exited ${result.signal ?? result.status}:\n${result.stderr || result.stdout}`
+      `myorca ${args.join(' ')} exited ${result.signal ?? result.status}:\n${result.stderr || result.stdout}`
     )
   }
   const line = (result.stdout ?? '').trim()
   if (!line.startsWith('{')) {
-    throw new Error(`orca ${args.join(' ')} produced no JSON:\n${result.stdout}\n${result.stderr}`)
+    throw new Error(
+      `myorca ${args.join(' ')} produced no JSON:\n${result.stdout}\n${result.stderr}`
+    )
   }
   const parsed = JSON.parse(line)
   if (parsed.ok === false) {
     throw new Error(
-      `orca ${args.join(' ')} returned ${parsed.error?.code}: ${parsed.error?.message}`
+      `myorca ${args.join(' ')} returned ${parsed.error?.code}: ${parsed.error?.message}`
     )
   }
   return parsed.result
@@ -197,7 +199,7 @@ function resolveLaunch(userDataDir) {
 
 function seedGitRepo() {
   const dir = mkdtempSync(join(tmpdir(), 'orca-smoke-repo-'))
-  writeFileSync(join(dir, 'README.md'), '# orca smoke\n')
+  writeFileSync(join(dir, 'README.md'), '# myorca smoke\n')
   const git = (...args) => {
     const result = spawnSync('git', args, { cwd: dir, encoding: 'utf8' })
     if (result.status !== 0) {
@@ -206,7 +208,7 @@ function seedGitRepo() {
   }
   git('init', '-b', 'main')
   git('config', 'user.email', 'smoke@orca.test')
-  git('config', 'user.name', 'Orca Smoke')
+  git('config', 'user.name', 'Myorca Smoke')
   git('add', '-A')
   git('commit', '-m', 'seed')
   return dir
@@ -342,7 +344,7 @@ async function main() {
         '--terminal',
         terminal.handle,
         '--text',
-        `orca status && orca worktree ps --json && printf 'ORCA_CLI_%s\\n' '${cliNonce}'`,
+        `myorca status && myorca worktree ps --json && printf 'ORCA_CLI_%s\\n' '${cliNonce}'`,
         '--enter'
       ])
       if (!(await waitForNonce(pairingCode, terminal.handle, `ORCA_CLI_${cliNonce}`))) {

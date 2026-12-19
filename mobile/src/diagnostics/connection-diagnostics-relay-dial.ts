@@ -21,7 +21,7 @@ const RELAY_DIAL_ADVICE: Record<
     nextStep: (t) =>
       t(
         'diagnostics.analysis.relayHostOfflineNextStep',
-        'Check the desktop is awake, Orca is running, and it is signed in to Orca Cloud.'
+        'Check the desktop is awake, Myorca is running, and it is signed in to Myorca Cloud.'
       )
   },
   'credential-refused': {
@@ -60,7 +60,7 @@ const RELAY_DIAL_ADVICE: Record<
     nextStep: (t) =>
       t(
         'diagnostics.analysis.relayDialClosedNextStep',
-        'Keep Orca open while Relay recovery retries.'
+        'Keep Myorca open while Relay recovery retries.'
       )
   }
 }
